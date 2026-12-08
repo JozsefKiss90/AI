@@ -6,3 +6,22 @@ llama-launch: size mismatch for /home/jozsef/AI/models/Qwen/Qwen3-8B-GGUF/Qwen3-
 exit=3
 ## pgrep llama-server:
 none
+
+## runtime: ctx 262144 (KV ~24 GiB + 17 GiB weights > 31.9 GiB) with -fit off
+exit=124
+## pgrep llama-server:
+none
+R9700 after: 1452 MiB
+
+## after VRAM budget guard: profile with CTX_SIZE=262144
+llama-launch: VRAM budget exceeded: need 43297 MiB, available 27051 MiB (total 32624 - in use 1477 - reserve 4096)
+exit=4
+## extra arg override: -c 262144
+llama-launch: '-c' must be set in the profile, not on the command line
+exit=2
+## pgrep llama-server:
+none
+## real profile (32K) — expect launch, no GTT growth
+before: vram=1477MiB gtt=133MiB
+llama-launch: VRAM budget ok: need 21793 MiB of 27051 MiB available
+loaded: vram=22214MiB gtt=193MiB

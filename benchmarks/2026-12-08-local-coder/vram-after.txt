@@ -1,0 +1,1 @@
+R9700 after stop: 1437 MiB

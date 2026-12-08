@@ -19,6 +19,31 @@ actual=$(stat -c %s "$MODEL_PATH")
   echo "llama-launch: size mismatch for $MODEL_PATH ($actual != $MODEL_SIZE)" >&2; exit 3; }
 [[ -x $RUNTIME ]] || { echo "llama-launch: runtime not executable: $RUNTIME" >&2; exit 3; }
 
+# Memory-shaping flags come only from the profile, so the budget check below holds.
+for a in "$@"; do
+  case $a in
+    -c|--ctx-size|-ngl|--n-gpu-layers|-dev|--device|-fit|--fit|-ctk|-ctv|--cache-type-*|-np|--parallel|-m|--model)
+      echo "llama-launch: '$a' must be set in the profile, not on the command line" >&2; exit 2 ;;
+  esac
+done
+
+# VRAM budget. With -fit off, llama.cpp still "loads" an oversized config: the
+# amdgpu driver silently spills buffers to system RAM (GTT). Refuse instead.
+for v in GPU_SYSFS KV_BYTES_PER_TOKEN COMPUTE_MARGIN_MIB VRAM_RESERVE_MIB; do
+  [[ -n ${!v:-} ]] || { echo "llama-launch: $v missing in $profile" >&2; exit 2; }
+done
+mib=1048576
+vram_total=$(( $(cat "$GPU_SYSFS/mem_info_vram_total") / mib ))
+vram_used=$(( $(cat "$GPU_SYSFS/mem_info_vram_used") / mib ))
+need=$(( MODEL_SIZE / mib + KV_BYTES_PER_TOKEN * CTX_SIZE / mib + COMPUTE_MARGIN_MIB ))
+avail=$(( vram_total - vram_used - VRAM_RESERVE_MIB ))
+if (( need > avail )); then
+  echo "llama-launch: VRAM budget exceeded: need ${need} MiB, available ${avail} MiB" \
+       "(total ${vram_total} - in use ${vram_used} - reserve ${VRAM_RESERVE_MIB})" >&2
+  exit 4
+fi
+echo "llama-launch: VRAM budget ok: need ${need} MiB of ${avail} MiB available" >&2
+
 # -fit off: never shrink ctx/offload to make the model fit; fail instead.
 # -ngl 99 on an explicit device: full offload or load failure, never CPU layers.
 exec "$RUNTIME" \

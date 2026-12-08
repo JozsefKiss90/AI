@@ -1,0 +1,55 @@
+[
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Reply with one short sentence: what is 2+2?"
+        }
+      ],
+      "max_tokens": 128,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "2 + 2 = 4."
+          }
+        }
+      ],
+      "created": 1796731120,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 21,
+        "total_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-BqT4M307ApQEUacdLyw7QwORlhlctZdu",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 21,
+        "prompt_ms": 52.836,
+        "prompt_per_token_ms": 2.516,
+        "prompt_per_second": 397.45627980922103,
+        "predicted_n": 9,
+        "predicted_ms": 50.037,
+        "predicted_per_token_ms": 6.254625,
+        "predicted_per_second": 159.8816875512121
+      }
+    }
+  }
+]

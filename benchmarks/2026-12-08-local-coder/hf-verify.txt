@@ -1,0 +1,4 @@
+repo: unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF @ b17cb02dd882d5b6ab62fc777ad2995f19668350
+expected (HF LFS oid): fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad  size 18556689568
+actual: fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad  Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
+size 18556689568

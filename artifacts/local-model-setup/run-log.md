@@ -19,3 +19,12 @@
 - Carry to 04: use `-fit off` in the coder profile (fail closed).
 - Evidence: `~/AI/benchmarks/2026-12-08-qwen3-8b/GATE.md`.
 - Rollback: delete `models/Qwen/Qwen3-8B-GGUF/` and its MANIFEST row, `~/.config/llama/api-key`, and `tools/`; `uv tool uninstall huggingface_hub`.
+
+## 2026-12-08: Ticket 04 local-coder baseline profile: PASS
+- Qwen3-Coder-30B-A3B-Instruct Q4_K_M from `unsloth/...-GGUF` @ `b17cb02d` (Qwen has no official GGUF repo for it); sha256 verified and added to the manifest.
+- `profiles/local-coder.env` + `tools/llama-launch.sh` (one launcher for manual runs and the 05 service). 32K ctx, f16 KV, 1 slot, Vulkan0, `-fit off`, 49/49 layers.
+- Smoke check 7/7 (twice), 5/5 multi-turn tool rounds; peak VRAM 22.2 GiB whole card; bench pp2048 3765, pp8192 3217, tg256 175.5 t/s.
+- Finding: with `-fit off`, an oversized ctx still loads because amdgpu spills ~12 GiB to GTT without saying so. The launcher now checks a VRAM budget before launch (exit 4) and rejects CLI memory overrides (exit 2).
+- Carry to 05: health check should fail if GTT grows after load.
+- Evidence: `~/AI/benchmarks/2026-12-08-local-coder/GATE.md`.
+- Rollback: delete `models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/` and its MANIFEST row, `profiles/local-coder.env`, `tools/llama-launch.sh`.

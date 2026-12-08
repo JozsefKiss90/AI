@@ -1,0 +1,10 @@
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.028.642 I srv  llama_server: initializing ...
+0.00.028.656 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.031.295 I srv    load_model: loading model '/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf'
+0.00.092.353 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.018.242 I cmn          init: llama threadpool init, n_threads = 16
+0.02.184.718 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.02.186.143 I srv  server_run_i: model loaded
+0.02.186.384 I srv  server_on_li: listening on http://127.0.0.1:8080
+4.16.941.269 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,1 @@
+R9700 before: 1426 MiB, loaded: 22189 MiB, total: 32624 MiB

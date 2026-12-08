@@ -1,0 +1,14 @@
+before: vram=1456MiB gtt=148MiB vis_vram=1456MiB
+loaded: vram=32299MiB gtt=12022MiB vis_vram=32299MiB
+0.00.023.176 W DEPRECATED: argument '-c' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.086.137 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.132.558 I load_tensors: offloaded 49/49 layers to GPU
+0.00.132.564 I load_tensors:   CPU_Mapped model buffer size =   166.92 MiB
+0.00.132.565 I load_tensors:      Vulkan0 model buffer size = 17524.42 MiB
+0.02.407.218 I llama_kv_cache:    Vulkan0 KV buffer size = 24576.00 MiB
+0.02.443.341 I sched_reserve:    Vulkan0 compute buffer size =   340.01 MiB
+0.02.443.344 I sched_reserve: Vulkan_Host compute buffer size =   272.03 MiB
+breakdown_print: | memory breakdown [MiB]                | total   free     self   model   context   compute    unaccounted |
+breakdown_print: |   - Vulkan0 (Graphics (RADV GFX1201)) | 32624 =    0 + (42440 = 17524 +   24576 +     340) +       -9816 |
+breakdown_print: |   - Host                              |                   438 =   166 +       0 +     272                |
+after: vram=1468MiB gtt=142MiB vis_vram=1468MiB
