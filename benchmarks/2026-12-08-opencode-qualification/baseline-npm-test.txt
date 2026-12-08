@@ -1,0 +1,8 @@
+ RUN  v5.1.2 /home/jozsef/AI/benchmarks/2026-12-08-opencode-qualification/agentic-os
+
+
+ Test Files  31 passed | 1 skipped (32)
+      Tests  1427 passed | 3 skipped (1430)
+   Start at  13:17:18
+   Duration  13.56s (tests 69%, import 16%, transform 15%)
+

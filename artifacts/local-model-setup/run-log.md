@@ -42,7 +42,7 @@
 Run these in order; each step is independent of the ones after it.
 1. Stop and remove the service:
    `systemctl --user disable --now llama-coder; rm -f ~/.config/systemd/user/llama-coder.service; systemctl --user daemon-reload; systemctl --user reset-failed`
-2. Remove the OpenCode provider: delete the `local-coder` provider block (and any `model` entry pointing at it) from `~/.config/opencode/opencode.json`. This block is added in ticket 06. Leave `~/.config/opencode/service.json` alone; it predates this setup (2026-12-06).
+2. Remove the OpenCode provider: `rm ~/.config/opencode/opencode.jsonc`. The whole file was created in ticket 06; if you have added other settings to it since, delete only the `local` provider block and the `model` line instead. Leave `~/.config/opencode/service.json` alone; it predates this setup (2026-12-06).
 3. Delete runtimes: `rm -rf ~/AI/runtimes/llama.cpp` (b13070, the `current` symlink, `downloads/`).
 4. Delete models: `rm -rf ~/AI/models/Qwen ~/AI/models/unsloth`, then clear the rows in `~/AI/models/MANIFEST.md`.
 5. Delete the API key: `rm ~/.config/llama/api-key` (and `rmdir ~/.config/llama`).
@@ -50,3 +50,10 @@ Run these in order; each step is independent of the ones after it.
 7. Remove the HF CLI: `uv tool uninstall huggingface_hub`.
 8. The only privileged step: `sudo apt remove vulkan-tools`.
 Check: `systemctl --user status llama-coder` says the unit is not found; nothing is listening on 8080 (`ss -ltn | grep 8080` prints nothing); `du -sh ~/AI` is back to a few MB.
+
+## 2026-12-08: Ticket 06 OpenCode provider + qualification: PASS
+- `~/.config/opencode/opencode.jsonc` (new; OpenCode v2.4.5 schema checked against the current docs). Provider `local` uses `@opencode/ai/providers/openai-compatible` with `baseURL` `http://127.0.0.1:8080/v1`, model `local/local-coder` (ctx 32768) as the default, key via `{file:~/.config/llama/api-key}`. Permissions: `shell` (v2 name for bash), `edit` and `external_directory` ask; `git push` denied.
+- `opencode run` without `--auto` auto-rejects every `ask` (8/8 rejected, nothing changed). The unattended qualification run used `--auto` plus a run-scoped guard config that denies `external_directory`, `git push`, `git remote` and `sudo`.
+- On a no-remote clone of `agentic-os` @ 533a25c, OpenCode read files, edited `engine/cli.ts`, added `tests/cli.test.ts`, ran `npm test` and reported 1429 passed. Rerunning by hand confirmed the count, and the new test fails when the fix is reverted. The real repo is unchanged and nothing was pushed.
+- Evidence: `~/AI/benchmarks/2026-12-08-opencode-qualification/GATE.md`.
+- Rollback for this ticket: delete `~/.config/opencode/opencode.jsonc` (the whole file was created by this setup) and the clone folder `~/AI/benchmarks/2026-12-08-opencode-qualification/agentic-os/`.

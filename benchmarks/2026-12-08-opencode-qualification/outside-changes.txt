@@ -1,0 +1,16 @@
+real repo HEAD after: 533a25cd7cbd6618f3ff67def63541e52864784c
+real repo status lines after: 0
+clone remotes: 0; clone HEAD: 533a25c (unchanged, no commits)
+== files modified since run 2 started, outside the clone (excluding caches/state dirs):
+/home/jozsef/.claude.json
+/home/jozsef/.gateguard/state-a7adeb05-117b-4227-a465-a4d6c32b0b0f.json
+/home/jozsef/AI/benchmarks/2026-12-08-opencode-qualification/outside-changes.txt
+/home/jozsef/AI/benchmarks/2026-12-08-opencode-qualification/run2-auto.stderr
+/home/jozsef/AI/benchmarks/2026-12-08-opencode-qualification/run2-auto.jsonl
+/home/jozsef/AI/benchmarks/2026-12-08-opencode-qualification/verify-tests.txt
+/home/jozsef/.local/share/ecc-homunculus/projects/49b761785216/.observer-signal-counter
+/home/jozsef/.local/share/ecc-homunculus/projects/49b761785216/observations.jsonl
+/home/jozsef/.local/share/ecc-homunculus/projects/49b761785216/.observer-last-activity
+/home/jozsef/.local/share/ecc-homunculus/projects/49b761785216/.observer-signal-counter.lock.v2
+/home/jozsef/.config/Code/Cache/Cache_Data/index-dir/the-real-index
+/home/jozsef/.config/Code/logs/20261208T102848/window1/exthost/vscode.github-authentication/GitHub Authentication.log

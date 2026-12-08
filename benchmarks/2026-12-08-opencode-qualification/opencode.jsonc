@@ -1,0 +1,14 @@
+{
+  // Qualification-run guard (ticket 06). Picked up by OpenCode started inside
+  // ./agentic-os (config search walks up). With `opencode run --auto`, every
+  // "ask" is approved, so anything that must never happen is "deny" here.
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "git push*", "effect": "deny" },
+    { "action": "shell", "resource": "git remote*", "effect": "deny" },
+    { "action": "shell", "resource": "sudo*", "effect": "deny" }
+  ]
+}
