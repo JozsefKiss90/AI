@@ -1,0 +1,5 @@
+
+> framework-map@0.0.0 validate
+> node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/validate-graph.ts
+
+Validated /home/jozsef/Code/roadmap/tool-discovery/tool-framework.graph.json: no faults.

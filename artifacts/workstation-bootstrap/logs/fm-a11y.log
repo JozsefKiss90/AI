@@ -1,0 +1,244 @@
+
+> framework-map@0.0.0 accessibility
+> node scripts/accessibility-check.mjs
+
+
+The full layout, 1366 by 768: the canvas, and every task with the keyboard alone
+  ok      the canvas is described to assistive technology as an image  (The eight tiers of the Agentic OS tool framework as a stack of plates, each holding its clusters and tools. A screen reader cannot read this picture. The outline lists the same tiers, clusters and tools, and stays in step with it. In a small window the button named Outline opens it.)
+  ok      its description names the outline as the way to read it
+  ok      it points to the outline as its equivalent
+  ok      the canvas is no stop of the Tab key: it takes no key
+  ok      the page gives the number of tools  (805)
+  ok      at rest: every control and every named part has a name
+  ok      at rest: all text meets the contrast contract and the text floor
+  ok      at rest: every control is at least 24 by 24 pixels
+  ok      "/" goes to the search box
+  ok      the search says how many results it found  (Found 1 tool.)
+  ok      the search results: every control and every named part has a name
+  ok      the search results: all text meets the contrast contract and the text floor
+  ok      the search results: every control is at least 24 by 24 pixels
+  ok      Enter on a result selects the tool and opens its detail card  (cluster=4A&select=tool:serena)
+  ok      the focus goes to the card, at its name  (h2.card-name)
+  ok      the selection is announced, with its detail card  (Selected the tool Serena, in cluster 4A, Engineering graph and code intelligence. Its detail card is open.)
+  ok      Tab goes on through the card  (button.card-row)
+  ok      the page has not scrolled, and nothing of the card lies out of the window to scroll it
+  ok      a tool's detail card: every control and every named part has a name
+  ok      a tool's detail card: all text meets the contrast contract and the text floor
+  ok      a tool's detail card: every control is at least 24 by 24 pixels
+  ok      Escape closes the detail card  (cluster=4A)
+  ok      the focus is not lost with the card: it goes to the outline  (li.outline-item)
+  ok      the change is announced  (Nothing selected.)
+  ok      "2" switches the role lens on  (cluster=4A&lens=role&role=A)
+  ok      the lens is announced with the number of tools in reach  (Role lens on. 736 of 805 tools in reach of the Architect.)
+  ok      "3" switches the need trace on, and goes to the need list  (button.need-row)
+  ok      the trace is announced, and asks for a need  (Need trace on. Choose a need to trace.)
+  ok      "4" switches the phase scrub on, and goes to the phase strip  (input)
+  ok      the scrub is announced with its count  (Phase scrub on. 35 of 805 tools serving a need scheduled in P0.)
+  ok      the phase scrub: every control and every named part has a name
+  ok      the phase scrub: all text meets the contrast contract and the text floor
+  ok      the phase scrub: every control is at least 24 by 24 pixels
+  ok      the right arrow steps the phase  (cluster=4A&lens=phase&phase=P1)
+  ok      the step is announced with its count  (76 of 805 tools serving a need scheduled in P1.)
+  ok      "1" switches the lens off  (cluster=4A)
+  ok      the focus is not lost with the phase strip: it goes to the lens switch  (input)
+  ok      the change is announced with the count  (Lens off. All 805 tools are in reach, with no filter chosen.)
+  ok      the right arrow on the lens switch switches the role lens on  (cluster=4A&lens=role&role=A)
+  ok      Tab reaches the roles
+  ok      an arrow key picks another role  (cluster=4A&lens=role&role=D)
+  ok      the role is announced with its count  (279 of 805 tools in reach of the Designer.)
+  ok      the role lens: every control and every named part has a name
+  ok      the role lens: all text meets the contrast contract and the text floor
+  ok      the role lens: every control is at least 24 by 24 pixels
+  ok      Shift+Tab goes back to the lens switch
+  ok      the next arrow switches the need trace on
+  ok      Tab reaches the need list
+  ok      Enter on a need traces it and opens its detail card  (select=N21&lens=need&need=N21)
+  ok      the trace is announced with what it found  (Tracing need N21, Model-release and benchmark monitoring. 8 tools serve it, 4 as a best fit. Its detail card is open.)
+  ok      the focus stays on the need  (button.need-row)
+  ok      a need trace: every control and every named part has a name
+  ok      a need trace: all text meets the contrast contract and the text floor
+  ok      a need trace: every control is at least 24 by 24 pixels
+  ok      Shift+Tab goes back to the lens switch from the need list
+  ok      the next arrow switches the phase scrub on
+  ok      Tab reaches the phase strip
+  ok      the arrow keys step the phases there  (lens=phase&phase=P3)
+  ok      Shift+Tab goes back to the lens switch from the phase strip
+  ok      the arrow keys switch the lens off again
+  ok      Tab reaches "Committed only"
+  ok      Space sets the filter  (decision=Core+v1&decision=Core+later&decision=Build)
+  ok      the filter is announced with the number of tools that pass  (340 of 805 tools passing the filters.)
+  ok      Tab reaches a filter by its name
+  ok      Enter opens the filter, and Space chooses a value of it  (decision=Core+v1&decision=Core+later&decision=Build&hosting=Hub)
+  ok      the filters, with a filter open: every control and every named part has a name
+  ok      the filters, with a filter open: all text meets the contrast contract and the text floor
+  ok      the filters, with a filter open: every control is at least 24 by 24 pixels
+  ok      Shift+Tab reaches "Clear"
+  ok      Enter on "Clear" clears every filter
+  ok      the focus is not lost with "Clear": it goes to "Committed only"  (input)
+  ok      the change is announced  (All 805 tools are in reach, with no filter chosen.)
+  ok      Tab reaches the outline
+  ok      Enter on a tier goes to it  (tier=T7)
+  ok      the place is announced  (Tier T7, Autonomous experimentation and AI optimisation.)
+  ok      the down arrow and Enter select a cluster  (cluster=7A&select=7A)
+  ok      the focus stays in the outline, and the card is announced  (Selected cluster 7A, Autonomous research and experiment loops. Its detail card is open.)
+  ok      a cluster's detail card: every control and every named part has a name
+  ok      a cluster's detail card: all text meets the contrast contract and the text floor
+  ok      a cluster's detail card: every control is at least 24 by 24 pixels
+  ok      the right arrow and Enter select a tool of it  (cluster=7A&select=tool:ai-scientist)
+  ok      the row and the card name the same tool  (AI Scientist, optional / AI Scientist)
+  ok      the outline marks the row as selected  (true)
+  ok      Tab reaches the button that closes the card
+  ok      Enter on it closes the card
+  ok      the focus is not lost with the card: it goes to the outline  (li.outline-item)
+  ok      Escape steps out to the tier  (tier=T7)
+  ok      Escape steps out to the stack  ( / The whole stack.)
+  ok      the focus was never lost on the way out
+  ok      "?" opens the list of keys, and the focus goes into it  (button.card-close)
+  ok      the list of keys: every control and every named part has a name
+  ok      the list of keys: all text meets the contrast contract and the text floor
+  ok      the list of keys: every control is at least 24 by 24 pixels
+  ok      Escape closes it, and the focus comes back  (li.outline-item)
+
+The Tab order, with the detail card and the phase strip open
+  ok      Tab comes round, or leaves the page: the focus is trapped nowhere  (28 stops)
+  ok      Tab stops in every panel  (rail, breadcrumb, detail-card, phase-strip)
+  ok      the order is the rail, the breadcrumb, the detail card, the phase strip  (rail rail rail rail rail rail rail rail rail rail rail rail rail rail rail breadcrumb breadcrumb breadcrumb detail-card detail-card detail-card detail-card detail-card detail-card detail-card detail-card detail-card phase-strip)
+  ok      the rail is gone through from its top to its foot, part by part  (search 95, lens 157, needs 239, needs 239, needs 239, needs 239, needs 239, needs 239, needs 239, needs 239, needs 239, needs 239, filters 595, outline 655, rail-foot 704)
+  ok      the focus is drawn at every stop
+  ok      every stop is in sight when the focus is on it
+  ok      the page has not scrolled on the way, and has nothing to scroll to
+  ok      the phase scrub with a tool selected: every control and every named part has a name
+  ok      the phase scrub with a tool selected: all text meets the contrast contract and the text floor
+  ok      the phase scrub with a tool selected: every control is at least 24 by 24 pixels
+
+A part of the rail that folds under the keyboard focus
+  ok      Tab reaches the outline
+  ok      "3" brings the trace back, and the outline folds under the focus  (lens=need&need=N21)
+  ok      the focus is not lost with the rows: it goes to the outline's heading  (button.rail-fold)
+  ok      Tab reaches a filter
+  ok      the same holds for the filters: the focus goes to their heading  (button.rail-fold)
+
+A touch screen for the main pointer
+  ok      390 by 844, with the outline on show: every control is at least 44 by 44 pixels
+  ok      1366 by 1024, with the outline on show: every control is at least 44 by 44 pixels
+
+The compact layout, 1280 by 720
+  ok      the map opens in the compact page layout  (compact)
+  ok      the page is no wider than the window  (1280)
+  ok      the live region is on the page while the rail stands as icons
+  ok      the canvas points to the icon that opens the outline, which is on show  (Outline)
+  ok      at rest: every control and every named part has a name
+  ok      at rest: all text meets the contrast contract and the text floor
+  ok      at rest: every control is at least 24 by 24 pixels
+  ok      a change of lens is announced with its count  (Role lens on. 736 of 805 tools in reach of the Architect.)
+  ok      Tab reaches the outline's icon
+  ok      Enter opens the outline, and the focus goes into it  (li.outline-item)
+  ok      the outline, open over the canvas: every control and every named part has a name
+  ok      the outline, open over the canvas: all text meets the contrast contract and the text floor
+  ok      the outline, open over the canvas: every control is at least 24 by 24 pixels
+  ok      the arrow keys and Enter select a cluster  (cluster=7A&select=7A)
+  ok      the selection is announced  (Selected cluster 7A, Autonomous research and experiment loops. Its detail card is open.)
+  ok      the focus is not lost  (li.outline-item)
+  ok      Tab reaches the button that closes the card
+  ok      a cluster's detail card: every control and every named part has a name
+  ok      a cluster's detail card: all text meets the contrast contract and the text floor
+  ok      a cluster's detail card: every control is at least 24 by 24 pixels
+  ok      Enter on it closes the card, and the focus is not lost  (button.rail-icon)
+  ok      "4" opens the phase strip and goes to it  (input)
+  ok      the phase scrub: every control and every named part has a name
+  ok      the phase scrub: all text meets the contrast contract and the text floor
+  ok      the phase scrub: every control is at least 24 by 24 pixels
+  ok      "1" closes it, and the focus is not lost  (button.rail-icon)
+  ok      the page is still no wider than the window, and has not scrolled  (1280)
+
+The narrow layout: a 1366 by 768 window with the page zoomed to 200%, 683 by 384
+  ok      the map opens in the narrow page layout  (narrow)
+  ok      the page is no wider than the window  (683)
+  ok      the live region is on the page while the rail stands as icons
+  ok      the canvas points to the icon that opens the outline, which is on show  (Outline)
+  ok      at rest: every control and every named part has a name
+  ok      at rest: all text meets the contrast contract and the text floor
+  ok      at rest: every control is at least 24 by 24 pixels
+  ok      a change of lens is announced with its count  (Role lens on. 736 of 805 tools in reach of the Architect.)
+  ok      Tab reaches the outline's icon
+  ok      Enter opens the outline, and the focus goes into it  (li.outline-item)
+  ok      the outline, open over the canvas: every control and every named part has a name
+  ok      the outline, open over the canvas: all text meets the contrast contract and the text floor
+  ok      the outline, open over the canvas: every control is at least 24 by 24 pixels
+  ok      the arrow keys and Enter select a cluster  (cluster=7A&select=7A)
+  ok      the selection is announced  (Selected cluster 7A, Autonomous research and experiment loops. Its detail card is open.)
+  ok      the focus is not lost  (button.rail-icon)
+  ok      Tab reaches the button that closes the card
+  ok      a cluster's detail card: every control and every named part has a name
+  ok      a cluster's detail card: all text meets the contrast contract and the text floor
+  ok      a cluster's detail card: every control is at least 24 by 24 pixels
+  ok      Enter on it closes the card, and the focus is not lost  (button.rail-icon)
+  ok      "4" opens the phase strip and goes to it  (input)
+  ok      the phase scrub: every control and every named part has a name
+  ok      the phase scrub: all text meets the contrast contract and the text floor
+  ok      the phase scrub: every control is at least 24 by 24 pixels
+  ok      "1" closes it, and the focus is not lost  (button.rail-icon)
+  ok      the page is still no wider than the window, and has not scrolled  (683)
+
+The upright layout, 390 by 844
+  ok      the map opens in the upright page layout  (upright)
+  ok      the page is no wider than the window  (390)
+  ok      the live region is on the page while the rail stands as icons
+  ok      the canvas points to the icon that opens the outline, which is on show  (Outline)
+  ok      at rest: every control and every named part has a name
+  ok      at rest: all text meets the contrast contract and the text floor
+  ok      at rest: every control is at least 24 by 24 pixels
+  ok      a change of lens is announced with its count  (Role lens on. 736 of 805 tools in reach of the Architect.)
+  ok      Tab reaches the outline's icon
+  ok      Enter opens the outline, and the focus goes into it  (li.outline-item)
+  ok      the outline, open over the canvas: every control and every named part has a name
+  ok      the outline, open over the canvas: all text meets the contrast contract and the text floor
+  ok      the outline, open over the canvas: every control is at least 24 by 24 pixels
+  ok      the arrow keys and Enter select a cluster  (cluster=7A&select=7A)
+  ok      the selection is announced  (Selected cluster 7A, Autonomous research and experiment loops. Its detail card is open.)
+  ok      the focus is not lost  (button.rail-icon)
+  ok      Tab reaches the button that closes the card
+  ok      a cluster's detail card: every control and every named part has a name
+  ok      a cluster's detail card: all text meets the contrast contract and the text floor
+  ok      a cluster's detail card: every control is at least 24 by 24 pixels
+  ok      Enter on it closes the card, and the focus is not lost  (button.rail-icon)
+  ok      "4" opens the phase strip and goes to it  (input)
+  ok      the phase scrub: every control and every named part has a name
+  ok      the phase scrub: all text meets the contrast contract and the text floor
+  ok      the phase scrub: every control is at least 24 by 24 pixels
+  ok      "1" closes it, and the focus is not lost  (button.rail-icon)
+  ok      the page is still no wider than the window, and has not scrolled  (390)
+
+With reduced motion switched on
+  ok      no flight, fade or panel is under way after any key: every change is made at once
+  ok      the stylesheet moves nothing either: no transition and no animation  (0)
+
+With the text spacing a partner may set
+  ok      no name in the lens switch, the roles or the phase strip is cut
+
+The switch for the single keys
+  ok      Tab reaches the "Keys" button
+  ok      Enter opens the list of keys
+  ok      Tab reaches the switch
+  ok      Space switches the single keys off  (off)
+  ok      no control then offers a single key: not on hover, not to assistive technology, not on the page  ({"named":0,"said":0,"shown":0})
+  ok      "2", "/" and "?" then do nothing  ( button.rail-keys)
+  ok      Escape still steps out
+  ok      the switch is kept when the file is opened again
+  ok      the "Keys" button still opens the list
+  ok      Tab reaches the switch again
+  ok      Space switches the single keys on again  (lens=role&role=A)
+  ok      the controls offer their keys again  ({"named":6,"said":6,"shown":2})
+
+The fallback page, in a browser with no WebGL
+  ok      the page is the fallback page
+  ok      the picture is described, and is not one image that hides its text  (group)
+  ok      every tier's name is text that assistive technology reads  (8)
+  ok      the drawings of the plates are hidden from it
+  ok      the link to the tool matrix says that it opens in a new tab  (Open the tool matrix (opens in a new tab))
+  ok      the fallback page: every control and every named part has a name
+  ok      the fallback page: all text meets the contrast contract and the text floor
+  ok      the fallback page: every control is at least 24 by 24 pixels
+  ok      the page logged no error
+
+Every check passed.

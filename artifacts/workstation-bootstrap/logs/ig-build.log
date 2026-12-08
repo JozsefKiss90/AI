@@ -1,0 +1,54 @@
+
+> ai-disruption-infographics@0.0.0 build
+> npm run tokens && npm run drawings && tsc --noEmit && vite build
+
+
+> ai-disruption-infographics@0.0.0 tokens
+> node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/write-tokens.ts
+
+wrote diagrams/tokens.css
+
+> ai-disruption-infographics@0.0.0 drawings
+> node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/draw.ts && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/draw-shift.ts
+
+wrote diagrams/13-no-new-taylorism.html
+wrote diagrams/14-education-over-exposure.html
+wrote diagrams/01-arc.html
+wrote diagrams/26-sources-and-method.html
+wrote diagrams/12-tasks-have-moved.html
+wrote diagrams/03-few-inputs-under-everything.html
+wrote diagrams/06-entry-level-first.html
+wrote diagrams/08-exposure-is-not-vulnerability.html
+wrote diagrams/09-plan-for-a-range.html
+wrote diagrams/10-few-occupations-carry-the-loss.html
+wrote diagrams/11-wired-belts-rust-first.html
+wrote diagrams/07-visible-is-a-fifth.html
+wrote diagrams/15-four-ways-competition-weakens.html
+wrote diagrams/16-working-knowledge-flows.html
+wrote diagrams/17-open-weights-exit.html
+wrote diagrams/19-sustainable-zone-moves.html
+wrote diagrams/18-what-keeps-it-in-balance.html
+wrote diagrams/20-where-to-build.html
+wrote diagrams/21-start-now.html
+wrote diagrams/22-phases-after.html
+wrote diagrams/23-risks.html
+wrote diagrams/24-pitfalls.html
+wrote diagrams/25-gaps.html
+wrote diagrams/02-agents-take-linked-tasks.html
+wrote diagrams/04-labs-move-into-niches.html
+wrote diagrams/05-ten-trends-five-forces.html
+
+(!) build.outDir must not be the same directory of root or a parent directory of root as this could cause Vite to overwriting source files with build outputs.
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 90 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: ai-disruption-infographics-C8TwaZJ5.js
+[plugin vite:singlefile] Inlining: style-BK7ftBAu.css
+computing gzip size...
+../ai-disruption-infographics.html  2,029.86 kB │ gzip: 575.72 kB
+
+✓ built in 185ms

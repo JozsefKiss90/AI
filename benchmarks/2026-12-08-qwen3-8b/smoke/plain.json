@@ -1,0 +1,55 @@
+[
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Reply with one short sentence: what is 2+2?"
+        }
+      ],
+      "max_tokens": 128,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "2+2 equals 4."
+          }
+        }
+      ],
+      "created": 1796727905,
+      "model": "/home/jozsef/AI/models/Qwen/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 25,
+        "total_tokens": 33,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-oBEOuwdoNJt1ZzPFQ1NXWxvARML4aAeJ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 25,
+        "prompt_ms": 128.754,
+        "prompt_per_token_ms": 5.15016,
+        "prompt_per_second": 194.16872485515015,
+        "predicted_n": 8,
+        "predicted_ms": 67.676,
+        "predicted_per_token_ms": 9.668000000000001,
+        "predicted_per_second": 103.43400910219279
+      }
+    }
+  }
+]

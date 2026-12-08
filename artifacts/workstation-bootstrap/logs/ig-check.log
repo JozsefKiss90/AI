@@ -1,0 +1,28 @@
+
+> ai-disruption-infographics@0.0.0 check
+> node scripts/check.mjs
+
+pass   0    every ledger row has a source, a place and a grade, and names no page the page plan lacks
+           336 rows, 26 planned pages
+pass   fit  at laptop (1366×768) and large screen (2560×1440) every panel is whole inside the window, and no text is under 8.5 px on the laptop
+           smallest text on the laptop: 8.5 px, what-keeps-it-in-balance "Conceptual framework · not a c"
+pass   nav  the probe lists the page plan in order; addresses, keys, controls, act marker and arc map open their pages
+pass   1a   each page has a headline, an act marker, a grade and a source mark that opens
+pass   1b   the set has 15 to 40 pages, every act has a page, and every page of the page plan is built
+pass   2    every claim drawn has a ledger row with a source and a place; every row a page uses is on it; no number without a claim
+           215 rows are used on a page; 121 are marked unused (they name no page)
+pass   3    no page has more than 60 words outside drawing labels
+           arc 39, agents-take-linked-tasks 51, few-inputs-under-everything 47, labs-move-into-niches 47, ten-trends-five-forces 48, entry-level-first 48, visible-is-a-fifth 53, exposure-is-not-vulnerability 60, plan-for-a-range 44, few-occupations-carry-the-loss 54, wired-belts-rust-first 51, tasks-have-moved 58, no-new-taylorism 51, education-over-exposure 43, four-ways-competition-weakens 51, working-knowledge-flows 55, open-weights-exit 46, what-keeps-it-in-balance 45, sustainable-zone-moves 51, where-to-build 50, start-now 43, phases-after 42, risks 55, pitfalls 45, gaps 46, sources-and-method 42
+pass   4    no request leaves the file, no console error, and the file is within 5 MB
+           1.94 MB
+pass   5    contrast holds on every page: 4.5:1 for text (3:1 large), 3:1 for marks
+pass   6    under reduced motion every page shows its still, carrying the same claim ids
+           arc moving, agents-take-linked-tasks moving, few-inputs-under-everything moving, labs-move-into-niches moving, ten-trends-five-forces moving, entry-level-first moving, visible-is-a-fifth moving, exposure-is-not-vulnerability moving, plan-for-a-range moving, few-occupations-carry-the-loss moving, wired-belts-rust-first moving, tasks-have-moved moving, no-new-taylorism moving, education-over-exposure moving, four-ways-competition-weakens moving, working-knowledge-flows moving, open-weights-exit moving, what-keeps-it-in-balance moving, sustainable-zone-moves moving, where-to-build moving, start-now moving, phases-after moving, risks moving, pitfalls moving, gaps moving, sources-and-method moving
+pass   7    one exported image per page at 1920×1080
+pass   8    no word from the feature glossary’s avoid lists is visible
+           110 avoided words
+pass   9    every planning item points to at least one earlier page
+pass   t    no page or drawing holds a colour or font value; the identity keeps its contrast contract; the evidence grades are told apart by line and fill alone
+pass   x    pages that share a finding point at each other, each cross-reference opens the page it names, and every link inside the set opens a built page
+           180 cross-references
+checked 26 page(s): every measurement passes or fails as expected

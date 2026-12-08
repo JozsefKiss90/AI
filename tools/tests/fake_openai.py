@@ -1,0 +1,147 @@
+"""In-process fake of a llama-server style OpenAI-compatible endpoint.
+
+Behaves correctly by default. Each `faults` flag makes it misbehave in one
+specific way, so the tests can show that each smoke check FAILS when it should.
+"""
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+KEY = "test-key"
+
+FAULTS = {
+    "auth_bypass",        # accepts requests without a valid key
+    "no_content",         # replies with empty content
+    "no_stream",          # ignores stream=true and sends one JSON body
+    "ignore_stop",        # does not honour stop sequences
+    "tool_call_no_id",    # tool_calls without an id
+    "tool_call_bad_args", # tool_call arguments that are not JSON
+    "no_tool_call",       # answers in text instead of calling the tool
+    "crash_on_overflow",  # drops the connection and stops serving on overflow
+    "overflow_accepted",  # answers over-context prompts with 200
+    "no_final_answer",    # after a tool result, returns empty content
+    "garbled_reply",      # writes a non-HTTP line instead of a response
+    "overflow_413",       # answers over-context prompts with 413 instead of 400
+    "stream_no_done",     # stream never sends the final [DONE] event
+    "wrong_key_accepted", # rejects a missing key but accepts any key
+}
+
+COUNT = "1 2 3 4 5 6 7 8 9 10"
+
+
+class FakeServer:
+    def __init__(self, faults=(), ctx=512):
+        unknown = set(faults) - FAULTS
+        if unknown:
+            raise ValueError(f"unknown faults: {unknown}")
+        self.faults = set(faults)
+        self.ctx = ctx
+        self.dead = False
+        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+
+    @property
+    def base_url(self):
+        return f"http://127.0.0.1:{self.httpd.server_address[1]}"
+
+    def __enter__(self):
+        self.thread.start()
+        return self
+
+    def __exit__(self, *exc):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+
+    # ------------------------------------------------------------------
+    def _handler(self):
+        fake = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def _json(self, code, obj):
+                body = json.dumps(obj).encode()
+                self.send_response(code)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_POST(self):
+                if fake.dead:
+                    self.close_connection = True
+                    return
+                if self.path != "/v1/chat/completions":
+                    return self._json(404, {"error": {"message": "not found"}})
+                req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if "garbled_reply" in fake.faults:
+                    self.wfile.write(b"garbage\r\n\r\n")
+                    self.close_connection = True
+                    return
+                auth = self.headers.get("Authorization", "")
+                key_ok = auth == f"Bearer {KEY}" or ("wrong_key_accepted" in fake.faults and auth)
+                if not key_ok and "auth_bypass" not in fake.faults:
+                    return self._json(401, {"error": {"code": 401, "message": "Invalid API Key"}})
+                words = sum(len(str(m.get("content") or "").split()) for m in req["messages"])
+                if words > fake.ctx:
+                    if "crash_on_overflow" in fake.faults:
+                        fake.dead = True
+                        self.close_connection = True
+                        return
+                    if "overflow_413" in fake.faults:
+                        return self._json(413, {"error": {"code": 413, "message": "too large"}})
+                    if "overflow_accepted" not in fake.faults:
+                        return self._json(400, {"error": {"code": 400, "type": "exceed_context_size_error",
+                                                          "message": "request exceeds context size"}})
+                msg, finish = fake._reply(req)
+                if req.get("stream") and "no_stream" not in fake.faults:
+                    return self._stream(msg, finish)
+                self._json(200, {"object": "chat.completion",
+                                 "choices": [{"index": 0, "message": msg, "finish_reason": finish}]})
+
+            def _stream(self, msg, finish):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                for tok in (msg.get("content") or "").split(" "):
+                    chunk = {"object": "chat.completion.chunk",
+                             "choices": [{"index": 0, "delta": {"content": tok + " "}, "finish_reason": None}]}
+                    self.wfile.write(f"data: {json.dumps(chunk)}\n\n".encode())
+                end = {"object": "chat.completion.chunk",
+                       "choices": [{"index": 0, "delta": {}, "finish_reason": finish}]}
+                self.wfile.write(f"data: {json.dumps(end)}\n\n".encode())
+                if "stream_no_done" not in fake.faults:
+                    self.wfile.write(b"data: [DONE]\n\n")
+                self.close_connection = True
+
+        return Handler
+
+    def _reply(self, req):
+        faults = self.faults
+        last = req["messages"][-1]
+        if last["role"] == "tool":
+            content = "" if "no_final_answer" in faults else "It is sunny there."
+            return {"role": "assistant", "content": content}, "stop"
+        if req.get("tools"):
+            if "no_tool_call" in faults:
+                return {"role": "assistant", "content": "I think it is sunny."}, "stop"
+            city = str(last["content"]).split(" in ")[-1].rstrip("?. ").split()[0]
+            call = {"type": "function",
+                    "function": {"name": req["tools"][0]["function"]["name"],
+                                 "arguments": "{city" if "tool_call_bad_args" in faults
+                                 else json.dumps({"city": city})}}
+            if "tool_call_no_id" not in faults:
+                call["id"] = f"call_{city}"
+            return {"role": "assistant", "content": None, "tool_calls": [call]}, "tool_calls"
+        if "no_content" in faults:
+            return {"role": "assistant", "content": ""}, "stop"
+        text = COUNT
+        stops = req.get("stop") or []
+        if isinstance(stops, str):
+            stops = [stops]
+        if "ignore_stop" not in faults:
+            for s in stops:
+                if s in text:
+                    text = text[: text.index(s)]
+        return {"role": "assistant", "content": text}, "stop"

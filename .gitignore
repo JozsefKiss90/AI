@@ -1,0 +1,11 @@
+# Large, re-downloadable binaries (pinned + hashed in models/MANIFEST.md and run-log)
+models/*
+!models/MANIFEST.md
+runtimes/
+**/downloads/
+
+# Tool caches
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.serena/

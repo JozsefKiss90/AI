@@ -1,0 +1,3 @@
+LAN address: (redacted, primary IPv4)
+http_code=000
+connection refused/failed (exit 7): not reachable on LAN address

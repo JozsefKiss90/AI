@@ -1,0 +1,14 @@
+memoryHeaps: count = 2
+	memoryHeaps[0]:
+		size   = 65992548352 (0xf5d766000) (61.46 GiB)
+		budget = 65857785856 (0xf556e1000) (61.33 GiB)
+		usage  = 0 (0x00000000) (0.00 B)
+		flags:
+			None
+	memoryHeaps[1]:
+		size   = 34208743424 (0x7f7000000) (31.86 GiB)
+		budget = 32675934208 (0x79ba33000) (30.43 GiB)
+		usage  = 0 (0x00000000) (0.00 B)
+		flags: count = 1
+			MEMORY_HEAP_DEVICE_LOCAL_BIT
+memoryTypes: count = 11

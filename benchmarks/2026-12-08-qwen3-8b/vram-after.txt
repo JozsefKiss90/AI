@@ -1,0 +1,1 @@
+R9700 VRAM after SIGINT shutdown=1420MiB (before load 1426MiB); server exit code 0; log: 'cleaning up before exit'

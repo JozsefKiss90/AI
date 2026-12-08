@@ -1,0 +1,4 @@
+
+> obelisk-r3f-prototype@0.0.0 typecheck
+> tsc --noEmit
+

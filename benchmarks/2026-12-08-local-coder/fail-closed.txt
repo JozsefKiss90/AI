@@ -1,0 +1,8 @@
+## missing
+llama-launch: model missing: /home/jozsef/AI/models/does-not-exist.gguf
+exit=3
+## wrongsize
+llama-launch: size mismatch for /home/jozsef/AI/models/Qwen/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf (5027783488 != 18556689568)
+exit=3
+## pgrep llama-server:
+none

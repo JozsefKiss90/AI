@@ -1,0 +1,5 @@
+
+> ai-disruption-infographics@0.0.0 check:tokens
+> node scripts/tokens-check.mjs
+
+PASS  no page or drawing holds a colour or font value; the identity keeps its contrast and its grades

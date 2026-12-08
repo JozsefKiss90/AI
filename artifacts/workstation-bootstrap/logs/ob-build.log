@@ -1,0 +1,16 @@
+
+> obelisk-r3f-prototype@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2152 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: obelisk-r3f-Dm9o6LZg.js
+[plugin vite:singlefile] Inlining: style-BJIEOULp.css
+computing gzip size...
+dist/obelisk-r3f.html  2,323.54 kB │ gzip: 562.39 kB
+
+✓ built in 242ms

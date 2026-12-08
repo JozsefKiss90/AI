@@ -1,0 +1,7 @@
+0.00.165.746 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon Graphics (RADV GFX1201)) (0000:03:00.0) - 31207 MiB free
+0.00.220.133 I load_tensors: offloaded 37/37 layers to GPU
+0.00.220.136 I load_tensors:   CPU_Mapped model buffer size =   333.84 MiB
+0.00.220.137 I load_tensors:      Vulkan0 model buffer size =  4455.34 MiB
+0.00.647.834 I llama_kv_cache:    Vulkan0 KV buffer size =  1152.00 MiB
+0.00.655.150 I sched_reserve:    Vulkan0 compute buffer size =   112.01 MiB
+0.00.655.151 I sched_reserve: Vulkan_Host compute buffer size =    40.03 MiB

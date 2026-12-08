@@ -1,0 +1,2 @@
+R9700 VRAM: before=1426MiB now=7175MiB delta=5748MiB
+iGPU VRAM now=15MiB

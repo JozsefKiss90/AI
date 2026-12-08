@@ -1,0 +1,8 @@
+	deviceName        = AMD Radeon Graphics (RADV GFX1201)
+		size   = 65992548352 (0xf5d766000) (61.46 GiB)
+		size   = 34208743424 (0x7f7000000) (31.86 GiB)
+	deviceName        = AMD Ryzen 9 9950X 16-Core Processor (RADV RAPHAEL_MENDOCINO)
+		size   = 22713344000 (0x549d22000) (21.15 GiB)
+		size   = 45426688000 (0xa93a44000) (42.31 GiB)
+	deviceName        = llvmpipe (LLVM 20.1.2, 256 bits)
+		size   = 131985100800 (0x1ebaecd000) (122.92 GiB)

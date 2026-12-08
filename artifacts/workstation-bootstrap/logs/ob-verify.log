@@ -1,0 +1,83 @@
+
+> obelisk-r3f-prototype@0.0.0 verify
+> node scripts/verify.mjs
+
+built file: 2.22 MB of 5 MB
+stack-at-rest 1920x1080
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 0.64 units off, turned 0.0e+0 off
+  FAIL  plates: 26.3 px off at T3
+  FAIL  cells: 26.3 px off at 3L
+  furthest off: plates 26.30 px, cells 26.26 px, marks 0.00 px; 32 draw calls, 79492 triangles
+stack-at-rest 1600x1000
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 66.74 units off, turned 0.0e+0 off
+  FAIL  plates: 24.9 px off at T0
+  FAIL  cells: 24.6 px off at 0G
+  furthest off: plates 24.89 px, cells 24.65 px, marks 0.00 px; 32 draw calls, 79492 triangles
+stack-at-rest 390x844
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  plates: 5.2 px off at T2
+  FAIL  cells: 5.2 px off at 3L
+  furthest off: plates 5.15 px, cells 5.15 px, marks 0.00 px; 46 draw calls, 79716 triangles
+one-tier-T6 1920x1080
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 1.50 units off, turned 0.0e+0 off
+  FAIL  plates: 88.1 px off at T3
+  FAIL  cells: 88.1 px off at 3K
+  furthest off: plates 88.10 px, cells 88.10 px, marks 0.00 px; 30 draw calls, 75798 triangles
+one-tier-T6 1600x1000
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 1.50 units off, turned 0.0e+0 off
+  FAIL  plates: 82.8 px off at T3
+  FAIL  cells: 82.8 px off at 3L
+  furthest off: plates 82.80 px, cells 82.80 px, marks 0.00 px; 30 draw calls, 75798 triangles
+one-tier-T6 390x844
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 0.50 units off, turned 0.0e+0 off
+  FAIL  plates: 16.7 px off at T5
+  FAIL  cells: 16.7 px off at 5F
+  furthest off: plates 16.70 px, cells 16.70 px, marks 0.00 px; 24 draw calls, 76002 triangles
+compact-cluster-7A 1920x1080
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 1.50 units off, turned 0.0e+0 off
+  FAIL  plates: 115.0 px off at T3
+  FAIL  cells: 114.9 px off at 3K
+  furthest off: plates 115.00 px, cells 114.90 px, marks 0.00 px; 30 draw calls, 79486 triangles
+compact-cluster-7A 1600x1000
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 1.50 units off, turned 0.0e+0 off
+  FAIL  plates: 114.6 px off at T3
+  FAIL  cells: 114.6 px off at 3L
+  furthest off: plates 114.60 px, cells 114.60 px, marks 0.00 px; 30 draw calls, 79486 triangles
+compact-cluster-7A 390x844
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 0.50 units off, turned 0.0e+0 off
+  FAIL  plates: 38.6 px off at T5
+  FAIL  cells: 38.6 px off at 5E
+  furthest off: plates 38.60 px, cells 38.60 px, marks 0.00 px; 29 draw calls, 79688 triangles
+dense-cluster-1A 1920x1080
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 2.21 units off, turned 0.0e+0 off
+  FAIL  plates: 131.3 px off at T3
+  FAIL  cells: 131.3 px off at 3K
+  FAIL  marks: 0 missing, 4 more than the baseline
+  FAIL  marks: 190.8 px off at tool:addyosmani-agent-skills
+  furthest off: plates 131.34 px, cells 131.34 px, marks 190.77 px; 89 draw calls, 23304 triangles
+dense-cluster-1A 1600x1000
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 2.29 units off, turned 0.0e+0 off
+  FAIL  plates: 131.6 px off at T3
+  FAIL  cells: 131.6 px off at 3K
+  FAIL  marks: 0 missing, 4 more than the baseline
+  FAIL  marks: 190.9 px off at tool:addyosmani-agent-skills
+  furthest off: plates 131.62 px, cells 131.62 px, marks 190.87 px; 89 draw calls, 23304 triangles
+dense-cluster-1A 390x844
+  FAIL  832 tools drawn, the graph holds 805
+  FAIL  camera stands 51.63 units off, turned 0.0e+0 off
+  FAIL  plates: 45.0 px off at T6
+  FAIL  cells: 40.7 px off at 7E
+  FAIL  marks: 0 missing, 4 more than the baseline
+  FAIL  marks: 63.6 px off at tool:addyosmani-agent-skills
+  furthest off: plates 44.98 px, cells 40.73 px, marks 63.60 px; 23 draw calls, 23262 triangles
+53 failed

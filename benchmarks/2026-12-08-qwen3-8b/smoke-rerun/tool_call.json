@@ -1,0 +1,85 @@
+[
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\": \"Paris\"}"
+                },
+                "id": "VC8LtnAb8kptJy4hS5vMwpo9xBeAq8yC"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796728190,
+      "model": "/home/jozsef/AI/models/Qwen/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 162,
+        "total_tokens": 182,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "id": "chatcmpl-513BYVeUfqcHjKmbKGLuTONLaWcd8meC",
+      "timings": {
+        "cache_n": 1,
+        "prompt_n": 161,
+        "prompt_ms": 78.302,
+        "prompt_per_token_ms": 0.48634782608695654,
+        "prompt_per_second": 2056.141605578401,
+        "predicted_n": 20,
+        "predicted_ms": 183.248,
+        "predicted_per_token_ms": 9.644631578947369,
+        "predicted_per_second": 103.68462411595215
+      }
+    }
+  }
+]

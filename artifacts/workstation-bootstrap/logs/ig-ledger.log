@@ -1,0 +1,5 @@
+
+> ai-disruption-infographics@0.0.0 check:ledger
+> node scripts/ledger-check.mjs
+
+pass  the ledger (11 sources, 336 rows) and the page plan (26 pages) agree

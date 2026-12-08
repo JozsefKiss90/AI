@@ -1,0 +1,8 @@
+# Hugging Face LFS metadata (API, revision-pinned) vs local file, 2026-12-08T12:09:38+01:00
+{"sha":"7c41481f57cb95916b40956ab2f0b139b296d974","license":"apache-2.0","file":{"rfilename":"Qwen3-8B-Q4_K_M.gguf","size":5027783488,"lfs_sha256":"d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"}}
+# local:
+5027783488 bytes
+Qwen3-8B-Q4_K_M.gguf: OK
+# download: hf CLI version=2.6.0, installed via 'uv tool install huggingface_hub' at /home/jozsef/.local/bin/hf
+path=/home/jozsef/AI/models/Qwen/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf
+Qwen3-8B-Q4_K_M.gguf: OK

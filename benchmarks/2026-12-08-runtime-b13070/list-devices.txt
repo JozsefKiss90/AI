@@ -1,0 +1,4 @@
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+Available devices:
+  Vulkan0: AMD Radeon Graphics (RADV GFX1201) (32624 MiB, 31184 MiB free)
+  Vulkan1: AMD Ryzen 9 9950X 16-Core Processor (RADV RAPHAEL_MENDOCINO) (64983 MiB, 64954 MiB free)

@@ -1,0 +1,19 @@
+
+> framework-map@0.0.0 test
+> vitest run && python -m unittest discover ../tool-discovery
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./dom" without a file extension (src/build-stamp.ts:9:25). Add the file extension
+  - import "./display" without a file extension (src/dom.ts:6:30). Add the file extension
+  - import "./tokens" without a file extension (src/dom.ts:8:59). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.0 /home/jozsef/Code/roadmap/framework-map
+
+
+ Test Files  25 passed (25)
+      Tests  523 passed (523)
+   Start at  20:39:46
+   Duration  176ms (import 37%, tests 30%, transform 26%, worker 7%)
+
+sh: 1: python: not found
