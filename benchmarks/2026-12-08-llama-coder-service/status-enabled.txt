@@ -1,0 +1,15 @@
+● llama-coder.service - llama.cpp server, local-coder profile (Qwen3-Coder-30B-A3B)
+     Loaded: loaded (/home/jozsef/.config/systemd/user/llama-coder.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-08 13:11:31 CET; 3ms ago
+    Process: 208973 ExecStartPost=/home/jozsef/AI/tools/llama-health.sh /home/jozsef/AI/profiles/local-coder.env 180 (code=exited, status=0/SUCCESS)
+   Main PID: 208972 (llama-server)
+      Tasks: 41 (limit: 140212)
+     Memory: 115.4M (peak: 118.7M)
+        CPU: 1.815s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/llama-coder.service
+             └─208972 /home/jozsef/AI/runtimes/llama.cpp/b13070/llama-server -m /home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf -dev Vulkan0 -ngl 99 -fit off -c 32768 -np 1 -ctk f16 -ctv f16 -fa on --jinja --host 127.0.0.1 --port 8080 --api-key-file /home/jozsef/.config/llama/api-key
+
+Dec 08 13:11:29 System llama-launch.sh[208972]: 0.00.022.595 I srv  llama_server: initializing ...
+Dec 08 13:11:29 System llama-launch.sh[208972]: 0.00.022.606 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+Dec 08 13:11:29 System llama-launch.sh[208972]: 0.00.024.845 I srv    load_model: loading model '/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf'
+Dec 08 13:11:30 System llama-launch.sh[208972]: 0.00.076.489 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden

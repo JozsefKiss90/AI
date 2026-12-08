@@ -1,0 +1,10 @@
+old MainPID=208972
+after 8s: state=active new MainPID=210242 NRestarts=1
+{"status":"ok"} 200
+2026-12-08T13:11:31+01:00 System llama-health.sh[208973]: llama-health: ok, GTT growth 50 MiB (limit 1024)
+2026-12-08T13:11:31+01:00 System systemd[2534]: Started llama-coder.service - llama.cpp server, local-coder profile (Qwen3-Coder-30B-A3B).
+2026-12-08T13:11:48+01:00 System systemd[2534]: llama-coder.service: Main process exited, code=killed, status=9/KILL
+2026-12-08T13:11:53+01:00 System systemd[2534]: llama-coder.service: Scheduled restart job, restart counter is at 1.
+2026-12-08T13:11:55+01:00 System llama-health.sh[210243]: llama-health: ok, GTT growth 46 MiB (limit 1024)
+2026-12-08T13:11:55+01:00 System systemd[2534]: Started llama-coder.service - llama.cpp server, local-coder profile (Qwen3-Coder-30B-A3B).
+2/2 checks passed

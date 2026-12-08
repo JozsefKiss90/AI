@@ -1,0 +1,9 @@
+Created symlink /home/jozsef/.config/systemd/user/default.target.wants/llama-coder.service → /home/jozsef/.config/systemd/user/llama-coder.service.
+cycle 1 enabled: active, health 200, vram 22196 MiB
+Removed "/home/jozsef/.config/systemd/user/default.target.wants/llama-coder.service".
+cycle 1 disabled: inactive/disabled, listeners 0, vram 1469 MiB
+Created symlink /home/jozsef/.config/systemd/user/default.target.wants/llama-coder.service → /home/jozsef/.config/systemd/user/llama-coder.service.
+cycle 2 enabled: active, health 200, vram 22194 MiB
+Removed "/home/jozsef/.config/systemd/user/default.target.wants/llama-coder.service".
+cycle 2 disabled: inactive/disabled, listeners 0, vram 1469 MiB
+installed unit == repo unit

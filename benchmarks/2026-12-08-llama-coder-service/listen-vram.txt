@@ -1,0 +1,2 @@
+LISTEN 0      512        127.0.0.1:8080       0.0.0.0:*    users:(("llama-server",pid=208972,fd=8))
+vram_used_mib=22243

@@ -1,0 +1,1 @@
+Created symlink /home/jozsef/.config/systemd/user/default.target.wants/llama-coder.service → /home/jozsef/AI/systemd/llama-coder.service.

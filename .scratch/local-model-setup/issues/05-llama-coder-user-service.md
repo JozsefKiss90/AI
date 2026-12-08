@@ -6,11 +6,13 @@ Spec: `artifacts/local-model-setup/SPEC.md`
 
 **Blocked by:** 04 Coder baseline profile
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] User unit `llama-coder` reads its launch settings from the `local-coder` profile (no second copy of the flags)
-- [ ] `Restart=on-failure`; killing the process brings it back
-- [ ] After `systemctl --user enable --now llama-coder`, the smoke-check script passes
-- [ ] After `systemctl --user disable --now llama-coder`, port 8080 is closed and VRAM is freed
-- [ ] Still bound to loopback only and still needs the key
-- [ ] Full rollback documented in the run log: delete runtimes and models, disable and remove the unit, remove the OpenCode provider block, `apt remove vulkan-tools`
+- [x] User unit `llama-coder` reads its launch settings from the `local-coder` profile (no second copy of the flags)
+- [x] `Restart=on-failure`; killing the process brings it back
+- [x] After `systemctl --user enable --now llama-coder`, the smoke-check script passes
+- [x] After `systemctl --user disable --now llama-coder`, port 8080 is closed and VRAM is freed
+- [x] Still bound to loopback only and still needs the key
+- [x] Full rollback documented in the run log: delete runtimes and models, disable and remove the unit, remove the OpenCode provider block, `apt remove vulkan-tools`
+
+Evidence: `benchmarks/2026-12-08-llama-coder-service/GATE.md`.

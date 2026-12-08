@@ -1,0 +1,12 @@
+Removed "/home/jozsef/.config/systemd/user/llama-coder.service".
+Removed "/home/jozsef/.config/systemd/user/default.target.wants/llama-coder.service".
+disable returned after 0s
+state=inactive enabled=not-found
+port 8080 listeners: 0
+curl http_code=000 exit=7
+vram_used_mib=1469 gtt_used_mib=132
+no llama-server process
+Stopping llama-coder.service...
+0.23.067.237 I srv    operator(): operator(): cleaning up before exit...
+Stopped llama-coder.service.
+llama-coder.service: Consumed 1.944s CPU time, 118.4M memory peak, 0B memory swap peak.

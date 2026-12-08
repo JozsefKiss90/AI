@@ -44,6 +44,12 @@ if (( need > avail )); then
 fi
 echo "llama-launch: VRAM budget ok: need ${need} MiB of ${avail} MiB available" >&2
 
+# Record GTT (system RAM used by the GPU) before load, so llama-health.sh can
+# detect a spill afterwards. Only under systemd, which sets RUNTIME_DIRECTORY.
+if [[ -n ${RUNTIME_DIRECTORY:-} ]]; then
+  cat "$GPU_SYSFS/mem_info_gtt_used" > "$RUNTIME_DIRECTORY/gtt-before"
+fi
+
 # -fit off: never shrink ctx/offload to make the model fit; fail instead.
 # -ngl 99 on an explicit device: full offload or load failure, never CPU layers.
 exec "$RUNTIME" \

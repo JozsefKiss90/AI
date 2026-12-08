@@ -1,0 +1,8 @@
+Running as unit: llama-failtest.service; invocation ID: 53110529beda4b81be42c95b52f40f87
+Result=exit-code
+NRestarts=0
+ExecMainStatus=4
+ActiveState=failed
+Started llama-failtest.service - /home/jozsef/AI/tools/llama-launch.sh /home/jozsef/AI/profiles/local-coder.env.
+llama-launch: VRAM budget exceeded: need 21793 MiB, available 6327 MiB (total 32624 - in use 22201 - reserve 4096)
+active

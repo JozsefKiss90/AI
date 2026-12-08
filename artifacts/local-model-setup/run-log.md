@@ -28,3 +28,25 @@
 - Carry to 05: health check should fail if GTT grows after load.
 - Evidence: `~/AI/benchmarks/2026-12-08-local-coder/GATE.md`.
 - Rollback: delete `models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/` and its MANIFEST row, `profiles/local-coder.env`, `tools/llama-launch.sh`.
+
+## 2026-12-08: Ticket 05 `llama-coder` user service: PASS
+- `systemd/llama-coder.service` runs `tools/llama-launch.sh profiles/local-coder.env`, so the flags live only in the launcher and profile. `Restart=on-failure`, except for launcher exits 2/3/4, which fail closed instead of looping. Stops with SIGINT.
+- `ExecStartPost=tools/llama-health.sh`: the unit becomes active only after `/health` returns 200 and GTT has grown by ≤ `GTT_GROWTH_LIMIT_MIB` (1024) since before load. Measured growth: +50 MiB.
+- Smoke check 7/7 under the service. SIGKILL → restarted and healthy in 8 s. `disable --now` → port closed, VRAM back to 1469 MiB. Two enable/disable cycles were clean. A second loader started while the service ran was refused (exit 4, no restart).
+- Install the unit by **copy**, not `systemctl link`: `disable` deletes a linked unit's symlink, which breaks the next `enable`.
+- Linger is off, so the service runs only while the user is logged in.
+- Evidence: `~/AI/benchmarks/2026-12-08-llama-coder-service/GATE.md`.
+- Rollback for this ticket: `systemctl --user disable --now llama-coder && rm ~/.config/systemd/user/llama-coder.service && systemctl --user daemon-reload`.
+
+## Full rollback (whole local-model setup)
+Run these in order; each step is independent of the ones after it.
+1. Stop and remove the service:
+   `systemctl --user disable --now llama-coder; rm -f ~/.config/systemd/user/llama-coder.service; systemctl --user daemon-reload; systemctl --user reset-failed`
+2. Remove the OpenCode provider: delete the `local-coder` provider block (and any `model` entry pointing at it) from `~/.config/opencode/opencode.json`. This block is added in ticket 06. Leave `~/.config/opencode/service.json` alone; it predates this setup (2026-12-06).
+3. Delete runtimes: `rm -rf ~/AI/runtimes/llama.cpp` (b13070, the `current` symlink, `downloads/`).
+4. Delete models: `rm -rf ~/AI/models/Qwen ~/AI/models/unsloth`, then clear the rows in `~/AI/models/MANIFEST.md`.
+5. Delete the API key: `rm ~/.config/llama/api-key` (and `rmdir ~/.config/llama`).
+6. Optional, to remove the tooling and records too: `~/AI/profiles/`, `~/AI/tools/`, `~/AI/systemd/`, and `~/AI/benchmarks/2026-12-08-*`. All of these are in git (except models and runtimes), so `git` history keeps a copy.
+7. Remove the HF CLI: `uv tool uninstall huggingface_hub`.
+8. The only privileged step: `sudo apt remove vulkan-tools`.
+Check: `systemctl --user status llama-coder` says the unit is not found; nothing is listening on 8080 (`ss -ltn | grep 8080` prints nothing); `du -sh ~/AI` is back to a few MB.
