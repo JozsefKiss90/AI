@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/581331467451/scratchpad/compare/coder-r2/agentic-os
+
+
+ Test Files  32 passed | 1 skipped (33)
+      Tests  1429 passed | 3 skipped (1432)
+   Start at  20:56:28
+   Duration  13.53s (tests 75%, import 15%, transform 10%)
+

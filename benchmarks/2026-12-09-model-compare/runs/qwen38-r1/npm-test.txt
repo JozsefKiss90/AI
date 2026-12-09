@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/581331467451/scratchpad/compare/qwen38-r1/agentic-os
+
+
+ Test Files  32 passed | 1 skipped (33)
+      Tests  1429 passed | 3 skipped (1432)
+   Start at  21:24:09
+   Duration  12.67s (tests 75%, import 19%, transform 6%)
+

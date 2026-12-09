@@ -1,0 +1,50 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/581331467451/scratchpad/compare/coder-r1/agentic-os
+
+ ❯ tests/cli.test.ts (2 tests | 1 failed) 5ms
+   ❯ CLI command handling (2)
+     × should list commands in alphabetical order for unknown command 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cli.test.ts > CLI command handling > should list commands in alphabetical order for unknown command
+AssertionError: expected [ 'generate', 'lint', …(8) ] to deeply equal [ 'export-schemas', …(9) ]
+
+- Expected
++ Received
+
+  [
+-   "export-schemas",
+-   "export-state",
+    "generate",
+    "lint",
+-   "normalise",
+-   "presence",
++   "sync-matrix",
+    "promote",
+-   "prune",
+    "retire",
+-   "sync-matrix",
++   "presence",
++   "normalise",
++   "prune",
++   "export-state",
++   "export-schemas",
+  ]
+
+ ❯ tests/cli.test.ts:23:28
+     21|       // Check if commands are sorted alphabetically
+     22|       const sortedCommands = [...commandNames].sort();
+     23|       expect(commandNames).toEqual(sortedCommands);
+       |                            ^
+     24|     }
+     25|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  20:55:30
+   Duration  216ms (import 72%, transform 23%, tests 3%, worker 1%)
+

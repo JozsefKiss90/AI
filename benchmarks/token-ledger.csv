@@ -3,3 +3,8 @@ Dec 09 20:44:18,llama-qwen38,809,504,41,463,0.23,198,32.2,baseline-fixed-prompt
 Dec 09 20:44:32,llama-qwen38,810,13401,13391,10,13.58,20,32.0,baseline-fixed-prompt
 Dec 09 20:44:42,llama-qwen38,1039,504,4,500,0.08,185,32.1,baseline-fixed-prompt
 Dec 09 20:44:43,llama-qwen38,1040,13401,4,13397,0.09,31,31.6,baseline-fixed-prompt
+Dec 09 20:52:47,llama-qwen38,1257,504,4,500,0.09,156,32.2,fixed-noclaude-standalone
+Dec 09 20:52:56,llama-qwen38,1258,6364,6354,10,6.41,62,31.6,fixed-noclaude-standalone
+Dec 09 20:53:16,llama-qwen38,1482,504,4,500,0.08,386,32.1,fixed-claude-standalone
+Dec 09 20:53:31,llama-qwen38,1483,13401,13391,10,13.67,27,31.7,fixed-claude-standalone
+Dec 09 20:53:37,llama-qwen38,1906,504,4,500,0.09,158,32.1,fixed-noskills-standalone

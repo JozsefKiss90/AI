@@ -1,0 +1,55 @@
+diff --git a/engine/cli.ts b/engine/cli.ts
+index 300a8a4..6796cd5 100644
+--- a/engine/cli.ts
++++ b/engine/cli.ts
+@@ -32,7 +32,7 @@ export function runCli(argv: string[], env: Env = process.env): CommandResult {
+   const command = name !== undefined && Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : undefined;
+   if (command === undefined) {
+     const problem = name === undefined ? 'No command given.' : `There is no command "${name}".`;
+-    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).join(', ')}\n` };
++    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).sort().join(', ')}\n` };
+   }
+   try {
+     return command(args, env);
+diff --git a/tests/cli.test.ts b/tests/cli.test.ts
+new file mode 100644
+index 0000000..5376131
+--- /dev/null
++++ b/tests/cli.test.ts
+@@ -0,0 +1,36 @@
++// The command line itself: an unknown or missing command exits with code 2 and
++// lists the commands it does have, in alphabetical order.
++import { describe, expect, test } from 'vitest';
++import { runCli } from '@/engine/cli';
++
++/** The command names on the "Commands:" line of a usage message. */
++function commandNames(stderr: string): string[] {
++  const line = stderr.split('\n').find((line) => line.startsWith('Commands: '));
++  expect(line).toBeDefined();
++  return line!.slice('Commands: '.length).trim().split(', ');
++}
++
++describe('runCli with an unknown or missing command', () => {
++  test('an unknown command exits with code 2 and names it', () => {
++    const result = runCli(['frobnicate'], {});
++
++    expect(result.exitCode).toBe(2);
++    expect(result.stderr).toContain('There is no command "frobnicate".');
++  });
++
++  test('no command at all exits with code 2', () => {
++    const result = runCli([], {});
++
++    expect(result.exitCode).toBe(2);
++    expect(result.stderr).toContain('No command given.');
++  });
++
++  test('the "Commands:" line lists the command names in alphabetical order', () => {
++    const result = runCli(['frobnicate'], {});
++
++    const names = commandNames(result.stderr);
++
++    expect(names.length).toBeGreaterThan(0);
++    expect(names).toEqual([...names].sort());
++  });
++});

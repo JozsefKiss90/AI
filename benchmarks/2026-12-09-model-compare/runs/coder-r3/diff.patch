@@ -1,0 +1,40 @@
+diff --git a/engine/cli.ts b/engine/cli.ts
+index 300a8a4..3f2102f 100644
+--- a/engine/cli.ts
++++ b/engine/cli.ts
+@@ -32,7 +32,8 @@ export function runCli(argv: string[], env: Env = process.env): CommandResult {
+   const command = name !== undefined && Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : undefined;
+   if (command === undefined) {
+     const problem = name === undefined ? 'No command given.' : `There is no command "${name}".`;
+-    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).join(', ')}\n` };
++    const sortedCommands = Object.keys(COMMANDS).sort();
++    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${sortedCommands.join(', ')}\n` };
+   }
+   try {
+     return command(args, env);
+diff --git a/tests/cli.test.ts b/tests/cli.test.ts
+new file mode 100644
+index 0000000..7a30b8e
+--- /dev/null
++++ b/tests/cli.test.ts
+@@ -0,0 +1,19 @@
++import { describe, it, expect } from 'vitest';
++import { runCli } from '../engine/cli';
++
++describe('runCli', () => {
++  it('should return exit code 2 for unknown command', () => {
++    const result = runCli(['unknown-command']);
++    expect(result.exitCode).toBe(2);
++  });
++
++  it('should list commands in alphabetical order', () => {
++    const result = runCli(['unknown-command']);
++    const commandsLine = result.stderr.split('\n')[1]; // Get the "Commands:" line
++    const commands = commandsLine.replace('Commands: ', '').split(', ').filter(Boolean);
++    
++    // Check that commands are sorted alphabetically
++    const sortedCommands = [...commands].sort();
++    expect(commands).toEqual(sortedCommands);
++  });
++});
+\ No newline at end of file

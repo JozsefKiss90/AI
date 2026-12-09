@@ -63,5 +63,6 @@ fi
 exec "$RUNTIME" \
   -m "$MODEL_PATH" -dev "$DEVICE" -ngl 99 -fit off \
   -c "$CTX_SIZE" -np 1 -ctk f16 -ctv f16 -fa on --jinja \
+  --cache-ram "${CACHE_RAM_MIB:-8192}" \
   --host 127.0.0.1 --port "$PORT" --api-key-file "$API_KEY_FILE" \
   "$@"

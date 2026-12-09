@@ -26,7 +26,7 @@ A slower, stronger dense model for harder tasks (ticket 07). It cannot share the
 |---|---|---|
 | Model | Qwen3-Coder-30B-A3B, MoE | Qwen3.8 27B, dense |
 | Port | 8080 | 8081 |
-| Context | 32K | 128K |
+| Context | 64K | 128K |
 | Speed (decode / prompt) | ~175 / ~3700 t/s | ~32 / ~1000 t/s (23 / 700 at 118K) |
 | VRAM, whole card | ~22 GiB | ~24.3 GiB |
 | OpenCode model | `local/local-coder` | `local-qwen38/qwen38-27b` |
@@ -68,7 +68,7 @@ systemctl --user is-active llama-coder; systemctl --user is-enabled llama-coder
 ~/AI/tools/llama-health.sh ~/AI/profiles/local-coder.env 10 && echo healthy
 
 # Full endpoint check (answer, auth, streaming, stop, tool call, over-long prompt, multi-turn)
-python3 ~/AI/tools/smoke_check.py --ctx 32768 --out /tmp/smoke \
+python3 ~/AI/tools/smoke_check.py --ctx 65536 --out /tmp/smoke \
   --checks plain,auth,stream,stop,tool_call,overflow,multi_turn
 
 # GPU memory, in MiB
@@ -105,7 +105,7 @@ Lines starting with `llama-launch:` or `llama-health:` come from our scripts; ev
 - **One-shot, attended:** `opencode run "<task>"`. Every "ask" is rejected, because nobody can answer it, so the model can only read and describe.
 - **One-shot, unattended:** `opencode run --auto "<task>"` approves everything that isn't explicitly denied. Only do this in a throwaway clone or worktree. Put a guard `opencode.jsonc` in the folder above it that denies `external_directory`, `git push*`, `git remote*` and `sudo*`; see `~/AI/benchmarks/2026-12-08-opencode-qualification/opencode.jsonc`. Afterwards, check `git status` in the real repo.
 - **The service must be running.** If it isn't, OpenCode reports a connection error to `127.0.0.1:8080`.
-- **Context:** OpenCode's own prompt and tools take about 10K of the 32K tokens. For long tasks, split the work rather than raising the limit (see §6.1).
+- **Context:** OpenCode's own prompt and tools take about 10K of the 64K tokens. For long tasks, split the work rather than raising the limit (see §6.1).
 - **Config changes:** run `opencode service restart` after editing `opencode.jsonc` or rotating the key, so the background server reloads them.
 
 ## 6. Making changes
@@ -114,11 +114,11 @@ The rule: **settings live in the profile, nowhere else.** The launcher refuses `
 
 ### 6.1 Context size
 
-1. Each token of context costs 96 KiB of VRAM (`KV_BYTES_PER_TOKEN`), so 32K uses 3 GiB.
+1. Each token of context costs 96 KiB of VRAM (`KV_BYTES_PER_TOKEN`), so 64K uses 6 GiB.
 2. The launcher's budget check is model 17,697 MiB + KV + 1,024 MiB margin ≤ free VRAM − 4,096 MiB reserve. With only the desktop running, the largest context that passes is roughly 88K tokens.
 3. Change `CTX_SIZE`, restart the service, and run the smoke check with `--ctx <new>`.
 4. Then update `limit.context` in `~/.config/opencode/opencode.jsonc` to the same number.
-5. Only 32K has been measured (peak VRAM, long-prompt answer). Re-measure before you rely on a bigger value, and record the result in the profile's `TESTED_LIMITS`.
+5. 32K and 64K have been measured (peak VRAM, long-prompt answer). Re-measure before you rely on a bigger value, and record the result in the profile's `TESTED_LIMITS`.
 
 ### 6.2 Service unit
 
@@ -174,7 +174,7 @@ Other symptoms:
 - **"Unit llama-coder.service not found":** the installed copy is missing. Re-run the install line in §6.2, then `enable --now`.
 - **Port 8080 already in use:** `ss -ltnp | grep 8080` shows the culprit. A leftover manual `llama-launch.sh` run is the usual one; stop it with Ctrl-C or `kill -INT <pid>`.
 - **401 from the endpoint:** the client sent no key or a stale one. Check that it reads `~/.config/llama/api-key`; after a rotation, restart the client.
-- **HTTP 400 "exceeds the available context size":** the prompt is longer than 32K tokens. This is expected; the server keeps running. Shorten the input or start a new OpenCode session.
+- **HTTP 400 "exceeds the available context size":** the prompt is longer than the context (64K tokens for the coder, 128K for Qwen3.8). This is expected; the server keeps running. Shorten the input or start a new OpenCode session.
 - **Slow replies:** normal decode speed is about 175 tokens/s on a short context and about 96 tokens/s at 25K. Much slower usually means a spill (run the health check) or another program using the GPU.
 - **Not running after a reboot:** it starts only once you log in (linger is off). Check `systemctl --user is-enabled llama-coder` says `enabled`.
 

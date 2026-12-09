@@ -1,0 +1,50 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/581331467451/scratchpad/compare/qwen38-r2/agentic-os
+
+ ❯ tests/cli.test.ts (3 tests | 1 failed) 5ms
+   ❯ runCli with a command it does not know (3)
+     × the Commands line lists the commands in alphabetical order 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cli.test.ts > runCli with a command it does not know > the Commands line lists the commands in alphabetical order
+AssertionError: expected [ 'generate', 'lint', …(8) ] to deeply equal [ 'export-schemas', …(9) ]
+
+- Expected
++ Received
+
+  [
+-   "export-schemas",
+-   "export-state",
+    "generate",
+    "lint",
+-   "normalise",
+-   "presence",
++   "sync-matrix",
+    "promote",
+-   "prune",
+    "retire",
+-   "sync-matrix",
++   "presence",
++   "normalise",
++   "prune",
++   "export-state",
++   "export-schemas",
+  ]
+
+ ❯ tests/cli.test.ts:36:22
+     34|     expect(commands).toContain('sync-matrix');
+     35|     // And it must already be in alphabetical order.
+     36|     expect(commands).toEqual([...commands].sort());
+       |                      ^
+     37|   });
+     38| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  21:26:47
+   Duration  217ms (import 71%, transform 23%, tests 4%, worker 2%)
+

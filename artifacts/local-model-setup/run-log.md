@@ -68,3 +68,16 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - Shared-tool fixes: `llama-launch.sh` waits up to 15 s (`BUDGET_WAIT_S`) for VRAM freed by a just-stopped server; `llama-health.sh` stops waiting when `$MAINPID` exits.
 - Evidence: `~/AI/benchmarks/2026-12-09-local-qwen38/GATE.md`.
 - Rollback for this ticket: `systemctl --user disable --now llama-qwen38; rm ~/.config/systemd/user/llama-qwen38.service; systemctl --user daemon-reload`; delete the `local-qwen38` provider block from `~/.config/opencode/opencode.jsonc`; `rm -rf ~/AI/models/unsloth/Qwen3.8-27B-GGUF` and its manifest row; `rm ~/AI/profiles/local-qwen38.env ~/AI/systemd/llama-qwen38.service`.
+
+## 2026-12-09: Model comparison on the ticket 06 task (local-coder vs local-qwen38)
+- 3 runs each, fresh clones @ 533a25c. Both models fixed it 6/6, with the suite green and the new test catching a revert. Median wall time: coder 53 s, qwen38 171 s (3.2x).
+- Qwen3.8 wrote stronger tests (covered the missing-command case, not vacuous, repo conventions) and reported accurately 3/3. Coder: weaker tests 3/3, false claims in 2/3 final reports.
+- Two first qwen38 runs invalidated by a shared OpenCode service restart (another session plus an open OpenCode window); rerun with `opencode run --standalone`. Use `--standalone` for benchmark runs.
+- Evidence: `~/AI/benchmarks/2026-12-09-model-compare/RESULTS.md`.
+
+## 2026-12-09: local-coder context 32K → 64K, host-RAM prompt cache
+- Another session raised `CTX_SIZE` to 65536 and added `CACHE_RAM_MIB=32768` (`--cache-ram`) to both profiles; this entry validates the coder change.
+- Smoke 7/7 (incl. 5 multi-turn tool rounds). 59.4K-token needle answered correctly in 43 s (prompt 1380 t/s, decode 64 t/s). 69.3K tokens → HTTP 400, server stays up. Peak 25,316 MiB whole card; GTT growth 80 MiB.
+- OpenCode `local/local-coder` limit raised to 65536. Profile `TESTED_LIMITS`/`PEAK_VRAM_GIB` updated; OPERATIONS.md 32K references updated.
+- Rollback: `CTX_SIZE=32768` in the profile and `"context": 32768` in `~/.config/opencode/opencode.jsonc`, then restart llama-coder.
+- Evidence: `~/AI/benchmarks/2026-12-09-local-coder-64k/`.

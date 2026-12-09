@@ -1,0 +1,21 @@
+== coder-r2
+opencode_rc=0 wall_s=53
+npm_test_rc=0
+mutation_rc=1
+== coder-r3
+opencode_rc=0 wall_s=38
+npm_test_rc=0
+mutation_rc=1
+switched: active
+== qwen38-r1
+opencode_rc=1 wall_s=25
+npm_test_rc=0
+mutation_rc=no-test-file
+== qwen38-r2
+opencode_rc=0 wall_s=313
+npm_test_rc=0
+mutation_rc=1
+== qwen38-r3
+opencode_rc=0 wall_s=189
+npm_test_rc=0
+mutation_rc=1

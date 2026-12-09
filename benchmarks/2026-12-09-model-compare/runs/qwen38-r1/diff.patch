@@ -1,0 +1,48 @@
+diff --git a/engine/cli.ts b/engine/cli.ts
+index 300a8a4..6796cd5 100644
+--- a/engine/cli.ts
++++ b/engine/cli.ts
+@@ -32,7 +32,7 @@ export function runCli(argv: string[], env: Env = process.env): CommandResult {
+   const command = name !== undefined && Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : undefined;
+   if (command === undefined) {
+     const problem = name === undefined ? 'No command given.' : `There is no command "${name}".`;
+-    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).join(', ')}\n` };
++    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).sort().join(', ')}\n` };
+   }
+   try {
+     return command(args, env);
+diff --git a/tests/cli.test.ts b/tests/cli.test.ts
+new file mode 100644
+index 0000000..5ac9035
+--- /dev/null
++++ b/tests/cli.test.ts
+@@ -0,0 +1,29 @@
++import { describe, expect, test } from 'vitest';
++import { runCli } from '@/engine/cli';
++
++/** The command names on the "Commands:" line of a run's stderr. */
++function commandNames(stderr: string): string[] {
++  const line = stderr.split('\n').find((line) => line.startsWith('Commands: '));
++  if (line === undefined) return [];
++  return line.slice('Commands: '.length).split(', ');
++}
++
++describe('runCli with a command it does not have', () => {
++  test('returns exit code 2 for an unknown command, or for none at all', () => {
++    expect(runCli(['frobnicate'], {}).exitCode).toBe(2);
++    expect(runCli(['frobnicate'], {}).stderr).toContain('There is no command "frobnicate".');
++    expect(runCli([], {}).exitCode).toBe(2);
++    expect(runCli([], {}).stderr).toContain('No command given.');
++  });
++
++  test('lists the commands it does have, in alphabetical order', () => {
++    const result = runCli(['frobnicate'], {});
++
++    const names = commandNames(result.stderr);
++
++    expect(names).toContain('generate');
++    expect(names).toContain('lint');
++    expect(names).toContain('sync-matrix');
++    expect(names).toEqual([...names].sort());
++  });
++});

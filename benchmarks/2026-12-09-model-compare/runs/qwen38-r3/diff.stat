@@ -1,0 +1,3 @@
+ engine/cli.ts     |  2 +-
+ tests/cli.test.ts | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+), 1 deletion(-)

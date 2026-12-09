@@ -1,0 +1,8 @@
+== qwen38-r1
+opencode_rc=0 wall_s=171
+npm_test_rc=0
+mutation_rc=1
+== qwen38-r2
+opencode_rc=0 wall_s=131
+npm_test_rc=0
+mutation_rc=1

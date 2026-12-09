@@ -1,0 +1,13 @@
+{
+ "http": 400,
+ "elapsed_s": 0.0,
+ "error": {
+  "error": {
+   "code": 400,
+   "message": "request (69344 tokens) exceeds the available context size (65536 tokens), try increasing it",
+   "type": "exceed_context_size_error",
+   "n_prompt_tokens": 69344,
+   "n_ctx": 65536
+  }
+ }
+}

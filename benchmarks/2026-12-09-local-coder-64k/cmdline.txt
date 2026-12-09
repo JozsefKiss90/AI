@@ -1,0 +1,1 @@
+/home/jozsef/AI/runtimes/llama.cpp/b13070/llama-server -m /home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf -dev Vulkan0 -ngl 99 -fit off -c 65536 -np 1 -ctk f16 -ctv f16 -fa on --jinja --cache-ram 32768 --host 127.0.0.1 --port 8080 --api-key-file /home/jozsef/.config/llama/api-key 
