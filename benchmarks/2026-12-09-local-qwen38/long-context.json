@@ -1,0 +1,25 @@
+{
+ "elapsed_s": 170.6,
+ "usage": {
+  "completion_tokens": 96,
+  "prompt_tokens": 117723,
+  "total_tokens": 117819,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 117723,
+  "prompt_ms": 166412.282,
+  "prompt_per_token_ms": 1.4135919234134366,
+  "prompt_per_second": 707.417737351862,
+  "predicted_n": 96,
+  "predicted_ms": 4157.29,
+  "predicted_per_token_ms": 43.76094736842105,
+  "predicted_per_second": 22.851424846474504
+ },
+ "answer": "CRIMSON-WALRUS-42",
+ "reasoning_chars": 311,
+ "correct": true
+}

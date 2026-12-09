@@ -1,0 +1,2 @@
+llama-launch: VRAM budget exceeded: need 21793 MiB, available 3866 MiB (total 32624 - in use 24662 - reserve 4096)
+exit=4 after 15s

@@ -1,0 +1,17 @@
+[0m
+> build · qwen38-27b
+[0m→ [0mRead stats.py 
+> build · qwen38-27b
+No — for even-length lists it returns the upper-middle element at index `n // 2` instead of the average of the two middle values, so `median([1, 2, 3, 4])` gives `3` instead of `2.5`. The fix is to average `xs[mid - 1]` and `xs[mid]` when the length is even.
+
+Fixed function (shown only, no file edited):
+
+```python
+def median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    mid = n // 2
+    if n % 2 == 0:
+        return (xs[mid - 1] + xs[mid]) / 2
+    return xs[mid]
+```

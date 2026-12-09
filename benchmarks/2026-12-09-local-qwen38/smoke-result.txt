@@ -1,0 +1,8 @@
+PASS plain: '2+2 equals 4.'
+PASS auth: no key=401, wrong key=401
+PASS stream: 20 content chunks, finish_reason=stop, ends with [DONE]
+PASS stop: stopped at '1 2 3 4 5'
+PASS tool_call: id=JYZKebJEnGpusopaALznZWbYjjObwyWc args={'city': 'Paris'}
+PASS overflow: HTTP 400 exceed_context_size_error 'request (262196 tokens) exceeds the available context size ('; server still answers
+PASS multi_turn: 5 rounds, each a valid tool call followed by an answer
+7/7 checks passed

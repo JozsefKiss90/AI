@@ -1,0 +1,2 @@
+llama-launch: model missing: /home/jozsef/AI/models/unsloth/Qwen3.8-27B-GGUF/missing.gguf
+exit=3

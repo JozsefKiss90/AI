@@ -1,5 +1,7 @@
 # Local model setup: run log
 
+Day-to-day operation (start/stop, checks, changes, troubleshooting): see `OPERATIONS.md`.
+
 ## 2026-12-08: Ticket 01 GPU visibility gate: PASS
 - Installed `vulkan-tools` (the only sudo step). R9700 visible as a discrete GPU with a 31.86 GiB device-local heap.
 - Evidence: `~/AI/benchmarks/2026-12-08-gpu-visibility/GATE.md`.
@@ -57,3 +59,12 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - On a no-remote clone of `agentic-os` @ 533a25c, OpenCode read files, edited `engine/cli.ts`, added `tests/cli.test.ts`, ran `npm test` and reported 1429 passed. Rerunning by hand confirmed the count, and the new test fails when the fix is reverted. The real repo is unchanged and nothing was pushed.
 - Evidence: `~/AI/benchmarks/2026-12-08-opencode-qualification/GATE.md`.
 - Rollback for this ticket: delete `~/.config/opencode/opencode.jsonc` (the whole file was created by this setup) and the clone folder `~/AI/benchmarks/2026-12-08-opencode-qualification/agentic-os/`.
+
+## 2026-12-09: Ticket 07 second profile `local-qwen38` (Qwen3.8 27B): PASS
+- Model: `unsloth/Qwen3.8-27B-GGUF` @ 4af51b35, UD-Q4_K_M, sha256 verified, manifest row added. Text only.
+- Profile `~/AI/profiles/local-qwen38.env`: 128K context, port **8081**. Peak 24.3 GiB whole card at a 117.7K prompt. Bench pp2048 1027 t/s, tg256 32 t/s (local-coder: 3765 / 175).
+- Service `llama-qwen38` (`~/AI/systemd/llama-qwen38.service`, copy-installed) with `Conflicts=`/`After=llama-coder.service`: starting one stops the other. Neither unit is enabled at login (`llama-coder` was already disabled); start the one you need. Enable at most one.
+- OpenCode: provider `local-qwen38`, model `local-qwen38/qwen38-27b`; default model unchanged.
+- Shared-tool fixes: `llama-launch.sh` waits up to 15 s (`BUDGET_WAIT_S`) for VRAM freed by a just-stopped server; `llama-health.sh` stops waiting when `$MAINPID` exits.
+- Evidence: `~/AI/benchmarks/2026-12-09-local-qwen38/GATE.md`.
+- Rollback for this ticket: `systemctl --user disable --now llama-qwen38; rm ~/.config/systemd/user/llama-qwen38.service; systemctl --user daemon-reload`; delete the `local-qwen38` provider block from `~/.config/opencode/opencode.jsonc`; `rm -rf ~/AI/models/unsloth/Qwen3.8-27B-GGUF` and its manifest row; `rm ~/AI/profiles/local-qwen38.env ~/AI/systemd/llama-qwen38.service`.

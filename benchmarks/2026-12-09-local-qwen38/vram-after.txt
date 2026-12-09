@@ -1,0 +1,1 @@
+vram after stop: 1345 MiB (before load: 1366)

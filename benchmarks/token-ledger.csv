@@ -1,0 +1,5 @@
+time,service,task,prompt_total,evaluated,reused,prefill_s,generated,decode_tps,label
+Dec 09 20:44:18,llama-qwen38,809,504,41,463,0.23,198,32.2,baseline-fixed-prompt
+Dec 09 20:44:32,llama-qwen38,810,13401,13391,10,13.58,20,32.0,baseline-fixed-prompt
+Dec 09 20:44:42,llama-qwen38,1039,504,4,500,0.08,185,32.1,baseline-fixed-prompt
+Dec 09 20:44:43,llama-qwen38,1040,13401,4,13397,0.09,31,31.6,baseline-fixed-prompt

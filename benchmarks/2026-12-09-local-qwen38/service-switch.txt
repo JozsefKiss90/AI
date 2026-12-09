@@ -1,0 +1,23 @@
+== coder started: coder=active qwen38=inactive
+== start qwen38 rc=0 (2s): coder=inactive qwen38=active
+== start coder rc=0 (2s): coder=active qwen38=inactive
+== start qwen38 rc=0 (2s): coder=inactive qwen38=active
+llama-health: /health not ready after 300s
+llama-launch: VRAM budget ok: need 21793 MiB of 27261 MiB available
+llama-health: ok, GTT growth 50 MiB (limit 1024)
+llama-launch: VRAM budget exceeded: need 25012 MiB, available 13559 MiB (total 32624 - in use 14969 - reserve 4096)
+llama-health: server process 65473 exited before /health was ready
+llama-launch: VRAM budget exceeded: need 21793 MiB, available 14506 MiB (total 32624 - in use 14022 - reserve 4096)
+llama-health: server process 65490 exited before /health was ready
+llama-launch: VRAM budget exceeded: need 25012 MiB, available 15454 MiB (total 32624 - in use 13074 - reserve 4096)
+llama-health: server process 65504 exited before /health was ready
+llama-launch: VRAM budget ok: need 21793 MiB of 27261 MiB available
+llama-health: ok, GTT growth 48 MiB (limit 1024)
+llama-launch: VRAM budget ok: need 21793 MiB of 27269 MiB available
+llama-health: ok, GTT growth 48 MiB (limit 1024)
+llama-launch: VRAM budget ok: need 25012 MiB of 26764 MiB available
+llama-health: ok, GTT growth 163 MiB (limit 1024)
+llama-launch: VRAM budget ok: need 21793 MiB of 27269 MiB available
+llama-health: ok, GTT growth 48 MiB (limit 1024)
+llama-launch: VRAM budget ok: need 25012 MiB of 27269 MiB available
+llama-health: ok, GTT growth 173 MiB (limit 1024)

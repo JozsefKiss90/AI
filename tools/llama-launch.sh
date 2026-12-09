@@ -34,9 +34,17 @@ for v in GPU_SYSFS KV_BYTES_PER_TOKEN COMPUTE_MARGIN_MIB VRAM_RESERVE_MIB; do
 done
 mib=1048576
 vram_total=$(( $(cat "$GPU_SYSFS/mem_info_vram_total") / mib ))
-vram_used=$(( $(cat "$GPU_SYSFS/mem_info_vram_used") / mib ))
 need=$(( MODEL_SIZE / mib + KV_BYTES_PER_TOKEN * CTX_SIZE / mib + COMPUTE_MARGIN_MIB ))
-avail=$(( vram_total - vram_used - VRAM_RESERVE_MIB ))
+# amdgpu frees a stopped server's VRAM over a few hundred ms after it exits, so
+# a switch via Conflicts= (llama-coder <-> llama-qwen38) can start us while the
+# old model is still draining. Re-check for up to BUDGET_WAIT_S before refusing.
+budget_deadline=$(( SECONDS + ${BUDGET_WAIT_S:-15} ))
+while :; do
+  vram_used=$(( $(cat "$GPU_SYSFS/mem_info_vram_used") / mib ))
+  avail=$(( vram_total - vram_used - VRAM_RESERVE_MIB ))
+  (( need > avail && SECONDS < budget_deadline )) || break
+  sleep 0.5
+done
 if (( need > avail )); then
   echo "llama-launch: VRAM budget exceeded: need ${need} MiB, available ${avail} MiB" \
        "(total ${vram_total} - in use ${vram_used} - reserve ${VRAM_RESERVE_MIB})" >&2

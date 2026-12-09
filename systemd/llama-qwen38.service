@@ -1,0 +1,38 @@
+# llama-qwen38: Qwen3.8 27B (ticket 07). Shares the R9700 with nothing:
+# starting it stops llama-coder and vice versa (Conflicts=).
+# All launch settings come from the local-qwen38 profile via llama-launch.sh.
+# Install:  install -m 644 ~/AI/systemd/llama-qwen38.service ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user enable --now llama-qwen38
+# (Copied, not `systemctl link`ed: `disable` deletes a linked unit's symlink,
+# so a later `enable` would fail with "unit not found".) Re-run the install
+# line after editing this file; the repo copy is the source of truth.
+# Free GPU: systemctl --user disable --now llama-qwen38
+[Unit]
+Description=llama.cpp server, local-qwen38 profile (Qwen3.8 27B)
+Conflicts=llama-coder.service
+# Ordering makes systemd finish stopping the other unit (and free its VRAM)
+# before this one launches, in either direction; without it the budget check
+# sees the old model still loaded and refuses (exit 4).
+After=llama-coder.service
+# Stop retrying after 3 failed starts in 5 minutes (e.g. a GTT spill every time).
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=exec
+RuntimeDirectory=llama-qwen38
+ExecStart=/home/jozsef/AI/tools/llama-launch.sh /home/jozsef/AI/profiles/local-qwen38.env
+# Unit becomes active only once /health is 200 and nothing spilled to GTT.
+ExecStartPost=/home/jozsef/AI/tools/llama-health.sh /home/jozsef/AI/profiles/local-qwen38.env 300
+Restart=on-failure
+RestartSec=5
+# Launcher config errors (2), bad model/runtime (3), VRAM budget (4): fail
+# closed, do not loop.
+RestartPreventExitStatus=2 3 4
+# SIGINT is the shutdown path tested in ticket 04 (clean exit, VRAM freed).
+KillSignal=SIGINT
+TimeoutStartSec=360
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

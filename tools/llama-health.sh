@@ -13,6 +13,11 @@ source "$profile"
 deadline=$(( SECONDS + wait_s ))
 until [[ $(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/health") == 200 ]]; do
   (( SECONDS < deadline )) || { echo "llama-health: /health not ready after ${wait_s}s" >&2; exit 1; }
+  # Under systemd, stop waiting once the launcher/server has exited (e.g. the
+  # VRAM budget refused the load): its own exit code is the real failure.
+  if [[ -n ${MAINPID:-} ]] && ! kill -0 "$MAINPID" 2>/dev/null; then
+    echo "llama-health: server process $MAINPID exited before /health was ready" >&2; exit 1
+  fi
   sleep 1
 done
 
