@@ -1,0 +1,238 @@
+{
+ "label": "coder",
+ "cache_ram_mib": 32768,
+ "peak_rss_mib": 32364.5390625,
+ "min_mem_available_mib": 82125.73046875,
+ "x_tokens": 50000,
+ "y_tokens": 10000,
+ "rotation_tokens": 40000,
+ "switch": [
+  {
+   "label": "X cold",
+   "prompt_tokens": 50011,
+   "cache_n": 0,
+   "prompt_n": 50011,
+   "prompt_ms": 32165.789,
+   "wall_s": 32.21,
+   "reply": "88"
+  },
+  {
+   "label": "Y 1",
+   "prompt_tokens": 9918,
+   "cache_n": 4,
+   "prompt_n": 9914,
+   "prompt_ms": 3139.142,
+   "wall_s": 4.26,
+   "reply": "88"
+  },
+  {
+   "label": "X return",
+   "prompt_tokens": 50011,
+   "cache_n": 50010,
+   "prompt_n": 1,
+   "prompt_ms": 31.484,
+   "wall_s": 0.84,
+   "reply": "88"
+  },
+  {
+   "label": "Y 2",
+   "prompt_tokens": 9918,
+   "cache_n": 9917,
+   "prompt_n": 1,
+   "prompt_ms": 19.291,
+   "wall_s": 1.09,
+   "reply": "88"
+  },
+  {
+   "label": "X continue",
+   "prompt_tokens": 50030,
+   "cache_n": 50013,
+   "prompt_n": 17,
+   "prompt_ms": 112.532,
+   "wall_s": 0.67,
+   "reply": "88"
+  }
+ ],
+ "rotation": [
+  {
+   "label": "S1 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 4,
+   "prompt_n": 39823,
+   "prompt_ms": 22413.386,
+   "wall_s": 23.45,
+   "reply": "88"
+  },
+  {
+   "label": "S2 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22595.747,
+   "wall_s": 23.42,
+   "reply": "88"
+  },
+  {
+   "label": "S3 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22667.575,
+   "wall_s": 23.46,
+   "reply": "88"
+  },
+  {
+   "label": "S4 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22737.201,
+   "wall_s": 23.53,
+   "reply": "88"
+  },
+  {
+   "label": "S5 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22800.733,
+   "wall_s": 23.59,
+   "reply": "88"
+  },
+  {
+   "label": "S6 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22829.26,
+   "wall_s": 23.62,
+   "reply": "88"
+  },
+  {
+   "label": "S7 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22831.22,
+   "wall_s": 23.62,
+   "reply": "88"
+  },
+  {
+   "label": "S8 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22863.043,
+   "wall_s": 23.65,
+   "reply": "88"
+  },
+  {
+   "label": "S9 r1",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22859.599,
+   "wall_s": 23.88,
+   "reply": "88"
+  },
+  {
+   "label": "S10 r1",
+   "prompt_tokens": 39311,
+   "cache_n": 5,
+   "prompt_n": 39306,
+   "prompt_ms": 22399.234,
+   "wall_s": 23.32,
+   "reply": "88"
+  },
+  {
+   "label": "S1 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 6,
+   "prompt_n": 39821,
+   "prompt_ms": 22909.194,
+   "wall_s": 23.79,
+   "reply": "88"
+  },
+  {
+   "label": "S2 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22910.791,
+   "wall_s": 23.8,
+   "reply": "88"
+  },
+  {
+   "label": "S3 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22899.046,
+   "wall_s": 23.79,
+   "reply": "88"
+  },
+  {
+   "label": "S4 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22923.228,
+   "wall_s": 23.81,
+   "reply": "88"
+  },
+  {
+   "label": "S5 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22947.062,
+   "wall_s": 23.83,
+   "reply": "88"
+  },
+  {
+   "label": "S6 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22923.38,
+   "wall_s": 23.81,
+   "reply": "88"
+  },
+  {
+   "label": "S7 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22930.862,
+   "wall_s": 23.92,
+   "reply": "88"
+  },
+  {
+   "label": "S8 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22920.393,
+   "wall_s": 23.85,
+   "reply": "88"
+  },
+  {
+   "label": "S9 r2",
+   "prompt_tokens": 39827,
+   "cache_n": 5,
+   "prompt_n": 39822,
+   "prompt_ms": 22952.147,
+   "wall_s": 23.84,
+   "reply": "88"
+  },
+  {
+   "label": "S10 r2",
+   "prompt_tokens": 39311,
+   "cache_n": 5,
+   "prompt_n": 39306,
+   "prompt_ms": 22433.042,
+   "wall_s": 23.31,
+   "reply": "88"
+  }
+ ]
+}

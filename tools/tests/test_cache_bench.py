@@ -51,6 +51,26 @@ def test_rss_sampler_keeps_the_peak(tmp_path):
     assert sampler.last_mib == 0.5
 
 
+def test_rss_sampler_survives_the_process_exiting(tmp_path):
+    status = tmp_path / "status"
+    status.write_text("VmRSS:\t1048576 kB\n")
+    sampler = cb.RssSampler(str(status))
+    sampler.sample()
+    status.unlink()
+    assert sampler.sample() is None
+    assert sampler.peak_mib == 1024
+
+
+def test_rss_sampler_tracks_lowest_memavailable(tmp_path):
+    status, meminfo = tmp_path / "status", tmp_path / "meminfo"
+    status.write_text("VmRSS:\t1024 kB\n")
+    sampler = cb.RssSampler(str(status), meminfo_path=str(meminfo))
+    for kb in (100 * 1048576, 90 * 1048576, 95 * 1048576):
+        meminfo.write_text(f"MemTotal:  128891692 kB\nMemFree: 1 kB\nMemAvailable:   {kb} kB\n")
+        sampler.sample()
+    assert sampler.min_available_mib == 90 * 1024
+
+
 def round_two_hits(steps, tokens):
     return sum(1 for s in steps if s["label"].endswith("r2") and s["cache_n"] >= 0.9 * tokens)
 
@@ -72,7 +92,7 @@ def test_summary_row_from_known_results():
     run = {"label": "qwen38", "cache_ram_mib": 8192, "peak_rss_mib": 9300.4,
            "switch": [{"label": "X cold", "prompt_ms": 61000.0, "cache_n": 0},
                       {"label": "Y 1", "prompt_ms": 9000.0, "cache_n": 3},
-                      {"label": "X return", "prompt_ms": 150.0, "cache_n": 59990},
+                      {"label": "X return", "prompt_ms": 150.0, "wall_s": 0.98, "cache_n": 59990},
                       {"label": "Y 2", "prompt_ms": 80.0, "cache_n": 9990},
                       {"label": "X continue", "prompt_ms": 420.0, "cache_n": 59999}],
            "rotation_tokens": 20000,
@@ -81,4 +101,13 @@ def test_summary_row_from_known_results():
     table = cb.summarize([run])
     lines = table.strip().splitlines()
     assert lines[0].startswith("| model | --cache-ram MiB |")
-    assert lines[2] == "| qwen38 | 8192 | 61.0 | 0.15 | 59990 | 0.42 | 1/2 | 9300 |"
+    assert lines[2] == "| qwen38 | 8192 | 61.0 | 0.15 | 0.98 | 59990 | 0.42 | 1/2 | 9300 |"
+
+
+def test_summary_counts_only_the_second_round():
+    run = {"label": "c", "cache_ram_mib": 0, "peak_rss_mib": 1.0, "rotation_tokens": 100,
+           "switch": [{"label": n, "prompt_ms": 1.0, "wall_s": 1.0, "cache_n": 0}
+                      for n in ("X cold", "X return", "X continue")],
+           "rotation": [{"label": "S1 r2", "cache_n": 100}, {"label": "S1 r12", "cache_n": 100},
+                        {"label": "S2 r2", "cache_n": None}]}
+    assert "| 1/2 |" in cb.summarize([run])

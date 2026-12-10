@@ -76,22 +76,39 @@ def switch_test(client, x_tokens, y_tokens, max_tokens=8):
 class RssSampler:
     """Polls VmRSS from a /proc/<pid>/status file in a background thread."""
 
-    def __init__(self, status_path, interval=0.5):
+    def __init__(self, status_path, interval=0.5, meminfo_path=None):
         self.path = status_path
+        self.meminfo_path = meminfo_path
         self.interval = interval
         self.peak_mib = 0.0
         self.last_mib = 0.0
+        self.min_available_mib = None
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
 
-    def sample(self):
-        with open(self.path) as f:
-            for line in f:
-                if line.startswith("VmRSS:"):
-                    self.last_mib = int(line.split()[1]) / 1024
-                    self.peak_mib = max(self.peak_mib, self.last_mib)
-                    return self.last_mib
+    @staticmethod
+    def _field_mib(path, name):
+        """`name:` from a /proc-style file in MiB, or None if the file or field is gone."""
+        try:
+            with open(path) as f:
+                for line in f:
+                    if line.startswith(name + ":"):
+                        return int(line.split()[1]) / 1024
+        except OSError:
+            pass
         return None
+
+    def sample(self):
+        """Record one reading; returns RSS in MiB, or None once the process has exited."""
+        if self.meminfo_path:
+            avail = self._field_mib(self.meminfo_path, "MemAvailable")
+            if avail is not None:
+                self.min_available_mib = avail if self.min_available_mib is None else min(self.min_available_mib, avail)
+        rss = self._field_mib(self.path, "VmRSS")
+        if rss is not None:
+            self.last_mib = rss
+            self.peak_mib = max(self.peak_mib, rss)
+        return rss
 
     def _run(self):
         while not self._stop.wait(self.interval):
@@ -116,19 +133,26 @@ def rotation_test(client, sessions, tokens, rounds, max_tokens=8):
             for r in range(1, rounds + 1) for i in range(sessions)]
 
 
-HEADER = ("| model | --cache-ram MiB | X cold read s | X return read s | X return cached tokens "
-          "| X continue read s | rotation round-2 hits | peak RSS MiB |\n"
-          "|---|---|---|---|---|---|---|---|\n")
+HEADER = ("| model | --cache-ram MiB | X cold read s | X return read s | X return wall s "
+          "| X return cached tokens | X continue read s | rotation round-2 hits | peak RSS MiB |\n"
+          "|---|---|---|---|---|---|---|---|---|\n")
+
+
+def _round(step):
+    """Rotation round number from a label like 'S3 r2'."""
+    return int(step["label"].split()[-1][1:])
 
 
 def summarize(runs):
+    """Markdown table: read s is the server's prompt_ms; wall s also includes cache save/restore."""
     rows = []
     for run in runs:
         s = {x["label"]: x for x in run["switch"]}
-        r2 = [x for x in run["rotation"] if x["label"].endswith("r2")]
-        hits = sum(1 for x in r2 if x["cache_n"] >= 0.9 * run["rotation_tokens"])
+        r2 = [x for x in run["rotation"] if _round(x) == 2]
+        hits = sum(1 for x in r2 if (x["cache_n"] or 0) >= 0.9 * run["rotation_tokens"])
         rows.append(f"| {run['label']} | {run['cache_ram_mib']} | {s['X cold']['prompt_ms'] / 1000:.1f} "
-                    f"| {s['X return']['prompt_ms'] / 1000:.2f} | {s['X return']['cache_n']} "
+                    f"| {s['X return']['prompt_ms'] / 1000:.2f} | {s['X return']['wall_s']:.2f} "
+                    f"| {s['X return']['cache_n']} "
                     f"| {s['X continue']['prompt_ms'] / 1000:.2f} | {hits}/{len(r2)} "
                     f"| {run['peak_rss_mib']:.0f} |")
     return HEADER + "\n".join(rows) + "\n"
@@ -162,10 +186,11 @@ def main(argv=None):
         return 0
     with open(a.api_key_file) as f:
         client = Client(a.base_url, f.read().strip())
-    with RssSampler(f"/proc/{a.pid}/status") as rss:
+    with RssSampler(f"/proc/{a.pid}/status", meminfo_path="/proc/meminfo") as rss:
         switch = switch_test(client, a.x_tokens, a.y_tokens)
         rotation = rotation_test(client, a.sessions, a.rotation_tokens, a.rounds)
     result = {"label": a.label, "cache_ram_mib": a.cache_ram_mib, "peak_rss_mib": rss.peak_mib,
+              "min_mem_available_mib": rss.min_available_mib,
               "x_tokens": a.x_tokens, "y_tokens": a.y_tokens, "rotation_tokens": a.rotation_tokens,
               "switch": switch, "rotation": rotation}
     with open(a.out, "w") as f:

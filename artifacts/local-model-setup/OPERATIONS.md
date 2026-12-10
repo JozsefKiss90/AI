@@ -122,9 +122,9 @@ The rule: **settings live in the profile, nowhere else.** The launcher refuses `
 
 ### 6.1b Prompt cache in system RAM (`CACHE_RAM_MIB`)
 
-1. Each server keeps up to `CACHE_RAM_MIB` (both profiles: 32768) of past prompt state in system RAM. Switching back to a cached OpenCode session or subagent then takes well under a second instead of re-reading it (60K tokens: 70 s on Qwen3.8, 33 s on the coder).
-2. One 40K-token session takes ~2.5 GiB on Qwen3.8 and ~3.75 GiB on the coder. 32 GiB holds 5 such sessions; 8 GiB (llama.cpp's default) holds 1–2 and misses when you rotate between more.
-3. It is a cap, not a reservation: RSS grows as prompts are cached, to at most ~34 GiB per server. The cache is empty after a restart or a service switch.
+1. Each server keeps up to `CACHE_RAM_MIB` (both profiles: 32768) of past prompt state in system RAM. Switching back to a cached OpenCode session or subagent then takes about 1 s instead of re-reading it (70 s for 60K tokens on Qwen3.8, 33 s for 50K on the coder).
+2. One 40K-token session takes ~3.0 GiB on Qwen3.8 and ~3.65 GiB on the coder. 32 GiB holds ~8 such sessions; 8 GiB (llama.cpp's default) holds 1–2. Rotating between more sessions than fit misses every time (oldest entry is evicted first).
+3. It is a cap, not a reservation: RSS grows as prompts are cached, to at most ~33 GiB per server (measured: 32,365 MiB with the cache full). The cache is empty after a restart or a service switch.
 4. To change it, edit `CACHE_RAM_MIB` in the profile and restart the service. `0` disables it. Evidence: `benchmarks/2026-12-10-ram-prompt-cache/GATE.md`.
 
 ### 6.2 Service unit

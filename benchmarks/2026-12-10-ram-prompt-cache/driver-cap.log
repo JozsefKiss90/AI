@@ -1,0 +1,7 @@
+== coder-32768-10sessions pid=392834 01:53:24
+| model | --cache-ram MiB | X cold read s | X return read s | X return wall s | X return cached tokens | X continue read s | rotation round-2 hits | peak RSS MiB |
+|---|---|---|---|---|---|---|---|---|
+| coder | 32768 | 32.2 | 0.03 | 0.84 | 50010 | 0.11 | 0/10 | 32365 |
+| model | --cache-ram MiB | X cold read s | X return read s | X return wall s | X return cached tokens | X continue read s | rotation round-2 hits | peak RSS MiB |
+|---|---|---|---|---|---|---|---|---|
+| coder | 32768 | 32.2 | 0.03 | 0.84 | 50010 | 0.11 | 0/10 | 32365 |

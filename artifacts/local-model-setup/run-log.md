@@ -88,6 +88,8 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 
 ## 2026-12-10: Ticket 08 Scenario A: host-RAM prompt cache, keep 32768 MiB
 - New tool `tools/cache-bench.py` (switch and rotation tests; 7 tests against the fake server).
-- Switching back to a cached 60K/50K-token session: Qwen3.8 70 s → 0.10 s, coder 33 s → 0.02 s. 5 × 40K sessions in rotation: 5/5 hits at 32768, 0/5 at 8192. Peak RSS ≤ 24.9 GiB; MemAvailable ≥ 92 GiB.
+- Switching back to a cached 60K/50K-token session (wall time): Qwen3.8 70 s → 1.04 s, coder 33 s → 0.85 s. 5 × 40K sessions in rotation: 5/5 hits at 32768, 0/5 at 8192.
+- Cap check (coder, 10 × 40K ≈ 37 GiB at 32768): peak RSS 32,365 MiB, so the limit holds; lowest MemAvailable 82 GiB.
+- Review fixes: report wall time (prompt_ms omits cache save/restore), corrected session sizes, sampler and driver hardening.
 - Both profiles keep `CACHE_RAM_MIB=32768`; OPERATIONS.md §6.1b added. llama-qwen38 restored afterwards.
 - Evidence: `~/AI/benchmarks/2026-12-10-ram-prompt-cache/GATE.md`.
