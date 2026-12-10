@@ -53,9 +53,9 @@ Ticket 08 Scenario B measured a second, small server next to `llama-qwen38` for 
 |---|---|---|
 | Model | Qwen3-Coder-30B-A3B, experts of all 48 layers in RAM | Qwen3-8B, CPU only |
 | Port / context | 8082 / 24K (32K does not fit beside Qwen3.8) | 8083 / 32K |
-| VRAM / RSS | ~4.1 GiB budget (0.8 weights + 2.3 KV + margin) / 17.6 GiB | 0 / 12.7 GiB |
+| VRAM / RSS | 3.3 GiB measured, 4.1 GiB budget (0.8 weights + 2.3 KV + margin) / 17.2 GiB | 0 / 12.7 GiB |
 | Speed (decode) | 33 t/s alone, 25 t/s while Qwen3.8 decodes | 12.7 t/s |
-| Cost to Qwen3.8 while the helper is busy | +9.8 % per agent step | +5.4 % |
+| Cost to Qwen3.8 while the helper is busy | +9.6 % per agent step | +5.3 % |
 
 ```bash
 systemctl --user start llama-qwen38 llama-coder-hybrid   # Qwen3.8 first (After=); stops llama-coder (Conflicts=)
@@ -63,7 +63,7 @@ systemctl --user stop llama-coder-hybrid
 ~/AI/tools/llama-launch.sh ~/AI/profiles/local-qwen3-8b-cpu.env   # 8B by hand; Ctrl+C stops it
 ```
 
-- Install the unit like the others (§6.2) from `~/AI/systemd/llama-coder-hybrid.service`. Start order matters: the helper fits only in what Qwen3.8 leaves, and Qwen3.8 does not fit if the helper loaded first.
+- The unit is not installed. Install it like the others (§6.2) from `~/AI/systemd/llama-coder-hybrid.service`. Start order matters: the helper fits only in what Qwen3.8 leaves, and Qwen3.8 does not fit if the helper loaded first.
 - To route OpenCode agents to it, add a provider for port 8082 and `"agents": { "title": { "model": "<provider>/<model>" } }` in a project or test config, as in `benchmarks/2026-12-10-ram-helper/opencode-routed.jsonc`. Leave the default config alone.
 
 ## 2. Everyday commands

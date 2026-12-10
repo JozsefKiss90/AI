@@ -47,13 +47,17 @@ class Load(threading.Thread):
         self.prompt_tokens, self.out_tokens = prompt_tokens, out_tokens
         self.stop = threading.Event()
         self.requests = []
+        self.error = None  # set if the load died; the arm is then invalid
 
     def run(self):
         n = 0
-        while not self.stop.is_set():
-            text = cb.build_prompt(self.client, f"{self.label}-L{n}", self.prompt_tokens)
-            self.requests.append(complete(self.client, text + "\nSummarise the notes.", self.out_tokens))
-            n += 1
+        try:
+            while not self.stop.is_set():
+                text = cb.build_prompt(self.client, f"{self.label}-L{n}", self.prompt_tokens)
+                self.requests.append(complete(self.client, text + "\nSummarise the notes.", self.out_tokens))
+                n += 1
+        except Exception as e:  # noqa: BLE001 - recorded in the result, not swallowed
+            self.error = repr(e)
 
 
 def median(rows, key):
@@ -89,13 +93,13 @@ def main():
     if a.no_main:
         time.sleep(a.load_seconds)
     else:
-        main = cb.Client(a.main_url, key)
-        text = cb.build_prompt(main, f"{a.label}-P", a.prefix_tokens)
-        result["warmup"] = complete(main, text, 1)
+        main_client = cb.Client(a.main_url, key)
+        text = cb.build_prompt(main_client, f"{a.label}-P", a.prefix_tokens)
+        result["warmup"] = complete(main_client, text, 1)
         steps = []
         for i in range(a.steps):
-            text += "\n" + cb.build_prompt(main, f"{a.label}-S{i}", a.step_tokens)
-            steps.append(complete(main, text, a.out_tokens))
+            text += "\n" + cb.build_prompt(main_client, f"{a.label}-S{i}", a.step_tokens)
+            steps.append(complete(main_client, text, a.out_tokens))
             print(a.label, "step", i, steps[-1], flush=True)
         result["steps"] = steps
         result["median_step_wall_s"] = median(steps, "wall_s")
@@ -105,11 +109,14 @@ def main():
     if load:
         load.stop.set()
         load.join()
+        if load.error:
+            print(f"{a.label}: helper load failed, arm invalid: {load.error}", flush=True)
         done = load.requests
         result["helper_requests"] = done
         result["helper_median_gen_tps"] = median(done, "gen_tps")
         result["helper_median_prompt_tps"] = median(done, "prompt_tps")
         result["helper_median_wall_s"] = median(done, "wall_s")
+        result["helper_error"] = load.error
     with open(a.out, "w") as f:
         json.dump(result, f, indent=1)
     print(json.dumps({k: v for k, v in result.items() if not isinstance(v, (list, dict))}))

@@ -47,7 +47,7 @@ OpenCode keys: `agents.title.model`, `agents.<subagent>.model` (e.g. `explore`);
 - [x] Smoke checks 7/7 on each helper.
 - [x] Contention: llama-bench / live per-step on Qwen3.8 alone vs while the helper runs a steady load. Record the slowdown of each.
 - [x] Route `title` and `explore` to the helper in a separate OpenCode config (not the default config) and run the ticket 06 task 3x: wall time, suite pass, mutation catch, report accuracy, vs Qwen3.8 alone (`benchmarks/2026-12-09-model-compare/` numbers or a fresh baseline).
-- [x] Verdict per route (title, explore): adopt, or reject with the number that decided it. Title: reject (saves 2.7–8.3 s once per session; helper slows Qwen3.8 steps +9.8 % when busy). Explore: reject, never called (0 subagent calls in 12 runs).
+- [x] Verdict per route (title, explore): adopt, or reject with the number that decided it. Title: reject (routed 154 s vs 149 s median, inside the 131–173 s spread; saves only 2.7–8.3 s once per session while the helper holds 17.2 GiB RAM). Explore: not measurable, never called (0 subagent calls in 9 Qwen3.8 runs).
 
 ## Scenario C: larger MoE with experts in RAM
 Use case: higher-quality model for AFK runs, where 3x slower is fine if results are clearly better.
