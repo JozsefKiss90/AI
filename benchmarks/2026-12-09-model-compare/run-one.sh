@@ -19,7 +19,7 @@ work=$clones/$name; rm -rf "$work"; mkdir -p "$work"
 cp "${GUARD:-$q6/opencode.jsonc}" "$clones/opencode.jsonc"
 
 git clone -q --no-hardlinks ~/Code/agentic-os "$work/agentic-os"
-cd "$work/agentic-os"
+cd "$work/agentic-os" || exit 1
 git checkout -q "$base" && git remote remove origin
 cp -a "$q6/agentic-os/node_modules" .
 

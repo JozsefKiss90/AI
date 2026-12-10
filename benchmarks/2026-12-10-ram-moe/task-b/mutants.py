@@ -32,7 +32,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out / "M0-reference.ts").write_text(REF)
     for name, (_, old, new) in MUTANTS.items():
-        assert REF.count(old) == 1, f"{name}: anchor not unique"
+        if REF.count(old) != 1:
+            sys.exit(f"{name}: anchor must occur exactly once in reference-cli.ts")
         (out / f"{name}.ts").write_text(REF.replace(old, new))
     print(" ".join(sorted(p.stem for p in out.glob("M*.ts"))))
 

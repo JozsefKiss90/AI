@@ -6,7 +6,7 @@
 # Evidence goes to ./runs/<run-name>/.
 #   suite       independent `vitest run` of the whole repo
 #   typecheck   `tsc --noEmit` (strict, noUncheckedIndexedAccess)
-#   acceptance  task-b/acceptance.test.ts (hidden from the model), N/26 passed
+#   acceptance  task-b/acceptance.test.ts (hidden from the model), passed/total
 #   mutants     the model's tests/help.test.ts against task-b/reference-cli.ts
 #               (M0) and five broken variants (M1-M5); killed/5, per test
 set -uo pipefail
@@ -15,13 +15,16 @@ here=$(cd "$(dirname "$0")" && pwd)
 q6=/home/jozsef/AI/benchmarks/2026-12-08-opencode-qualification
 clones=${CLONES_DIR:?set CLONES_DIR}
 base=533a25c
-out=$here/runs/$name; mkdir -p "$out"
+out=$here/runs/$name
+# A fresh name per run: stale files from an earlier run would be scored.
+[[ -e $out ]] && { echo "run-task-b: $out exists; pick a new run name" >&2; exit 1; }
+mkdir -p "$out"
 work=$clones/$name; rm -rf "$work"; mkdir -p "$work"
 # GUARD= swaps in another guard file (e.g. one that adds a provider).
 cp "${GUARD:-$q6/opencode.jsonc}" "$clones/opencode.jsonc"
 
 git clone -q --no-hardlinks ~/Code/agentic-os "$work/agentic-os"
-cd "$work/agentic-os"
+cd "$work/agentic-os" || exit 1
 git checkout -q "$base" && git remote remove origin
 cp -a "$q6/agentic-os/node_modules" .
 
@@ -41,8 +44,11 @@ npx tsc --noEmit > "$out/typecheck.txt" 2>&1; echo "typecheck_rc=$?" >> "$out/ru
 
 cp "$here/task-b/acceptance.test.ts" tests/zz-acceptance.test.ts
 npx vitest run tests/zz-acceptance.test.ts > "$out/acceptance.txt" 2>&1
-passed=$(grep -E '^\s+Tests' "$out/acceptance.txt" | grep -oE '[0-9]+ passed' | grep -oE '[0-9]+')
-echo "acceptance=${passed:-0}/26" >> "$out/run.txt"
+# "Tests  25 passed | 1 failed (26)": passed count over the total in brackets.
+tests=$(grep -E '^\s+Tests' "$out/acceptance.txt")
+passed=$(grep -oE '[0-9]+ passed' <<< "$tests" | grep -oE '[0-9]+')
+total=$(grep -oE '\([0-9]+\)' <<< "$tests" | tr -d '()')
+echo "acceptance=${passed:-0}/${total:-?}" >> "$out/run.txt"
 rm -f tests/zz-acceptance.test.ts
 
 # Mutants (task-b/mutant-check.sh): the model's tests against the reference

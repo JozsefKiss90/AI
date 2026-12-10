@@ -19,10 +19,10 @@ for n in "$@"; do
   pid=$!
   peak_vram=0; peak_gtt=0; peak_rss=0; min_avail=999999999
   while kill -0 $pid 2>/dev/null; do
-    v=$(( $(cat $gpu/mem_info_vram_used) / mib )); g=$(( $(cat $gpu/mem_info_gtt_used) / mib ))
-    r=$(( $(awk '/VmRSS/{print $2}' /proc/$pid/status 2>/dev/null || echo 0) / 1024 ))
-    a=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )); (( a < min_avail )) && min_avail=$a
-    (( v > peak_vram )) && peak_vram=$v; (( g > peak_gtt )) && peak_gtt=$g; (( r > peak_rss )) && peak_rss=$r
+    vram=$(( $(cat $gpu/mem_info_vram_used) / mib )); gtt=$(( $(cat $gpu/mem_info_gtt_used) / mib ))
+    rss=$(( $(awk '/VmRSS/{print $2}' /proc/$pid/status 2>/dev/null || echo 0) / 1024 ))
+    avail=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )); (( avail < min_avail )) && min_avail=$avail
+    (( vram > peak_vram )) && peak_vram=$vram; (( gtt > peak_gtt )) && peak_gtt=$gtt; (( rss > peak_rss )) && peak_rss=$rss
     sleep 0.5
   done
   wait $pid; rc=$?

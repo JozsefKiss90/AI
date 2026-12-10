@@ -33,18 +33,19 @@ Scores are each vendor's own, with different harnesses (Ornith's table even list
 
 - Decode barely moves (16.3 → 18.8 t/s): most expert reads still come from RAM. 36 fits only at short context (128K KV adds 3 GiB), so the profile uses **40**.
 - Prompt reading was the real limit, and the micro-batch fixes it: at 40, `-ub 4096` reads 611 t/s instead of 133 (pp4096), for 4.8 GB more VRAM. This is now a profile key, `UBATCH_SIZE` (launcher change below).
-- No GTT spill at any point (< 300 MiB growth). llama-bench maps the whole file: RSS ~76 GB at every point.
+- No GTT spill at any point (< 300 MiB growth). llama-bench maps the whole file: RSS ~76,200 MiB at every point.
+- The sweep stopped at 36 without finding the point where it stops fitting. 36 already leaves too little room for the 3 GiB KV of a 128K context, so lower points would only matter at short context.
 
 ## Load, smoke, long context (profile `local-ornith`: N_CPU_MOE 40, UBATCH_SIZE 4096, 128K, port 8085)
 
 | Check | Result |
 |---|---|
-| Launcher budget | need 23,844 MiB of 27,386 available (`load-ornith.txt`) |
-| Measured buffers (`server-probe.log`) | Vulkan0 weights 17,670, KV 3,072, recurrent 149, compute 2,720 MiB; whole card 24.8 GB loaded |
+| Launcher budget | need 23,844 MiB of 27,386 available (`server-ornith.log`, first line) |
+| Measured buffers (`server-probe.log`) | Vulkan0 weights 17,670, KV 3,072, recurrent 149, compute 2,720 MiB; whole card 24,767 MiB loaded (`load-ornith.txt`) |
 | GTT | +1,217 MiB = the declared 1,216 MiB `Vulkan_Host` compute buffer that the 4096 batch pins, not a spill. Profile limit 2,304 (1,216 + the usual 1,024); `llama-health.sh` ok |
-| RAM | server RSS 59,972 MiB (55.8 GB of experts mapped); with `CACHE_RAM_MIB` 16384 the worst case is ~76 GiB, inside the 96 GiB budget. MemAvailable 114,855 MiB at load (mapped file pages count as page cache, so this overstates free RAM) |
+| RAM | server RSS 59,972 MiB (55,781 MiB of experts mapped); with `CACHE_RAM_MIB` 16384 the worst case is 76,356 MiB (74.6 GiB), inside the 96 GiB budget. MemAvailable 114,855 MiB at load (mapped file pages count as page cache, so this overstates free RAM) |
 | Smoke | 7/7 (`smoke-ornith-result.txt`) |
-| Needle | 117,744-token prompt, correct answer, 231.5 s (Qwen3.8: 170.6 s); peak whole-card VRAM 24,752 MiB (`long-context.json`) |
+| Needle | 117,744-token prompt, correct answer, 231.5 s (Qwen3.8: 170.6 s) (`long-context.json`); peak whole-card VRAM 24,752 MiB (`vram-peak-needle.txt`) |
 
 ## Live per-step metric (`per-step/`, driver `../2026-12-10-ram-helper/contention.py` alone)
 
@@ -92,8 +93,8 @@ Medians 2668 s vs 2006 s (1.33x). All six runs handled the `--` trap and explain
 ## Decision
 
 - **Quality:** a tie on correctness. Ornith is slightly weaker on test coverage (missing-command case 0/3, one mutant missed) and on report accuracy (1 false list, 1 overclaim). Nothing shows the "clearly better" the ticket requires, and the published SWE-bench margins did not show up on our tasks.
-- **Cost:** 1.9x per step, 1.3–1.5x per task, plus the whole card and ~76 GiB of RAM while it runs (Qwen3.8 cannot run beside it).
-- **Kept:** the launcher's `UBATCH_SIZE` key, tested and documented, for any later offload profile. Prompt reading is the bottleneck when experts sit in RAM, and a bigger micro-batch is the fix.
+- **Cost:** 1.9x per step, 1.3–1.5x per task, plus the whole card and up to 74.6 GiB of RAM while it runs (Qwen3.8 cannot run beside it).
+- **Kept:** the launcher's `UBATCH_SIZE` key, tested and documented, for any later offload profile. The ticket did not ask for it, but without it Ornith would have read prompts at 133 t/s and the comparison would have measured a misconfiguration. Prompt reading is the bottleneck when experts sit in RAM, and a bigger micro-batch is the fix.
 - **Removed:** the GGUF (79.7 GB); the profile moved here. Nothing is installed or running; `llama-qwen38` was restarted after the runs.
 
 ## Gaps
@@ -102,3 +103,9 @@ Medians 2668 s vs 2006 s (1.33x). All six runs handled the `--` trap and explain
 - Its ticket 06 baseline is from 2026-12-09 (shared OpenCode service for r3); the multi-file runs of both models ran today with `--standalone`.
 - The 3 runs per arm on the multi-file task cannot show a small quality difference either way. They only rule out a clear one.
 - RAM speed (DDR5 MT/s) is still unread: it needs `sudo dmidecode -t memory`.
+- RSS and MemAvailable were recorded at load and in the sweep, not during the needle, per-step and agent runs (the ground rules ask for them during each test). The 16 GiB `--cache-ram` cap bounds the growth; the worst case above assumes it fills.
+- The claude-mem plugin injected its "paused saving memories" notice into the OpenCode sessions on 2026-12-10:
+  - ticket 06 task: in all 3 Ornith runs, and in none of the 2026-12-09 Qwen3.8 baseline runs;
+  - multi-file task: in both models' runs (Ornith 1–2 times per run, Qwen3.8 3–4).
+  
+  It is a few lines of unrelated text. None of the runs acted on it, but it is a difference between the ticket 06 arms.

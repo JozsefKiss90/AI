@@ -4,7 +4,8 @@
 # (./runs/ornith-b-r*). Precondition: local-ornith loaded on 8085 and nothing
 # else on the GPU. No -e: one failed run must not stop the others.
 here=$(cd "$(dirname "$0")" && pwd)
-scratch=/tmp/claude-1000/s/496219610242/scratchpad
+# CLONES_ROOT: a scratch folder for the throwaway clones (first run: the session scratchpad).
+scratch=${CLONES_ROOT:?set CLONES_ROOT}
 for r in 1 2 3; do
   echo "== c-ornith-r$r (ticket 06 task)"
   OC_EXTRA=--standalone GUARD=$here/opencode-ornith.jsonc CLONES_DIR=$scratch/clones-c6 \

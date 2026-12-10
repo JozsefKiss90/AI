@@ -19,7 +19,8 @@ words = ["river", "stone", "lamp", "orchard", "ledger", "copper", "window", "har
          "meadow", "lantern", "quiet", "signal", "bridge", "ember", "canvas"]
 # ~11 tokens per sentence in the Qwen tokenizer.
 sentences = [" ".join(rnd.choice(words) for _ in range(9)).capitalize() + "." for _ in range(target // 11)]
-needle = "The secret vault code is AMBER-HERON-73."
+code = "AMBER-HERON-73"
+needle = f"The secret vault code is {code}."
 sentences.insert(len(sentences) // 2, needle)
 prompt = " ".join(sentences) + "\n\nWhat is the secret vault code mentioned in the text above? Reply with the code only."
 body = json.dumps({"messages": [{"role": "user", "content": prompt}], "max_tokens": 4096, "temperature": 0}).encode()
@@ -30,6 +31,6 @@ with urllib.request.urlopen(req, timeout=3600) as r:
 msg = resp["choices"][0]["message"]
 answer = (msg.get("content") or "").strip()
 result = {"elapsed_s": round(time.monotonic() - t0, 1), "usage": resp.get("usage"), "timings": resp.get("timings"),
-          "answer": answer, "reasoning_chars": len(msg.get("reasoning_content") or ""), "correct": "AMBER-HERON-73" in answer}
+          "answer": answer, "reasoning_chars": len(msg.get("reasoning_content") or ""), "correct": code in answer}
 pathlib.Path(out).write_text(json.dumps(result, indent=1))
 print({k: result[k] for k in ("elapsed_s", "answer", "correct")}, result["usage"])
