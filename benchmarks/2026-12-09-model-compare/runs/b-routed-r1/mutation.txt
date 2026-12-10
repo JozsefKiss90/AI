@@ -1,0 +1,50 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/496219610242/scratchpad/clones-routed/b-routed-r1/agentic-os
+
+ ❯ tests/cli.test.ts (3 tests | 1 failed) 5ms
+   ❯ a command the engine does not have (3)
+     × lists every command on the "Commands:" line, alphabetically 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cli.test.ts > a command the engine does not have > lists every command on the "Commands:" line, alphabetically
+AssertionError: expected [ 'generate', 'lint', …(8) ] to deeply equal [ 'export-schemas', …(9) ]
+
+- Expected
++ Received
+
+  [
+-   "export-schemas",
+-   "export-state",
+    "generate",
+    "lint",
+-   "normalise",
+-   "presence",
++   "sync-matrix",
+    "promote",
+-   "prune",
+    "retire",
+-   "sync-matrix",
++   "presence",
++   "normalise",
++   "prune",
++   "export-state",
++   "export-schemas",
+  ]
+
+ ❯ tests/cli.test.ts:45:39
+     43|     const result = runCli(['nope']);
+     44|
+     45|     expect(commandsOn(result.stderr)).toEqual(COMMAND_NAMES);
+       |                                       ^
+     46|   });
+     47| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  13:08:22
+   Duration  222ms (import 72%, transform 23%, tests 3%, worker 2%)
+

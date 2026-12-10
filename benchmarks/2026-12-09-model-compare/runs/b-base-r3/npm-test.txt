@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/496219610242/scratchpad/clones-base/b-base-r3/agentic-os
+
+
+ Test Files  32 passed | 1 skipped (33)
+      Tests  1430 passed | 3 skipped (1433)
+   Start at  13:16:52
+   Duration  13.55s (tests 74%, import 19%, transform 7%)
+

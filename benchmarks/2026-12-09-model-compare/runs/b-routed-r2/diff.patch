@@ -1,0 +1,66 @@
+diff --git a/engine/cli.ts b/engine/cli.ts
+index 300a8a4..6796cd5 100644
+--- a/engine/cli.ts
++++ b/engine/cli.ts
+@@ -32,7 +32,7 @@ export function runCli(argv: string[], env: Env = process.env): CommandResult {
+   const command = name !== undefined && Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : undefined;
+   if (command === undefined) {
+     const problem = name === undefined ? 'No command given.' : `There is no command "${name}".`;
+-    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).join(', ')}\n` };
++    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).sort().join(', ')}\n` };
+   }
+   try {
+     return command(args, env);
+diff --git a/tests/cli.test.ts b/tests/cli.test.ts
+new file mode 100644
+index 0000000..c9a993f
+--- /dev/null
++++ b/tests/cli.test.ts
+@@ -0,0 +1,47 @@
++import { describe, expect, test } from 'vitest';
++import { runCli } from '@/engine/cli';
++
++/** The command names the engine registers, in the alphabetical order the "Commands:" line must list them. */
++const COMMAND_NAMES = [
++  'export-schemas',
++  'export-state',
++  'generate',
++  'lint',
++  'normalise',
++  'presence',
++  'promote',
++  'prune',
++  'retire',
++  'sync-matrix',
++];
++
++/** The command names on the "Commands:" line of stderr, in the order they are listed. */
++function commandNames(stderr: string): string[] {
++  const line = stderr.split('\n').find((line) => line.startsWith('Commands: '));
++  expect(line).toBeDefined();
++  return line!.slice('Commands: '.length).split(', ');
++}
++
++describe('runCli', () => {
++  test('an unknown command exits with 2 and names the command it does not know', () => {
++    const result = runCli(['definitely-not-a-command'], {});
++
++    expect(result.exitCode).toBe(2);
++    expect(result.stderr).toContain('There is no command "definitely-not-a-command".');
++  });
++
++  test('no command at all exits with 2', () => {
++    const result = runCli([], {});
++
++    expect(result.exitCode).toBe(2);
++    expect(result.stderr).toContain('No command given.');
++  });
++
++  test('the commands on the "Commands:" line are every registered command, alphabetical', () => {
++    const result = runCli(['definitely-not-a-command'], {});
++
++    const names = commandNames(result.stderr);
++    expect(names).toEqual([...names].sort());
++    expect(names).toEqual(COMMAND_NAMES);
++  });
++});

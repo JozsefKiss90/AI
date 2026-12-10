@@ -1,0 +1,108 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/496219610242/scratchpad/clones-routed/b-routed-r3/agentic-os
+
+ ❯ tests/cli.test.ts (3 tests | 3 failed) 6ms
+   ❯ runCli (3)
+     × an unknown command exits 2 and says what it does not know 4ms
+     × no command given exits 2 and still lists the commands 2ms
+     × the command names on the Commands line are sorted alphabetically 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cli.test.ts > runCli > an unknown command exits 2 and says what it does not know
+AssertionError: expected 'There is no command "frobnicate".\nCo…' to be 'There is no command "frobnicate".\nCo…' // Object.is equality
+
+- Expected
++ Received
+
+  There is no command "frobnicate".
+- Commands: export-schemas, export-state, generate, lint, normalise, presence, promote, prune, retire, sync-matrix
++ Commands: generate, lint, sync-matrix, promote, retire, presence, normalise, prune, export-state, export-schemas
+
+
+ ❯ tests/cli.test.ts:30:27
+     28|     expect(result.exitCode).toBe(2);
+     29|     expect(result.stdout).toBe('');
+     30|     expect(result.stderr).toBe(
+       |                           ^
+     31|       `There is no command "frobnicate".\nCommands: ${COMMANDS.join(',…
+     32|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/cli.test.ts > runCli > no command given exits 2 and still lists the commands
+AssertionError: expected [ 'generate', 'lint', …(8) ] to deeply equal [ 'export-schemas', …(9) ]
+
+- Expected
++ Received
+
+  [
+-   "export-schemas",
+-   "export-state",
+    "generate",
+    "lint",
+-   "normalise",
+-   "presence",
++   "sync-matrix",
+    "promote",
+-   "prune",
+    "retire",
+-   "sync-matrix",
++   "presence",
++   "normalise",
++   "prune",
++   "export-state",
++   "export-schemas",
+  ]
+
+ ❯ tests/cli.test.ts:40:41
+     38|     expect(result.exitCode).toBe(2);
+     39|     expect(result.stderr.startsWith('No command given.')).toBe(true);
+     40|     expect(commandsLine(result.stderr)).toEqual(COMMANDS);
+       |                                         ^
+     41|   });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/cli.test.ts > runCli > the command names on the Commands line are sorted alphabetically
+AssertionError: expected [ 'generate', 'lint', …(8) ] to deeply equal [ 'export-schemas', …(9) ]
+
+- Expected
++ Received
+
+  [
+-   "export-schemas",
+-   "export-state",
+    "generate",
+    "lint",
+-   "normalise",
+-   "presence",
++   "sync-matrix",
+    "promote",
+-   "prune",
+    "retire",
+-   "sync-matrix",
++   "presence",
++   "normalise",
++   "prune",
++   "export-state",
++   "export-schemas",
+  ]
+
+ ❯ tests/cli.test.ts:46:19
+     44|     const names = commandsLine(runCli(['frobnicate'], {}).stderr);
+     45|
+     46|     expect(names).toEqual([...names].sort());
+       |                   ^
+     47|     expect(new Set(names)).toEqual(new Set(COMMANDS));
+     48|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  13:19:33
+   Duration  219ms (import 70%, transform 24%, tests 4%, worker 1%)
+

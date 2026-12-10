@@ -93,3 +93,11 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - Review fixes: report wall time (prompt_ms omits cache save/restore), corrected session sizes, sampler and driver hardening.
 - Both profiles keep `CACHE_RAM_MIB=32768`; OPERATIONS.md §6.1b added. llama-qwen38 restored afterwards.
 - Evidence: `~/AI/benchmarks/2026-12-10-ram-prompt-cache/GATE.md`.
+
+## 2026-12-10: Ticket 08 Scenario B: helper beside Qwen3.8, reject both routes
+- Launcher: profile keys `N_CPU_MOE` + `GPU_WEIGHTS_MIB` (budget the GPU-resident share) and `DEVICE=none` (CPU only, no VRAM budget); offload flags refused on the command line, `--flag=value` too. 6 new tests, 18 cases (`tools/tests/test_llama_launch.py`).
+- New: `profiles/local-coder-hybrid.env` + `systemd/llama-coder-hybrid.service` (port 8082, 24K, installed, not enabled); `profiles/local-qwen3-8b-cpu.env` (port 8083). Both smoke 7/7.
+- Hybrid beside Qwen3.8: 784 MiB weights on the GPU, 17.6 GiB RSS, card 27.5 / 32.6 GiB. Contention: Qwen3.8 agent step +9.8 % (hybrid busy), +5.4 % (8B busy).
+- Ticket 06 task 3x base vs 3x with title + explore routed to the hybrid: all pass, mutation caught, reports accurate; median 149 vs 154 s. Title on Qwen3.8 costs 2.7–8.3 s per session; explore never called (0/6). Both routes rejected; default OpenCode config unchanged.
+- `run-one.sh` gains `GUARD=` (alternative guard/routing config). llama-coder-hybrid stopped; llama-qwen38 left running.
+- Evidence: `~/AI/benchmarks/2026-12-10-ram-helper/GATE.md`.

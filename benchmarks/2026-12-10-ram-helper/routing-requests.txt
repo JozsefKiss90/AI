@@ -1,0 +1,6 @@
+b-base-r1 main_requests=9 helper_requests=0
+b-routed-r1 main_requests=9 helper_requests=1
+b-base-r2 main_requests=9 helper_requests=0
+b-routed-r2 main_requests=7 helper_requests=1
+b-base-r3 main_requests=9 helper_requests=0
+b-routed-r3 main_requests=9 helper_requests=1

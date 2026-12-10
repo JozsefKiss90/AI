@@ -1,0 +1,58 @@
+[
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Count from 1 to 10, separated by spaces. Output only the numbers."
+        }
+      ],
+      "max_tokens": 64,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "stop": [
+        "6"
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "1 2 3 4 5 "
+          }
+        }
+      ],
+      "created": 1796902905,
+      "model": "/home/jozsef/AI/models/Qwen/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 30,
+        "total_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 16
+        }
+      },
+      "id": "chatcmpl-tOGcT53AFHmZ05mlFfQl4TeXDmhPflp5",
+      "timings": {
+        "cache_n": 16,
+        "prompt_n": 14,
+        "prompt_ms": 122.174,
+        "prompt_per_token_ms": 8.726714285714285,
+        "prompt_per_second": 114.59066577176812,
+        "predicted_n": 11,
+        "predicted_ms": 737.041,
+        "predicted_per_token_ms": 73.70410000000001,
+        "predicted_per_second": 13.56776624366894
+      }
+    }
+  }
+]

@@ -45,6 +45,27 @@ journalctl --user -u llama-qwen38 -f                # logs
 - **Long prompts are slow:** a 118K-token prompt takes about 3 minutes to read. Prefer it for hard single tasks, not for long agent loops.
 - **Unit file:** `~/AI/systemd/llama-qwen38.service`, copy-installed like `llama-coder` (see §6.2); profile `~/AI/profiles/local-qwen38.env`.
 
+## 1c. Helper beside Qwen3.8 (tested, not in use)
+
+Ticket 08 Scenario B measured a second, small server next to `llama-qwen38` for OpenCode's `title` and `explore` agents. **Verdict: not worth running** (the title saves ~5 s once per session; the ticket 06 task never starts an explore subagent). The pieces stay, tested, for later use. Evidence: `benchmarks/2026-12-10-ram-helper/GATE.md`.
+
+| | `llama-coder-hybrid` (unit, not enabled) | `local-qwen3-8b-cpu` (profile only) |
+|---|---|---|
+| Model | Qwen3-Coder-30B-A3B, experts of all 48 layers in RAM | Qwen3-8B, CPU only |
+| Port / context | 8082 / 24K (32K does not fit beside Qwen3.8) | 8083 / 32K |
+| VRAM / RSS | ~4.1 GiB budget (0.8 weights + 2.3 KV + margin) / 17.6 GiB | 0 / 12.7 GiB |
+| Speed (decode) | 33 t/s alone, 25 t/s while Qwen3.8 decodes | 12.7 t/s |
+| Cost to Qwen3.8 while the helper is busy | +9.8 % per agent step | +5.4 % |
+
+```bash
+systemctl --user start llama-qwen38 llama-coder-hybrid   # Qwen3.8 first (After=); stops llama-coder (Conflicts=)
+systemctl --user stop llama-coder-hybrid
+~/AI/tools/llama-launch.sh ~/AI/profiles/local-qwen3-8b-cpu.env   # 8B by hand; Ctrl+C stops it
+```
+
+- Install the unit like the others (§6.2) from `~/AI/systemd/llama-coder-hybrid.service`. Start order matters: the helper fits only in what Qwen3.8 leaves, and Qwen3.8 does not fit if the helper loaded first.
+- To route OpenCode agents to it, add a provider for port 8082 and `"agents": { "title": { "model": "<provider>/<model>" } }` in a project or test config, as in `benchmarks/2026-12-10-ram-helper/opencode-routed.jsonc`. Leave the default config alone.
+
 ## 2. Everyday commands
 
 ```bash
@@ -126,6 +147,13 @@ The rule: **settings live in the profile, nowhere else.** The launcher refuses `
 2. One 40K-token session takes ~3.0 GiB on Qwen3.8 and ~3.65 GiB on the coder. 32 GiB holds ~8 such sessions; 8 GiB (llama.cpp's default) holds 1–2. Rotating between more sessions than fit misses every time (oldest entry is evicted first).
 3. It is a cap, not a reservation: RSS grows as prompts are cached, to at most ~33 GiB per server (measured: 32,365 MiB with the cache full). The cache is empty after a restart or a service switch.
 4. To change it, edit `CACHE_RAM_MIB` in the profile and restart the service. `0` disables it. Evidence: `benchmarks/2026-12-10-ram-prompt-cache/GATE.md`.
+
+### 6.1c Weights in system RAM (`N_CPU_MOE`, `DEVICE=none`)
+
+1. A profile that keeps weights in RAM says so; the launcher refuses the same flags (`--n-cpu-moe`, `--cpu-moe`, `-ot`, `--n-cpu-ffn`, `--no-kv-offload`, also as `--flag=value`) on the command line.
+2. `N_CPU_MOE=<layers>` keeps those layers' MoE experts in RAM. It needs `GPU_WEIGHTS_MIB`: the weights that stay on the GPU, read from the load log (`Vulkan0 model buffer size`, start once with `-lv 4`). The VRAM budget uses it instead of the file size.
+3. `DEVICE=none` runs on the CPU only (`-ngl 0`) and skips the VRAM budget.
+4. Profiles without these keys behave as before: whole model on the GPU, whole file budgeted.
 
 ### 6.2 Service unit
 

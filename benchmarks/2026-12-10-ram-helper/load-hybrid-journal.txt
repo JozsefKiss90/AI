@@ -1,0 +1,14 @@
+Dec 10 12:40:56 System systemd[2584]: Starting llama-coder-hybrid.service - llama.cpp server, local-coder-hybrid profile (Qwen3-Coder-30B-A3B, experts in RAM)...
+Dec 10 12:40:56 System llama-launch.sh[24658]: llama-launch: VRAM budget ok: need 4128 MiB of 4393 MiB available
+Dec 10 12:40:56 System llama-launch.sh[24658]: WARNING: radv is not a conformant Vulkan implementation, testing use only.
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.022.784 I srv  llama_server: initializing ...
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.022.795 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.025.091 I srv    load_model: loading model '/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf'
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.075.127 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.098.831 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.383.476 I cmn          init: llama threadpool init, n_threads = 16
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.487.622 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 24576, kv_unified = 'false'
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.489.551 I srv  server_run_i: model loaded
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.489.819 I srv  server_on_li: listening on http://127.0.0.1:8082
+Dec 10 12:40:57 System llama-health.sh[24659]: llama-health: ok, GTT growth 45 MiB (limit 1024)
+Dec 10 12:40:57 System systemd[2584]: Started llama-coder-hybrid.service - llama.cpp server, local-coder-hybrid profile (Qwen3-Coder-30B-A3B, experts in RAM).

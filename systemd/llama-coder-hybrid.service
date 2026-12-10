@@ -1,0 +1,32 @@
+# llama-coder-hybrid: Qwen3-Coder-30B-A3B with its experts in system RAM, as a
+# helper beside llama-qwen38 (ticket 08 Scenario B1). Uses ~0.8 GiB of weights
+# + 2.3 GiB KV on the R9700 and ~17 GiB of RAM.
+# Runs together with llama-qwen38; conflicts with llama-coder (same model, and
+# the full-GPU coder leaves no room). Start llama-qwen38 first: the helper's
+# budget check needs Qwen3.8 already loaded, and Qwen3.8's needs the card free.
+# Install:  install -m 644 ~/AI/systemd/llama-coder-hybrid.service ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user start llama-coder-hybrid
+# Stop:     systemctl --user stop llama-coder-hybrid
+[Unit]
+Description=llama.cpp server, local-coder-hybrid profile (Qwen3-Coder-30B-A3B, experts in RAM)
+Conflicts=llama-coder.service
+# Starting both in one transaction: Qwen3.8 loads first; stopping llama-coder
+# (Conflicts=) finishes before this launches.
+After=llama-qwen38.service llama-coder.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=exec
+RuntimeDirectory=llama-coder-hybrid
+ExecStart=/home/jozsef/AI/tools/llama-launch.sh /home/jozsef/AI/profiles/local-coder-hybrid.env
+ExecStartPost=/home/jozsef/AI/tools/llama-health.sh /home/jozsef/AI/profiles/local-coder-hybrid.env 180
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=2 3 4
+KillSignal=SIGINT
+TimeoutStartSec=240
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

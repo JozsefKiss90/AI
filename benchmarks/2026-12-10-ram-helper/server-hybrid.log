@@ -1,0 +1,592 @@
+Dec 10 12:40:56 System systemd[2584]: Starting llama-coder-hybrid.service - llama.cpp server, local-coder-hybrid profile (Qwen3-Coder-30B-A3B, experts in RAM)...
+Dec 10 12:40:56 System llama-launch.sh[24658]: llama-launch: VRAM budget ok: need 4128 MiB of 4393 MiB available
+Dec 10 12:40:56 System llama-launch.sh[24658]: WARNING: radv is not a conformant Vulkan implementation, testing use only.
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.022.784 I srv  llama_server: initializing ...
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.022.795 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.025.091 I srv    load_model: loading model '/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf'
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.075.127 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.098.831 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.383.476 I cmn          init: llama threadpool init, n_threads = 16
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.487.622 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 24576, kv_unified = 'false'
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.489.551 I srv  server_run_i: model loaded
+Dec 10 12:40:56 System llama-launch.sh[24658]: 0.00.489.819 I srv  server_on_li: listening on http://127.0.0.1:8082
+Dec 10 12:40:57 System llama-health.sh[24659]: llama-health: ok, GTT growth 45 MiB (limit 1024)
+Dec 10 12:40:57 System systemd[2584]: Started llama-coder-hybrid.service - llama.cpp server, local-coder-hybrid profile (Qwen3-Coder-30B-A3B, experts in RAM).
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.150.908 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.150.985 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.592.750 I slot print_timing: id  0 | task 0 | prompt eval time =     175.74 ms /    21 tokens (    8.37 ms per token,   119.50 tokens per second)
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.592.754 I slot print_timing: id  0 | task 0 |        eval time =     265.99 ms /     9 tokens (   33.25 ms per token,    30.08 tokens per second)
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.592.754 I slot print_timing: id  0 | task 0 |       total time =     441.73 ms /    30 tokens
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.592.759 I slot print_timing: id  0 | task 0 |    graphs reused =          8
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.592.759 I slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.592.790 I slot      release: id  0 | task 0 | stop processing: n_tokens = 29, truncated = 0
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.594.678 W srv    operator(): unauthorized: Invalid API Key
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.595.228 W srv    operator(): unauthorized: Invalid API Key
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.596.166 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.143 (> 0.100 thold), f_keep = 0.103
+Dec 10 12:41:08 System llama-launch.sh[24658]: 0.12.597.675 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0
+Dec 10 12:41:09 System llama-launch.sh[24658]: 0.13.359.465 I slot print_timing: id  0 | task 10 | prompt eval time =     136.01 ms /    18 tokens (    7.56 ms per token,   132.34 tokens per second)
+Dec 10 12:41:09 System llama-launch.sh[24658]: 0.13.359.470 I slot print_timing: id  0 | task 10 |        eval time =     625.75 ms /    21 tokens (   31.29 ms per token,    31.96 tokens per second)
+Dec 10 12:41:09 System llama-launch.sh[24658]: 0.13.359.470 I slot print_timing: id  0 | task 10 |       total time =     761.76 ms /    39 tokens
+Dec 10 12:41:09 System llama-launch.sh[24658]: 0.13.359.471 I slot print_timing: id  0 | task 10 |    graphs reused =         27
+Dec 10 12:41:09 System llama-launch.sh[24658]: 0.13.359.472 I slot print_timing: id  0 | task 10 |   graph reallocs =          1    /     0        (same size) / (changed size)
+Dec 10 12:41:09 System llama-launch.sh[24658]: 0.13.359.497 I slot      release: id  0 | task 10 | stop processing: n_tokens = 41, truncated = 0
+Dec 10 12:41:09 System llama-launch.sh[24658]: 0.13.360.799 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.615 (> 0.100 thold), f_keep = 0.390
+Dec 10 12:41:09 System llama-launch.sh[24658]: 0.13.362.553 I slot launch_slot_: id  0 | task 32 | processing task, is_child = 0
+Dec 10 12:41:10 System llama-launch.sh[24658]: 0.13.796.637 I slot print_timing: id  0 | task 32 | prompt eval time =     121.38 ms /    10 tokens (   12.14 ms per token,    82.39 tokens per second)
+Dec 10 12:41:10 System llama-launch.sh[24658]: 0.13.796.640 I slot print_timing: id  0 | task 32 |        eval time =     312.68 ms /    11 tokens (   31.27 ms per token,    31.98 tokens per second)
+Dec 10 12:41:10 System llama-launch.sh[24658]: 0.13.796.641 I slot print_timing: id  0 | task 32 |       total time =     434.06 ms /    21 tokens
+Dec 10 12:41:10 System llama-launch.sh[24658]: 0.13.796.642 I slot print_timing: id  0 | task 32 |    graphs reused =         36
+Dec 10 12:41:10 System llama-launch.sh[24658]: 0.13.796.642 I slot print_timing: id  0 | task 32 |   graph reallocs =          1    /     0        (same size) / (changed size)
+Dec 10 12:41:10 System llama-launch.sh[24658]: 0.13.796.657 I slot      release: id  0 | task 32 | stop processing: n_tokens = 36, truncated = 0
+Dec 10 12:41:10 System llama-launch.sh[24658]: 0.13.808.419 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 36, t_last = 1348357133
+Dec 10 12:41:10 System llama-launch.sh[24658]: 0.13.810.333 I slot launch_slot_: id  0 | task 44 | processing task, is_child = 0
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.667.053 I slot print_timing: id  0 | task 44 | prompt eval time =    1199.73 ms /   284 tokens (    4.22 ms per token,   236.72 tokens per second)
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.667.058 I slot print_timing: id  0 | task 44 |        eval time =     656.97 ms /    22 tokens (   31.28 ms per token,    31.97 tokens per second)
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.667.058 I slot print_timing: id  0 | task 44 |       total time =    1856.70 ms /   306 tokens
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.667.059 I slot print_timing: id  0 | task 44 |    graphs reused =         56
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.667.059 I slot print_timing: id  0 | task 44 |   graph reallocs =          1    /     0        (same size) / (changed size)
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.667.086 I slot      release: id  0 | task 44 | stop processing: n_tokens = 306, truncated = 0
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.686.875 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 306, t_last = 1350227562
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.695.985 I slot launch_slot_: id  0 | task 67 | processing task, is_child = 0
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.696.002 E srv    send_error: task id = 67, error: request (49161 tokens) exceeds the available context size (24576 tokens), try increasing it
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.696.004 I slot      release: id  0 | task 67 | stop processing: n_tokens = 306, truncated = 0
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.696.013 W srv          stop: cancel task, id_task = 67
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.696.993 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 306, t_last = 1350256479
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.697.038 I slot launch_slot_: id  0 | task 70 | processing task, is_child = 0
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.847.080 I slot print_timing: id  0 | task 70 | prompt eval time =     115.28 ms /    10 tokens (   11.53 ms per token,    86.74 tokens per second)
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.847.082 I slot print_timing: id  0 | task 70 |        eval time =      34.74 ms /     2 tokens (   34.74 ms per token,    28.78 tokens per second)
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.847.083 I slot print_timing: id  0 | task 70 |       total time =     150.03 ms /    12 tokens
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.847.084 I slot print_timing: id  0 | task 70 |    graphs reused =         56
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.847.084 I slot print_timing: id  0 | task 70 |   graph reallocs =          2    /     0        (same size) / (changed size)
+Dec 10 12:41:12 System llama-launch.sh[24658]: 0.15.847.099 I slot      release: id  0 | task 70 | stop processing: n_tokens = 12, truncated = 0
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.20.731.137 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.143 (> 0.100 thold), f_keep = 0.250
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.20.732.862 I slot launch_slot_: id  0 | task 73 | processing task, is_child = 0
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.20.732.873 W slot   operator(): id  0 | task 73 | need to evaluate at least 1 token for each active slot (n_past = 21, task.n_tokens() = 21)
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.20.732.874 W slot   operator(): id  0 | task 73 | n_past was set to 20
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.029.067 I slot print_timing: id  0 | task 73 | prompt eval time =      37.92 ms /     1 tokens (   37.92 ms per token,    26.37 tokens per second)
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.029.071 I slot print_timing: id  0 | task 73 |        eval time =     258.26 ms /     9 tokens (   32.28 ms per token,    30.98 tokens per second)
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.029.071 I slot print_timing: id  0 | task 73 |       total time =     296.18 ms /    10 tokens
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.029.072 I slot print_timing: id  0 | task 73 |    graphs reused =         65
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.029.072 I slot print_timing: id  0 | task 73 |   graph reallocs =          2    /     0        (same size) / (changed size)
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.029.087 I slot      release: id  0 | task 73 | stop processing: n_tokens = 29, truncated = 0
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.030.113 W srv    operator(): unauthorized: Invalid API Key
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.030.386 W srv    operator(): unauthorized: Invalid API Key
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.031.262 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.143 (> 0.100 thold), f_keep = 0.103
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.032.029 I slot launch_slot_: id  0 | task 83 | processing task, is_child = 0
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.032.040 W slot   operator(): id  0 | task 83 | need to evaluate at least 1 token for each active slot (n_past = 21, task.n_tokens() = 21)
+Dec 10 12:41:17 System llama-launch.sh[24658]: 0.21.032.041 W slot   operator(): id  0 | task 83 | n_past was set to 20
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.673.510 I slot print_timing: id  0 | task 83 | prompt eval time =      30.39 ms /     1 tokens (   30.39 ms per token,    32.90 tokens per second)
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.673.515 I slot print_timing: id  0 | task 83 |        eval time =     611.06 ms /    21 tokens (   30.55 ms per token,    32.73 tokens per second)
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.673.516 I slot print_timing: id  0 | task 83 |       total time =     641.45 ms /    22 tokens
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.673.517 I slot print_timing: id  0 | task 83 |    graphs reused =         86
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.673.517 I slot print_timing: id  0 | task 83 |   graph reallocs =          2    /     0        (same size) / (changed size)
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.673.533 I slot      release: id  0 | task 83 | stop processing: n_tokens = 41, truncated = 0
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.675.072 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.615 (> 0.100 thold), f_keep = 0.390
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.675.913 I slot launch_slot_: id  0 | task 105 | processing task, is_child = 0
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.675.924 W slot   operator(): id  0 | task 105 | need to evaluate at least 1 token for each active slot (n_past = 26, task.n_tokens() = 26)
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.21.675.925 W slot   operator(): id  0 | task 105 | n_past was set to 25
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.018.281 I slot print_timing: id  0 | task 105 | prompt eval time =      30.49 ms /     1 tokens (   30.49 ms per token,    32.80 tokens per second)
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.018.286 I slot print_timing: id  0 | task 105 |        eval time =     311.86 ms /    11 tokens (   31.19 ms per token,    32.07 tokens per second)
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.018.286 I slot print_timing: id  0 | task 105 |       total time =     342.34 ms /    12 tokens
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.018.287 I slot print_timing: id  0 | task 105 |    graphs reused =         97
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.018.287 I slot print_timing: id  0 | task 105 |   graph reallocs =          2    /     0        (same size) / (changed size)
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.018.300 I slot      release: id  0 | task 105 | stop processing: n_tokens = 36, truncated = 0
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.020.504 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 36, t_last = 1356578775
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.025.233 I slot launch_slot_: id  0 | task 117 | processing task, is_child = 0
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.025.245 W slot   operator(): id  0 | task 117 | need to evaluate at least 1 token for each active slot (n_past = 285, task.n_tokens() = 285)
+Dec 10 12:41:18 System llama-launch.sh[24658]: 0.22.025.246 W slot   operator(): id  0 | task 117 | n_past was set to 284
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.687.441 I slot print_timing: id  0 | task 117 | prompt eval time =      33.02 ms /     1 tokens (   33.02 ms per token,    30.28 tokens per second)
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.687.445 I slot print_timing: id  0 | task 117 |        eval time =     629.16 ms /    22 tokens (   29.96 ms per token,    33.38 tokens per second)
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.687.445 I slot print_timing: id  0 | task 117 |       total time =     662.18 ms /    23 tokens
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.687.446 I slot print_timing: id  0 | task 117 |    graphs reused =        118
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.687.447 I slot print_timing: id  0 | task 117 |   graph reallocs =          2    /     0        (same size) / (changed size)
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.687.472 I slot      release: id  0 | task 117 | stop processing: n_tokens = 306, truncated = 0
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.707.361 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 306, t_last = 1357247947
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.714.932 I slot launch_slot_: id  0 | task 140 | processing task, is_child = 0
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.714.946 E srv    send_error: task id = 140, error: request (49161 tokens) exceeds the available context size (24576 tokens), try increasing it
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.714.949 I slot      release: id  0 | task 140 | stop processing: n_tokens = 12, truncated = 0
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.714.965 W srv          stop: cancel task, id_task = 140
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.715.870 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.917
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.715.882 I slot launch_slot_: id  0 | task 143 | processing task, is_child = 0
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.715.886 W slot   operator(): id  0 | task 143 | need to evaluate at least 1 token for each active slot (n_past = 11, task.n_tokens() = 11)
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.715.886 W slot   operator(): id  0 | task 143 | n_past was set to 10
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.779.122 I slot print_timing: id  0 | task 143 | prompt eval time =      32.96 ms /     1 tokens (   32.96 ms per token,    30.34 tokens per second)
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.779.125 I slot print_timing: id  0 | task 143 |        eval time =      30.27 ms /     2 tokens (   30.27 ms per token,    33.04 tokens per second)
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.779.126 I slot print_timing: id  0 | task 143 |       total time =      63.22 ms /     3 tokens
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.779.126 I slot print_timing: id  0 | task 143 |    graphs reused =        119
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.779.127 I slot print_timing: id  0 | task 143 |   graph reallocs =          2    /     0        (same size) / (changed size)
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.779.144 I slot      release: id  0 | task 143 | stop processing: n_tokens = 12, truncated = 0
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.781.656 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 12, t_last = 1357339620
+Dec 10 12:41:19 System llama-launch.sh[24658]: 0.22.782.326 I slot launch_slot_: id  0 | task 146 | processing task, is_child = 0
+Dec 10 12:41:20 System llama-launch.sh[24658]: 0.24.577.441 I slot print_timing: id  0 | task 146 | prompt eval time =    1158.61 ms /   280 tokens (    4.14 ms per token,   241.67 tokens per second)
+Dec 10 12:41:20 System llama-launch.sh[24658]: 0.24.577.444 I slot print_timing: id  0 | task 146 |        eval time =     636.48 ms /    22 tokens (   30.31 ms per token,    32.99 tokens per second)
+Dec 10 12:41:20 System llama-launch.sh[24658]: 0.24.577.445 I slot print_timing: id  0 | task 146 |       total time =    1795.10 ms /   302 tokens
+Dec 10 12:41:20 System llama-launch.sh[24658]: 0.24.577.445 I slot print_timing: id  0 | task 146 |    graphs reused =        139
+Dec 10 12:41:20 System llama-launch.sh[24658]: 0.24.577.446 I slot print_timing: id  0 | task 146 |   graph reallocs =          2    /     0        (same size) / (changed size)
+Dec 10 12:41:20 System llama-launch.sh[24658]: 0.24.577.472 I slot      release: id  0 | task 146 | stop processing: n_tokens = 302, truncated = 0
+Dec 10 12:41:20 System llama-launch.sh[24658]: 0.24.579.454 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.896 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:20 System llama-launch.sh[24658]: 0.24.579.606 I slot launch_slot_: id  0 | task 169 | processing task, is_child = 0
+Dec 10 12:41:22 System llama-launch.sh[24658]: 0.25.885.490 I slot print_timing: id  0 | task 169 | prompt eval time =     813.47 ms /    35 tokens (   23.24 ms per token,    43.03 tokens per second)
+Dec 10 12:41:22 System llama-launch.sh[24658]: 0.25.885.493 I slot print_timing: id  0 | task 169 |        eval time =     492.40 ms /    17 tokens (   30.77 ms per token,    32.49 tokens per second)
+Dec 10 12:41:22 System llama-launch.sh[24658]: 0.25.885.493 I slot print_timing: id  0 | task 169 |       total time =    1305.87 ms /    52 tokens
+Dec 10 12:41:22 System llama-launch.sh[24658]: 0.25.885.494 I slot print_timing: id  0 | task 169 |    graphs reused =        154
+Dec 10 12:41:22 System llama-launch.sh[24658]: 0.25.885.494 I slot print_timing: id  0 | task 169 |   graph reallocs =          2    /     0        (same size) / (changed size)
+Dec 10 12:41:22 System llama-launch.sh[24658]: 0.25.885.522 I slot      release: id  0 | task 169 | stop processing: n_tokens = 353, truncated = 0
+Dec 10 12:41:22 System llama-launch.sh[24658]: 0.25.887.541 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.946 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:22 System llama-launch.sh[24658]: 0.25.887.667 I slot launch_slot_: id  0 | task 187 | processing task, is_child = 0
+Dec 10 12:41:23 System llama-launch.sh[24658]: 0.26.694.549 I slot print_timing: id  0 | task 187 | prompt eval time =     147.32 ms /    20 tokens (    7.37 ms per token,   135.76 tokens per second)
+Dec 10 12:41:23 System llama-launch.sh[24658]: 0.26.694.552 I slot print_timing: id  0 | task 187 |        eval time =     659.54 ms /    23 tokens (   29.98 ms per token,    33.36 tokens per second)
+Dec 10 12:41:23 System llama-launch.sh[24658]: 0.26.694.552 I slot print_timing: id  0 | task 187 |       total time =     806.86 ms /    43 tokens
+Dec 10 12:41:23 System llama-launch.sh[24658]: 0.26.694.553 I slot print_timing: id  0 | task 187 |    graphs reused =        175
+Dec 10 12:41:23 System llama-launch.sh[24658]: 0.26.694.553 I slot print_timing: id  0 | task 187 |   graph reallocs =          3    /     0        (same size) / (changed size)
+Dec 10 12:41:23 System llama-launch.sh[24658]: 0.26.694.583 I slot      release: id  0 | task 187 | stop processing: n_tokens = 395, truncated = 0
+Dec 10 12:41:23 System llama-launch.sh[24658]: 0.26.697.005 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.916 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:23 System llama-launch.sh[24658]: 0.26.697.129 I slot launch_slot_: id  0 | task 211 | processing task, is_child = 0
+Dec 10 12:41:24 System llama-launch.sh[24658]: 0.28.014.582 I slot print_timing: id  0 | task 211 | prompt eval time =     823.76 ms /    36 tokens (   22.88 ms per token,    43.70 tokens per second)
+Dec 10 12:41:24 System llama-launch.sh[24658]: 0.28.014.585 I slot print_timing: id  0 | task 211 |        eval time =     493.68 ms /    17 tokens (   30.85 ms per token,    32.41 tokens per second)
+Dec 10 12:41:24 System llama-launch.sh[24658]: 0.28.014.585 I slot print_timing: id  0 | task 211 |       total time =    1317.44 ms /    53 tokens
+Dec 10 12:41:24 System llama-launch.sh[24658]: 0.28.014.586 I slot print_timing: id  0 | task 211 |    graphs reused =        190
+Dec 10 12:41:24 System llama-launch.sh[24658]: 0.28.014.586 I slot print_timing: id  0 | task 211 |   graph reallocs =          3    /     0        (same size) / (changed size)
+Dec 10 12:41:24 System llama-launch.sh[24658]: 0.28.014.618 I slot      release: id  0 | task 211 | stop processing: n_tokens = 447, truncated = 0
+Dec 10 12:41:24 System llama-launch.sh[24658]: 0.28.017.053 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.957 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:24 System llama-launch.sh[24658]: 0.28.017.176 I slot launch_slot_: id  0 | task 229 | processing task, is_child = 0
+Dec 10 12:41:25 System llama-launch.sh[24658]: 0.28.829.262 I slot print_timing: id  0 | task 229 | prompt eval time =     145.64 ms /    20 tokens (    7.28 ms per token,   137.32 tokens per second)
+Dec 10 12:41:25 System llama-launch.sh[24658]: 0.28.829.265 I slot print_timing: id  0 | task 229 |        eval time =     666.43 ms /    23 tokens (   30.29 ms per token,    33.01 tokens per second)
+Dec 10 12:41:25 System llama-launch.sh[24658]: 0.28.829.265 I slot print_timing: id  0 | task 229 |       total time =     812.07 ms /    43 tokens
+Dec 10 12:41:25 System llama-launch.sh[24658]: 0.28.829.266 I slot print_timing: id  0 | task 229 |    graphs reused =        211
+Dec 10 12:41:25 System llama-launch.sh[24658]: 0.28.829.266 I slot print_timing: id  0 | task 229 |   graph reallocs =          4    /     0        (same size) / (changed size)
+Dec 10 12:41:25 System llama-launch.sh[24658]: 0.28.829.297 I slot      release: id  0 | task 229 | stop processing: n_tokens = 489, truncated = 0
+Dec 10 12:41:25 System llama-launch.sh[24658]: 0.28.831.936 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.931 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:25 System llama-launch.sh[24658]: 0.28.832.088 I slot launch_slot_: id  0 | task 253 | processing task, is_child = 0
+Dec 10 12:41:26 System llama-launch.sh[24658]: 0.30.162.668 I slot print_timing: id  0 | task 253 | prompt eval time =     827.98 ms /    36 tokens (   23.00 ms per token,    43.48 tokens per second)
+Dec 10 12:41:26 System llama-launch.sh[24658]: 0.30.162.671 I slot print_timing: id  0 | task 253 |        eval time =     502.58 ms /    17 tokens (   31.41 ms per token,    31.84 tokens per second)
+Dec 10 12:41:26 System llama-launch.sh[24658]: 0.30.162.671 I slot print_timing: id  0 | task 253 |       total time =    1330.56 ms /    53 tokens
+Dec 10 12:41:26 System llama-launch.sh[24658]: 0.30.162.672 I slot print_timing: id  0 | task 253 |    graphs reused =        226
+Dec 10 12:41:26 System llama-launch.sh[24658]: 0.30.162.672 I slot print_timing: id  0 | task 253 |   graph reallocs =          4    /     0        (same size) / (changed size)
+Dec 10 12:41:26 System llama-launch.sh[24658]: 0.30.162.702 I slot      release: id  0 | task 253 | stop processing: n_tokens = 541, truncated = 0
+Dec 10 12:41:26 System llama-launch.sh[24658]: 0.30.165.313 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.964 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:26 System llama-launch.sh[24658]: 0.30.165.436 I slot launch_slot_: id  0 | task 271 | processing task, is_child = 0
+Dec 10 12:41:27 System llama-launch.sh[24658]: 0.31.004.777 I slot print_timing: id  0 | task 271 | prompt eval time =     172.22 ms /    20 tokens (    8.61 ms per token,   116.13 tokens per second)
+Dec 10 12:41:27 System llama-launch.sh[24658]: 0.31.004.780 I slot print_timing: id  0 | task 271 |        eval time =     667.11 ms /    23 tokens (   30.32 ms per token,    32.98 tokens per second)
+Dec 10 12:41:27 System llama-launch.sh[24658]: 0.31.004.780 I slot print_timing: id  0 | task 271 |       total time =     839.32 ms /    43 tokens
+Dec 10 12:41:27 System llama-launch.sh[24658]: 0.31.004.781 I slot print_timing: id  0 | task 271 |    graphs reused =        247
+Dec 10 12:41:27 System llama-launch.sh[24658]: 0.31.004.782 I slot print_timing: id  0 | task 271 |   graph reallocs =          5    /     0        (same size) / (changed size)
+Dec 10 12:41:27 System llama-launch.sh[24658]: 0.31.004.813 I slot      release: id  0 | task 271 | stop processing: n_tokens = 583, truncated = 0
+Dec 10 12:41:27 System llama-launch.sh[24658]: 0.31.007.358 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.942 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:27 System llama-launch.sh[24658]: 0.31.007.479 I slot launch_slot_: id  0 | task 295 | processing task, is_child = 0
+Dec 10 12:41:28 System llama-launch.sh[24658]: 0.32.329.425 I slot print_timing: id  0 | task 295 | prompt eval time =     822.66 ms /    36 tokens (   22.85 ms per token,    43.76 tokens per second)
+Dec 10 12:41:28 System llama-launch.sh[24658]: 0.32.329.428 I slot print_timing: id  0 | task 295 |        eval time =     499.27 ms /    17 tokens (   31.20 ms per token,    32.05 tokens per second)
+Dec 10 12:41:28 System llama-launch.sh[24658]: 0.32.329.429 I slot print_timing: id  0 | task 295 |       total time =    1321.93 ms /    53 tokens
+Dec 10 12:41:28 System llama-launch.sh[24658]: 0.32.329.430 I slot print_timing: id  0 | task 295 |    graphs reused =        262
+Dec 10 12:41:28 System llama-launch.sh[24658]: 0.32.329.430 I slot print_timing: id  0 | task 295 |   graph reallocs =          5    /     0        (same size) / (changed size)
+Dec 10 12:41:28 System llama-launch.sh[24658]: 0.32.329.462 I slot      release: id  0 | task 295 | stop processing: n_tokens = 635, truncated = 0
+Dec 10 12:41:28 System llama-launch.sh[24658]: 0.32.331.969 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.969 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:28 System llama-launch.sh[24658]: 0.32.332.085 I slot launch_slot_: id  0 | task 313 | processing task, is_child = 0
+Dec 10 12:41:29 System llama-launch.sh[24658]: 0.33.152.665 I slot print_timing: id  0 | task 313 | prompt eval time =     150.85 ms /    20 tokens (    7.54 ms per token,   132.58 tokens per second)
+Dec 10 12:41:29 System llama-launch.sh[24658]: 0.33.152.667 I slot print_timing: id  0 | task 313 |        eval time =     669.71 ms /    23 tokens (   30.44 ms per token,    32.85 tokens per second)
+Dec 10 12:41:29 System llama-launch.sh[24658]: 0.33.152.668 I slot print_timing: id  0 | task 313 |       total time =     820.56 ms /    43 tokens
+Dec 10 12:41:29 System llama-launch.sh[24658]: 0.33.152.669 I slot print_timing: id  0 | task 313 |    graphs reused =        283
+Dec 10 12:41:29 System llama-launch.sh[24658]: 0.33.152.669 I slot print_timing: id  0 | task 313 |   graph reallocs =          6    /     0        (same size) / (changed size)
+Dec 10 12:41:29 System llama-launch.sh[24658]: 0.33.152.703 I slot      release: id  0 | task 313 | stop processing: n_tokens = 677, truncated = 0
+Dec 10 12:41:29 System llama-launch.sh[24658]: 0.33.155.369 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.950 (> 0.100 thold), f_keep = 1.000
+Dec 10 12:41:29 System llama-launch.sh[24658]: 0.33.155.490 I slot launch_slot_: id  0 | task 337 | processing task, is_child = 0
+Dec 10 12:41:30 System llama-launch.sh[24658]: 0.34.478.978 I slot print_timing: id  0 | task 337 | prompt eval time =     821.89 ms /    36 tokens (   22.83 ms per token,    43.80 tokens per second)
+Dec 10 12:41:30 System llama-launch.sh[24658]: 0.34.478.981 I slot print_timing: id  0 | task 337 |        eval time =     501.58 ms /    17 tokens (   31.35 ms per token,    31.90 tokens per second)
+Dec 10 12:41:30 System llama-launch.sh[24658]: 0.34.478.981 I slot print_timing: id  0 | task 337 |       total time =    1323.47 ms /    53 tokens
+Dec 10 12:41:30 System llama-launch.sh[24658]: 0.34.478.982 I slot print_timing: id  0 | task 337 |    graphs reused =        298
+Dec 10 12:41:30 System llama-launch.sh[24658]: 0.34.478.983 I slot print_timing: id  0 | task 337 |   graph reallocs =          6    /     0        (same size) / (changed size)
+Dec 10 12:41:30 System llama-launch.sh[24658]: 0.34.479.016 I slot      release: id  0 | task 337 | stop processing: n_tokens = 729, truncated = 0
+Dec 10 12:45:47 System llama-launch.sh[24658]: 4.50.684.036 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 729, t_last = 1369039492
+Dec 10 12:45:47 System llama-launch.sh[24658]: 4.50.705.102 I slot launch_slot_: id  0 | task 355 | processing task, is_child = 0
+Dec 10 12:45:54 System llama-launch.sh[24658]: 4.58.002.582 I slot print_timing: id  0 | task 355 | n_gen =    100, tg =  25.24 t/s, tg_3s =  25.49 t/s
+Dec 10 12:45:57 System llama-launch.sh[24658]: 5.01.025.182 I slot print_timing: id  0 | task 355 | n_gen =    133, tg =  19.01 t/s, tg_3s =  10.92 t/s
+Dec 10 12:46:00 System llama-launch.sh[24658]: 5.04.072.098 I slot print_timing: id  0 | task 355 | n_gen =    176, tg =  17.51 t/s, tg_3s =  14.11 t/s
+Dec 10 12:46:01 System llama-launch.sh[24658]: 5.05.571.971 I slot print_timing: id  0 | task 355 | prompt eval time =    3374.68 ms /  1478 tokens (    2.28 ms per token,   437.97 tokens per second)
+Dec 10 12:46:01 System llama-launch.sh[24658]: 5.05.571.973 I slot print_timing: id  0 | task 355 |        eval time =   11492.17 ms /   200 tokens (   57.75 ms per token,    17.32 tokens per second)
+Dec 10 12:46:01 System llama-launch.sh[24658]: 5.05.571.974 I slot print_timing: id  0 | task 355 |       total time =   14866.84 ms /  1678 tokens
+Dec 10 12:46:01 System llama-launch.sh[24658]: 5.05.571.975 I slot print_timing: id  0 | task 355 |    graphs reused =        495
+Dec 10 12:46:01 System llama-launch.sh[24658]: 5.05.571.975 I slot print_timing: id  0 | task 355 |   graph reallocs =          9    /     0        (same size) / (changed size)
+Dec 10 12:46:01 System llama-launch.sh[24658]: 5.05.572.004 I slot      release: id  0 | task 355 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:46:01 System llama-launch.sh[24658]: 5.05.575.487 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1640132479
+Dec 10 12:46:02 System llama-launch.sh[24658]: 5.05.629.361 I slot launch_slot_: id  0 | task 556 | processing task, is_child = 0
+Dec 10 12:46:15 System llama-launch.sh[24658]: 5.19.370.262 I slot print_timing: id  0 | task 556 | n_gen =    100, tg =  10.13 t/s, tg_3s =  10.23 t/s
+Dec 10 12:46:18 System llama-launch.sh[24658]: 5.22.539.463 I slot print_timing: id  0 | task 556 | n_gen =    143, tg =  10.97 t/s, tg_3s =  13.57 t/s
+Dec 10 12:46:21 System llama-launch.sh[24658]: 5.24.917.304 I slot print_timing: id  0 | task 556 | prompt eval time =    3967.16 ms /  1473 tokens (    2.69 ms per token,   371.30 tokens per second)
+Dec 10 12:46:21 System llama-launch.sh[24658]: 5.24.917.307 I slot print_timing: id  0 | task 556 |        eval time =   15320.75 ms /   200 tokens (   76.99 ms per token,    12.99 tokens per second)
+Dec 10 12:46:21 System llama-launch.sh[24658]: 5.24.917.308 I slot print_timing: id  0 | task 556 |       total time =   19287.91 ms /  1673 tokens
+Dec 10 12:46:21 System llama-launch.sh[24658]: 5.24.917.309 I slot print_timing: id  0 | task 556 |    graphs reused =        692
+Dec 10 12:46:21 System llama-launch.sh[24658]: 5.24.917.309 I slot print_timing: id  0 | task 556 |   graph reallocs =         12    /     0        (same size) / (changed size)
+Dec 10 12:46:21 System llama-launch.sh[24658]: 5.24.917.337 I slot      release: id  0 | task 556 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:46:21 System llama-launch.sh[24658]: 5.24.920.410 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1659477813
+Dec 10 12:46:21 System llama-launch.sh[24658]: 5.24.946.694 I slot launch_slot_: id  0 | task 757 | processing task, is_child = 0
+Dec 10 12:46:28 System llama-launch.sh[24658]: 5.32.254.509 I slot print_timing: id  0 | task 757 | n_gen =    100, tg =  25.11 t/s, tg_3s =  25.37 t/s
+Dec 10 12:46:31 System llama-launch.sh[24658]: 5.35.255.773 I slot print_timing: id  0 | task 757 | n_gen =    176, tg =  25.20 t/s, tg_3s =  25.32 t/s
+Dec 10 12:46:32 System llama-launch.sh[24658]: 5.36.199.330 I slot print_timing: id  0 | task 757 | prompt eval time =    3365.64 ms /  1473 tokens (    2.28 ms per token,   437.66 tokens per second)
+Dec 10 12:46:32 System llama-launch.sh[24658]: 5.36.199.333 I slot print_timing: id  0 | task 757 |        eval time =    7886.97 ms /   200 tokens (   39.63 ms per token,    25.23 tokens per second)
+Dec 10 12:46:32 System llama-launch.sh[24658]: 5.36.199.333 I slot print_timing: id  0 | task 757 |       total time =   11252.61 ms /  1673 tokens
+Dec 10 12:46:32 System llama-launch.sh[24658]: 5.36.199.334 I slot print_timing: id  0 | task 757 |    graphs reused =        889
+Dec 10 12:46:32 System llama-launch.sh[24658]: 5.36.199.334 I slot print_timing: id  0 | task 757 |   graph reallocs =         15    /     0        (same size) / (changed size)
+Dec 10 12:46:32 System llama-launch.sh[24658]: 5.36.199.362 I slot      release: id  0 | task 757 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:46:32 System llama-launch.sh[24658]: 5.36.202.446 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1670759837
+Dec 10 12:46:32 System llama-launch.sh[24658]: 5.36.228.926 I slot launch_slot_: id  0 | task 958 | processing task, is_child = 0
+Dec 10 12:46:41 System llama-launch.sh[24658]: 5.45.188.999 I slot print_timing: id  0 | task 958 | n_gen =    100, tg =  17.73 t/s, tg_3s =  17.91 t/s
+Dec 10 12:46:44 System llama-launch.sh[24658]: 5.48.200.085 I slot print_timing: id  0 | task 958 | n_gen =    163, tg =  18.85 t/s, tg_3s =  20.92 t/s
+Dec 10 12:46:46 System llama-launch.sh[24658]: 5.49.659.953 I slot print_timing: id  0 | task 958 | prompt eval time =    3376.95 ms /  1473 tokens (    2.29 ms per token,   436.19 tokens per second)
+Dec 10 12:46:46 System llama-launch.sh[24658]: 5.49.659.956 I slot print_timing: id  0 | task 958 |        eval time =   10054.06 ms /   200 tokens (   50.52 ms per token,    19.79 tokens per second)
+Dec 10 12:46:46 System llama-launch.sh[24658]: 5.49.659.957 I slot print_timing: id  0 | task 958 |       total time =   13431.01 ms /  1673 tokens
+Dec 10 12:46:46 System llama-launch.sh[24658]: 5.49.659.958 I slot print_timing: id  0 | task 958 |    graphs reused =       1086
+Dec 10 12:46:46 System llama-launch.sh[24658]: 5.49.659.958 I slot print_timing: id  0 | task 958 |   graph reallocs =         18    /     0        (same size) / (changed size)
+Dec 10 12:46:46 System llama-launch.sh[24658]: 5.49.659.985 I slot      release: id  0 | task 958 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:46:46 System llama-launch.sh[24658]: 5.49.663.278 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1684220461
+Dec 10 12:46:46 System llama-launch.sh[24658]: 5.49.689.783 I slot launch_slot_: id  0 | task 1159 | processing task, is_child = 0
+Dec 10 12:46:53 System llama-launch.sh[24658]: 5.57.065.222 I slot print_timing: id  0 | task 1159 | n_gen =    100, tg =  24.53 t/s, tg_3s =  24.78 t/s
+Dec 10 12:46:56 System llama-launch.sh[24658]: 6.00.071.966 I slot print_timing: id  0 | task 1159 | n_gen =    176, tg =  24.85 t/s, tg_3s =  25.28 t/s
+Dec 10 12:46:57 System llama-launch.sh[24658]: 6.01.038.841 I slot print_timing: id  0 | task 1159 | prompt eval time =    3340.07 ms /  1473 tokens (    2.27 ms per token,   441.01 tokens per second)
+Dec 10 12:46:57 System llama-launch.sh[24658]: 6.01.038.846 I slot print_timing: id  0 | task 1159 |        eval time =    8008.97 ms /   200 tokens (   40.25 ms per token,    24.85 tokens per second)
+Dec 10 12:46:57 System llama-launch.sh[24658]: 6.01.038.847 I slot print_timing: id  0 | task 1159 |       total time =   11349.03 ms /  1673 tokens
+Dec 10 12:46:57 System llama-launch.sh[24658]: 6.01.038.848 I slot print_timing: id  0 | task 1159 |    graphs reused =       1283
+Dec 10 12:46:57 System llama-launch.sh[24658]: 6.01.038.849 I slot print_timing: id  0 | task 1159 |   graph reallocs =         21    /     0        (same size) / (changed size)
+Dec 10 12:46:57 System llama-launch.sh[24658]: 6.01.038.887 I slot      release: id  0 | task 1159 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:46:57 System llama-launch.sh[24658]: 6.01.042.420 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1695599363
+Dec 10 12:46:57 System llama-launch.sh[24658]: 6.01.069.148 I slot launch_slot_: id  0 | task 1360 | processing task, is_child = 0
+Dec 10 12:47:07 System llama-launch.sh[24658]: 6.11.001.753 I slot print_timing: id  0 | task 1360 | n_gen =    100, tg =  15.15 t/s, tg_3s =  15.31 t/s
+Dec 10 12:47:10 System llama-launch.sh[24658]: 6.14.041.787 I slot print_timing: id  0 | task 1360 | n_gen =    176, tg =  18.28 t/s, tg_3s =  25.00 t/s
+Dec 10 12:47:11 System llama-launch.sh[24658]: 6.15.020.105 I slot print_timing: id  0 | task 1360 | prompt eval time =    3399.89 ms /  1473 tokens (    2.31 ms per token,   433.25 tokens per second)
+Dec 10 12:47:11 System llama-launch.sh[24658]: 6.15.020.110 I slot print_timing: id  0 | task 1360 |        eval time =   10551.05 ms /   200 tokens (   53.02 ms per token,    18.86 tokens per second)
+Dec 10 12:47:11 System llama-launch.sh[24658]: 6.15.020.111 I slot print_timing: id  0 | task 1360 |       total time =   13950.93 ms /  1673 tokens
+Dec 10 12:47:11 System llama-launch.sh[24658]: 6.15.020.112 I slot print_timing: id  0 | task 1360 |    graphs reused =       1480
+Dec 10 12:47:11 System llama-launch.sh[24658]: 6.15.020.112 I slot print_timing: id  0 | task 1360 |   graph reallocs =         24    /     0        (same size) / (changed size)
+Dec 10 12:47:11 System llama-launch.sh[24658]: 6.15.020.140 I slot      release: id  0 | task 1360 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:47:11 System llama-launch.sh[24658]: 6.15.023.240 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1709580616
+Dec 10 12:47:11 System llama-launch.sh[24658]: 6.15.049.917 I slot launch_slot_: id  0 | task 1561 | processing task, is_child = 0
+Dec 10 12:47:18 System llama-launch.sh[24658]: 6.22.400.728 I slot print_timing: id  0 | task 1561 | n_gen =    100, tg =  24.97 t/s, tg_3s =  25.22 t/s
+Dec 10 12:47:21 System llama-launch.sh[24658]: 6.25.404.607 I slot print_timing: id  0 | task 1561 | n_gen =    175, tg =  24.97 t/s, tg_3s =  24.97 t/s
+Dec 10 12:47:22 System llama-launch.sh[24658]: 6.26.410.834 I slot print_timing: id  0 | task 1561 | prompt eval time =    3386.30 ms /  1473 tokens (    2.30 ms per token,   434.99 tokens per second)
+Dec 10 12:47:22 System llama-launch.sh[24658]: 6.26.410.837 I slot print_timing: id  0 | task 1561 |        eval time =    7974.59 ms /   200 tokens (   40.07 ms per token,    24.95 tokens per second)
+Dec 10 12:47:22 System llama-launch.sh[24658]: 6.26.410.838 I slot print_timing: id  0 | task 1561 |       total time =   11360.89 ms /  1673 tokens
+Dec 10 12:47:22 System llama-launch.sh[24658]: 6.26.410.839 I slot print_timing: id  0 | task 1561 |    graphs reused =       1677
+Dec 10 12:47:22 System llama-launch.sh[24658]: 6.26.410.840 I slot print_timing: id  0 | task 1561 |   graph reallocs =         27    /     0        (same size) / (changed size)
+Dec 10 12:47:22 System llama-launch.sh[24658]: 6.26.410.881 I slot      release: id  0 | task 1561 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:47:22 System llama-launch.sh[24658]: 6.26.414.018 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1720971359
+Dec 10 12:47:22 System llama-launch.sh[24658]: 6.26.440.831 I slot launch_slot_: id  0 | task 1762 | processing task, is_child = 0
+Dec 10 12:47:32 System llama-launch.sh[24658]: 6.36.276.616 I slot print_timing: id  0 | task 1762 | n_gen =    100, tg =  16.09 t/s, tg_3s =  16.26 t/s
+Dec 10 12:47:35 System llama-launch.sh[24658]: 6.39.294.660 I slot print_timing: id  0 | task 1762 | n_gen =    175, tg =  18.98 t/s, tg_3s =  24.85 t/s
+Dec 10 12:47:36 System llama-launch.sh[24658]: 6.40.299.799 I slot print_timing: id  0 | task 1762 | prompt eval time =    3684.26 ms /  1473 tokens (    2.50 ms per token,   399.81 tokens per second)
+Dec 10 12:47:36 System llama-launch.sh[24658]: 6.40.299.802 I slot print_timing: id  0 | task 1762 |        eval time =   10174.69 ms /   200 tokens (   51.13 ms per token,    19.56 tokens per second)
+Dec 10 12:47:36 System llama-launch.sh[24658]: 6.40.299.803 I slot print_timing: id  0 | task 1762 |       total time =   13858.94 ms /  1673 tokens
+Dec 10 12:47:36 System llama-launch.sh[24658]: 6.40.299.804 I slot print_timing: id  0 | task 1762 |    graphs reused =       1874
+Dec 10 12:47:36 System llama-launch.sh[24658]: 6.40.299.804 I slot print_timing: id  0 | task 1762 |   graph reallocs =         30    /     0        (same size) / (changed size)
+Dec 10 12:47:36 System llama-launch.sh[24658]: 6.40.299.832 I slot      release: id  0 | task 1762 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:47:36 System llama-launch.sh[24658]: 6.40.303.175 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1734860308
+Dec 10 12:47:36 System llama-launch.sh[24658]: 6.40.329.843 I slot launch_slot_: id  0 | task 1963 | processing task, is_child = 0
+Dec 10 12:47:44 System llama-launch.sh[24658]: 6.47.724.635 I slot print_timing: id  0 | task 1963 | n_gen =    100, tg =  24.74 t/s, tg_3s =  24.99 t/s
+Dec 10 12:47:47 System llama-launch.sh[24658]: 6.50.756.878 I slot print_timing: id  0 | task 1963 | n_gen =    175, tg =  24.74 t/s, tg_3s =  24.73 t/s
+Dec 10 12:47:48 System llama-launch.sh[24658]: 6.51.746.223 I slot print_timing: id  0 | task 1963 | prompt eval time =    3393.06 ms /  1473 tokens (    2.30 ms per token,   434.12 tokens per second)
+Dec 10 12:47:48 System llama-launch.sh[24658]: 6.51.746.226 I slot print_timing: id  0 | task 1963 |        eval time =    8023.30 ms /   200 tokens (   40.32 ms per token,    24.80 tokens per second)
+Dec 10 12:47:48 System llama-launch.sh[24658]: 6.51.746.226 I slot print_timing: id  0 | task 1963 |       total time =   11416.35 ms /  1673 tokens
+Dec 10 12:47:48 System llama-launch.sh[24658]: 6.51.746.227 I slot print_timing: id  0 | task 1963 |    graphs reused =       2071
+Dec 10 12:47:48 System llama-launch.sh[24658]: 6.51.746.227 I slot print_timing: id  0 | task 1963 |   graph reallocs =         33    /     0        (same size) / (changed size)
+Dec 10 12:47:48 System llama-launch.sh[24658]: 6.51.746.254 I slot      release: id  0 | task 1963 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:47:48 System llama-launch.sh[24658]: 6.51.749.304 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1746306730
+Dec 10 12:47:48 System llama-launch.sh[24658]: 6.51.775.998 I slot launch_slot_: id  0 | task 2164 | processing task, is_child = 0
+Dec 10 12:47:56 System llama-launch.sh[24658]: 7.00.286.222 I slot print_timing: id  0 | task 2164 | n_gen =    100, tg =  24.50 t/s, tg_3s =  24.75 t/s
+Dec 10 12:47:59 System llama-launch.sh[24658]: 7.03.323.434 I slot print_timing: id  0 | task 2164 | n_gen =    175, tg =  24.58 t/s, tg_3s =  24.69 t/s
+Dec 10 12:48:00 System llama-launch.sh[24658]: 7.04.325.899 I slot print_timing: id  0 | task 2164 | prompt eval time =    4469.92 ms /  1473 tokens (    3.03 ms per token,   329.54 tokens per second)
+Dec 10 12:48:00 System llama-launch.sh[24658]: 7.04.325.902 I slot print_timing: id  0 | task 2164 |        eval time =    8079.95 ms /   200 tokens (   40.60 ms per token,    24.63 tokens per second)
+Dec 10 12:48:00 System llama-launch.sh[24658]: 7.04.325.902 I slot print_timing: id  0 | task 2164 |       total time =   12549.88 ms /  1673 tokens
+Dec 10 12:48:00 System llama-launch.sh[24658]: 7.04.325.903 I slot print_timing: id  0 | task 2164 |    graphs reused =       2268
+Dec 10 12:48:00 System llama-launch.sh[24658]: 7.04.325.903 I slot print_timing: id  0 | task 2164 |   graph reallocs =         36    /     0        (same size) / (changed size)
+Dec 10 12:48:00 System llama-launch.sh[24658]: 7.04.325.932 I slot      release: id  0 | task 2164 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:48:00 System llama-launch.sh[24658]: 7.04.329.252 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 1758886408
+Dec 10 12:48:00 System llama-launch.sh[24658]: 7.04.356.989 I slot launch_slot_: id  0 | task 2365 | processing task, is_child = 0
+Dec 10 12:48:08 System llama-launch.sh[24658]: 7.11.739.822 I slot print_timing: id  0 | task 2365 | n_gen =    100, tg =  24.66 t/s, tg_3s =  24.91 t/s
+Dec 10 12:48:11 System llama-launch.sh[24658]: 7.14.742.261 I slot print_timing: id  0 | task 2365 | n_gen =    175, tg =  24.80 t/s, tg_3s =  24.98 t/s
+Dec 10 12:48:12 System llama-launch.sh[24658]: 7.15.735.349 I slot print_timing: id  0 | task 2365 | prompt eval time =    3368.99 ms /  1489 tokens (    2.26 ms per token,   441.97 tokens per second)
+Dec 10 12:48:12 System llama-launch.sh[24658]: 7.15.735.352 I slot print_timing: id  0 | task 2365 |        eval time =    8009.34 ms /   200 tokens (   40.25 ms per token,    24.85 tokens per second)
+Dec 10 12:48:12 System llama-launch.sh[24658]: 7.15.735.353 I slot print_timing: id  0 | task 2365 |       total time =   11378.33 ms /  1689 tokens
+Dec 10 12:48:12 System llama-launch.sh[24658]: 7.15.735.354 I slot print_timing: id  0 | task 2365 |    graphs reused =       2465
+Dec 10 12:48:12 System llama-launch.sh[24658]: 7.15.735.354 I slot print_timing: id  0 | task 2365 |   graph reallocs =         39    /     0        (same size) / (changed size)
+Dec 10 12:48:12 System llama-launch.sh[24658]: 7.15.735.392 I slot      release: id  0 | task 2365 | stop processing: n_tokens = 1696, truncated = 0
+Dec 10 12:48:12 System llama-launch.sh[24658]: 7.15.738.489 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1696, t_last = 1770295868
+Dec 10 12:48:12 System llama-launch.sh[24658]: 7.15.788.611 I slot launch_slot_: id  0 | task 2566 | processing task, is_child = 0
+Dec 10 12:48:18 System llama-launch.sh[24658]: 7.22.153.187 I slot print_timing: id  0 | task 2566 | n_gen =    100, tg =  32.89 t/s, tg_3s =  33.22 t/s
+Dec 10 12:48:21 System llama-launch.sh[24658]: 7.25.151.162 I slot print_timing: id  0 | task 2566 | prompt eval time =    3354.32 ms /  1488 tokens (    2.25 ms per token,   443.61 tokens per second)
+Dec 10 12:48:21 System llama-launch.sh[24658]: 7.25.151.165 I slot print_timing: id  0 | task 2566 |        eval time =    6008.21 ms /   200 tokens (   30.19 ms per token,    33.12 tokens per second)
+Dec 10 12:48:21 System llama-launch.sh[24658]: 7.25.151.165 I slot print_timing: id  0 | task 2566 |       total time =    9362.53 ms /  1688 tokens
+Dec 10 12:48:21 System llama-launch.sh[24658]: 7.25.151.166 I slot print_timing: id  0 | task 2566 |    graphs reused =       2662
+Dec 10 12:48:21 System llama-launch.sh[24658]: 7.25.151.167 I slot print_timing: id  0 | task 2566 |   graph reallocs =         42    /     0        (same size) / (changed size)
+Dec 10 12:48:21 System llama-launch.sh[24658]: 7.25.151.194 I slot      release: id  0 | task 2566 | stop processing: n_tokens = 1696, truncated = 0
+Dec 10 12:53:03 System llama-launch.sh[24658]: 12.06.792.475 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1696, t_last = 1779711670
+Dec 10 12:53:03 System llama-launch.sh[24658]: 12.06.823.862 I slot launch_slot_: id  0 | task 2767 | processing task, is_child = 0
+Dec 10 12:53:11 System llama-launch.sh[24658]: 12.15.068.476 I slot print_timing: id  0 | task 2767 | n_gen =    100, tg =  20.45 t/s, tg_3s =  20.65 t/s
+Dec 10 12:53:14 System llama-launch.sh[24658]: 12.18.184.589 I slot print_timing: id  0 | task 2767 | n_gen =    134, tg =  16.71 t/s, tg_3s =  10.91 t/s
+Dec 10 12:53:17 System llama-launch.sh[24658]: 12.21.325.939 I slot print_timing: id  0 | task 2767 | n_gen =    178, tg =  15.95 t/s, tg_3s =  14.01 t/s
+Dec 10 12:53:19 System llama-launch.sh[24658]: 12.23.579.792 I slot print_timing: id  0 | task 2767 | prompt eval time =    3402.41 ms /  1475 tokens (    2.31 ms per token,   433.52 tokens per second)
+Dec 10 12:53:19 System llama-launch.sh[24658]: 12.23.579.796 I slot print_timing: id  0 | task 2767 |        eval time =   13353.48 ms /   200 tokens (   67.10 ms per token,    14.90 tokens per second)
+Dec 10 12:53:19 System llama-launch.sh[24658]: 12.23.579.797 I slot print_timing: id  0 | task 2767 |       total time =   16755.89 ms /  1675 tokens
+Dec 10 12:53:19 System llama-launch.sh[24658]: 12.23.579.798 I slot print_timing: id  0 | task 2767 |    graphs reused =       2859
+Dec 10 12:53:19 System llama-launch.sh[24658]: 12.23.579.798 I slot print_timing: id  0 | task 2767 |   graph reallocs =         45    /     0        (same size) / (changed size)
+Dec 10 12:53:19 System llama-launch.sh[24658]: 12.23.579.843 I slot      release: id  0 | task 2767 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:53:19 System llama-launch.sh[24658]: 12.23.583.335 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2078140321
+Dec 10 12:53:19 System llama-launch.sh[24658]: 12.23.611.878 I slot launch_slot_: id  0 | task 2968 | processing task, is_child = 0
+Dec 10 12:53:34 System llama-launch.sh[24658]: 12.37.884.986 I slot print_timing: id  0 | task 2968 | n_gen =    100, tg =   9.82 t/s, tg_3s =   9.92 t/s
+Dec 10 12:53:37 System llama-launch.sh[24658]: 12.40.903.775 I slot print_timing: id  0 | task 2968 | n_gen =    162, tg =  12.29 t/s, tg_3s =  20.54 t/s
+Dec 10 12:53:38 System llama-launch.sh[24658]: 12.42.426.371 I slot print_timing: id  0 | task 2968 | prompt eval time =    4188.07 ms /  1473 tokens (    2.84 ms per token,   351.71 tokens per second)
+Dec 10 12:53:38 System llama-launch.sh[24658]: 12.42.426.374 I slot print_timing: id  0 | task 2968 |        eval time =   14626.40 ms /   200 tokens (   73.50 ms per token,    13.61 tokens per second)
+Dec 10 12:53:38 System llama-launch.sh[24658]: 12.42.426.374 I slot print_timing: id  0 | task 2968 |       total time =   18814.47 ms /  1673 tokens
+Dec 10 12:53:38 System llama-launch.sh[24658]: 12.42.426.375 I slot print_timing: id  0 | task 2968 |    graphs reused =       3056
+Dec 10 12:53:38 System llama-launch.sh[24658]: 12.42.426.376 I slot print_timing: id  0 | task 2968 |   graph reallocs =         48    /     0        (same size) / (changed size)
+Dec 10 12:53:38 System llama-launch.sh[24658]: 12.42.426.404 I slot      release: id  0 | task 2968 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:53:38 System llama-launch.sh[24658]: 12.42.430.110 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2096986880
+Dec 10 12:53:38 System llama-launch.sh[24658]: 12.42.457.454 I slot launch_slot_: id  0 | task 3169 | processing task, is_child = 0
+Dec 10 12:53:46 System llama-launch.sh[24658]: 12.49.791.337 I slot print_timing: id  0 | task 3169 | n_gen =    100, tg =  25.07 t/s, tg_3s =  25.32 t/s
+Dec 10 12:53:49 System llama-launch.sh[24658]: 12.52.830.925 I slot print_timing: id  0 | task 3169 | n_gen =    177, tg =  25.18 t/s, tg_3s =  25.33 t/s
+Dec 10 12:53:50 System llama-launch.sh[24658]: 12.53.755.984 I slot print_timing: id  0 | task 3169 | prompt eval time =    3385.14 ms /  1473 tokens (    2.30 ms per token,   435.14 tokens per second)
+Dec 10 12:53:50 System llama-launch.sh[24658]: 12.53.755.987 I slot print_timing: id  0 | task 3169 |        eval time =    7913.36 ms /   200 tokens (   39.77 ms per token,    25.15 tokens per second)
+Dec 10 12:53:50 System llama-launch.sh[24658]: 12.53.755.988 I slot print_timing: id  0 | task 3169 |       total time =   11298.50 ms /  1673 tokens
+Dec 10 12:53:50 System llama-launch.sh[24658]: 12.53.755.988 I slot print_timing: id  0 | task 3169 |    graphs reused =       3253
+Dec 10 12:53:50 System llama-launch.sh[24658]: 12.53.755.989 I slot print_timing: id  0 | task 3169 |   graph reallocs =         51    /     0        (same size) / (changed size)
+Dec 10 12:53:50 System llama-launch.sh[24658]: 12.53.756.015 I slot      release: id  0 | task 3169 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:53:50 System llama-launch.sh[24658]: 12.53.759.137 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2108316491
+Dec 10 12:53:50 System llama-launch.sh[24658]: 12.53.785.853 I slot launch_slot_: id  0 | task 3370 | processing task, is_child = 0
+Dec 10 12:54:00 System llama-launch.sh[24658]: 13.03.759.927 I slot print_timing: id  0 | task 3370 | n_gen =    100, tg =  15.05 t/s, tg_3s =  15.20 t/s
+Dec 10 12:54:03 System llama-launch.sh[24658]: 13.06.779.324 I slot print_timing: id  0 | task 3370 | n_gen =    176, tg =  18.23 t/s, tg_3s =  25.17 t/s
+Dec 10 12:54:04 System llama-launch.sh[24658]: 13.07.736.035 I slot print_timing: id  0 | task 3370 | prompt eval time =    3395.19 ms /  1473 tokens (    2.30 ms per token,   433.85 tokens per second)
+Dec 10 12:54:04 System llama-launch.sh[24658]: 13.07.736.038 I slot print_timing: id  0 | task 3370 |        eval time =   10554.97 ms /   200 tokens (   53.04 ms per token,    18.85 tokens per second)
+Dec 10 12:54:04 System llama-launch.sh[24658]: 13.07.736.039 I slot print_timing: id  0 | task 3370 |       total time =   13950.16 ms /  1673 tokens
+Dec 10 12:54:04 System llama-launch.sh[24658]: 13.07.736.040 I slot print_timing: id  0 | task 3370 |    graphs reused =       3450
+Dec 10 12:54:04 System llama-launch.sh[24658]: 13.07.736.040 I slot print_timing: id  0 | task 3370 |   graph reallocs =         54    /     0        (same size) / (changed size)
+Dec 10 12:54:04 System llama-launch.sh[24658]: 13.07.736.081 I slot      release: id  0 | task 3370 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:54:04 System llama-launch.sh[24658]: 13.07.739.458 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2122296558
+Dec 10 12:54:04 System llama-launch.sh[24658]: 13.07.765.760 I slot launch_slot_: id  0 | task 3571 | processing task, is_child = 0
+Dec 10 12:54:11 System llama-launch.sh[24658]: 13.15.117.532 I slot print_timing: id  0 | task 3571 | n_gen =    100, tg =  24.85 t/s, tg_3s =  25.10 t/s
+Dec 10 12:54:14 System llama-launch.sh[24658]: 13.18.150.650 I slot print_timing: id  0 | task 3571 | n_gen =    177, tg =  25.08 t/s, tg_3s =  25.39 t/s
+Dec 10 12:54:15 System llama-launch.sh[24658]: 13.19.064.515 I slot print_timing: id  0 | task 3571 | prompt eval time =    3367.10 ms /  1473 tokens (    2.29 ms per token,   437.47 tokens per second)
+Dec 10 12:54:15 System llama-launch.sh[24658]: 13.19.064.518 I slot print_timing: id  0 | task 3571 |        eval time =    7931.63 ms /   200 tokens (   39.86 ms per token,    25.09 tokens per second)
+Dec 10 12:54:15 System llama-launch.sh[24658]: 13.19.064.519 I slot print_timing: id  0 | task 3571 |       total time =   11298.73 ms /  1673 tokens
+Dec 10 12:54:15 System llama-launch.sh[24658]: 13.19.064.520 I slot print_timing: id  0 | task 3571 |    graphs reused =       3647
+Dec 10 12:54:15 System llama-launch.sh[24658]: 13.19.064.520 I slot print_timing: id  0 | task 3571 |   graph reallocs =         57    /     0        (same size) / (changed size)
+Dec 10 12:54:15 System llama-launch.sh[24658]: 13.19.064.561 I slot      release: id  0 | task 3571 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:54:15 System llama-launch.sh[24658]: 13.19.067.945 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2133625037
+Dec 10 12:54:15 System llama-launch.sh[24658]: 13.19.094.729 I slot launch_slot_: id  0 | task 3772 | processing task, is_child = 0
+Dec 10 12:54:25 System llama-launch.sh[24658]: 13.29.088.867 I slot print_timing: id  0 | task 3772 | n_gen =    100, tg =  15.99 t/s, tg_3s =  16.15 t/s
+Dec 10 12:54:28 System llama-launch.sh[24658]: 13.32.113.521 I slot print_timing: id  0 | task 3772 | n_gen =    176, tg =  18.99 t/s, tg_3s =  25.13 t/s
+Dec 10 12:54:29 System llama-launch.sh[24658]: 13.33.063.646 I slot print_timing: id  0 | task 3772 | prompt eval time =    3801.20 ms /  1473 tokens (    2.58 ms per token,   387.51 tokens per second)
+Dec 10 12:54:29 System llama-launch.sh[24658]: 13.33.063.649 I slot print_timing: id  0 | task 3772 |        eval time =   10167.69 ms /   200 tokens (   51.09 ms per token,    19.57 tokens per second)
+Dec 10 12:54:29 System llama-launch.sh[24658]: 13.33.063.649 I slot print_timing: id  0 | task 3772 |       total time =   13968.89 ms /  1673 tokens
+Dec 10 12:54:29 System llama-launch.sh[24658]: 13.33.063.650 I slot print_timing: id  0 | task 3772 |    graphs reused =       3844
+Dec 10 12:54:29 System llama-launch.sh[24658]: 13.33.063.650 I slot print_timing: id  0 | task 3772 |   graph reallocs =         60    /     0        (same size) / (changed size)
+Dec 10 12:54:29 System llama-launch.sh[24658]: 13.33.063.677 I slot      release: id  0 | task 3772 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:54:29 System llama-launch.sh[24658]: 13.33.066.998 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2147624152
+Dec 10 12:54:29 System llama-launch.sh[24658]: 13.33.093.836 I slot launch_slot_: id  0 | task 3973 | processing task, is_child = 0
+Dec 10 12:54:36 System llama-launch.sh[24658]: 13.40.360.847 I slot print_timing: id  0 | task 3973 | n_gen =    100, tg =  24.95 t/s, tg_3s =  25.21 t/s
+Dec 10 12:54:39 System llama-launch.sh[24658]: 13.43.395.320 I slot print_timing: id  0 | task 3973 | n_gen =    175, tg =  24.85 t/s, tg_3s =  24.72 t/s
+Dec 10 12:54:40 System llama-launch.sh[24658]: 13.44.397.859 I slot print_timing: id  0 | task 3973 | prompt eval time =    3299.82 ms /  1473 tokens (    2.24 ms per token,   446.39 tokens per second)
+Dec 10 12:54:40 System llama-launch.sh[24658]: 13.44.397.862 I slot print_timing: id  0 | task 3973 |        eval time =    8004.18 ms /   200 tokens (   40.22 ms per token,    24.86 tokens per second)
+Dec 10 12:54:40 System llama-launch.sh[24658]: 13.44.397.863 I slot print_timing: id  0 | task 3973 |       total time =   11304.00 ms /  1673 tokens
+Dec 10 12:54:40 System llama-launch.sh[24658]: 13.44.397.863 I slot print_timing: id  0 | task 3973 |    graphs reused =       4041
+Dec 10 12:54:40 System llama-launch.sh[24658]: 13.44.397.864 I slot print_timing: id  0 | task 3973 |   graph reallocs =         63    /     0        (same size) / (changed size)
+Dec 10 12:54:40 System llama-launch.sh[24658]: 13.44.397.893 I slot      release: id  0 | task 3973 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:54:40 System llama-launch.sh[24658]: 13.44.400.998 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2158958369
+Dec 10 12:54:40 System llama-launch.sh[24658]: 13.44.427.677 I slot launch_slot_: id  0 | task 4174 | processing task, is_child = 0
+Dec 10 12:54:49 System llama-launch.sh[24658]: 13.52.838.587 I slot print_timing: id  0 | task 4174 | n_gen =    100, tg =  24.16 t/s, tg_3s =  24.40 t/s
+Dec 10 12:54:52 System llama-launch.sh[24658]: 13.55.840.436 I slot print_timing: id  0 | task 4174 | n_gen =    174, tg =  24.37 t/s, tg_3s =  24.65 t/s
+Dec 10 12:54:53 System llama-launch.sh[24658]: 13.56.921.578 I slot print_timing: id  0 | task 4174 | prompt eval time =    4312.48 ms /  1473 tokens (    2.93 ms per token,   341.57 tokens per second)
+Dec 10 12:54:53 System llama-launch.sh[24658]: 13.56.921.580 I slot print_timing: id  0 | task 4174 |        eval time =    8181.39 ms /   200 tokens (   41.11 ms per token,    24.32 tokens per second)
+Dec 10 12:54:53 System llama-launch.sh[24658]: 13.56.921.581 I slot print_timing: id  0 | task 4174 |       total time =   12493.88 ms /  1673 tokens
+Dec 10 12:54:53 System llama-launch.sh[24658]: 13.56.921.582 I slot print_timing: id  0 | task 4174 |    graphs reused =       4238
+Dec 10 12:54:53 System llama-launch.sh[24658]: 13.56.921.582 I slot print_timing: id  0 | task 4174 |   graph reallocs =         66    /     0        (same size) / (changed size)
+Dec 10 12:54:53 System llama-launch.sh[24658]: 13.56.921.610 I slot      release: id  0 | task 4174 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:54:53 System llama-launch.sh[24658]: 13.56.924.944 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2171482085
+Dec 10 12:54:53 System llama-launch.sh[24658]: 13.56.951.381 I slot launch_slot_: id  0 | task 4375 | processing task, is_child = 0
+Dec 10 12:55:00 System llama-launch.sh[24658]: 14.04.278.355 I slot print_timing: id  0 | task 4375 | n_gen =    100, tg =  24.89 t/s, tg_3s =  25.15 t/s
+Dec 10 12:55:03 System llama-launch.sh[24658]: 14.07.285.123 I slot print_timing: id  0 | task 4375 | n_gen =    175, tg =  24.92 t/s, tg_3s =  24.94 t/s
+Dec 10 12:55:04 System llama-launch.sh[24658]: 14.08.280.017 I slot print_timing: id  0 | task 4375 | prompt eval time =    3350.09 ms /  1473 tokens (    2.27 ms per token,   439.69 tokens per second)
+Dec 10 12:55:04 System llama-launch.sh[24658]: 14.08.280.020 I slot print_timing: id  0 | task 4375 |        eval time =    7978.52 ms /   200 tokens (   40.09 ms per token,    24.94 tokens per second)
+Dec 10 12:55:04 System llama-launch.sh[24658]: 14.08.280.020 I slot print_timing: id  0 | task 4375 |       total time =   11328.61 ms /  1673 tokens
+Dec 10 12:55:04 System llama-launch.sh[24658]: 14.08.280.021 I slot print_timing: id  0 | task 4375 |    graphs reused =       4435
+Dec 10 12:55:04 System llama-launch.sh[24658]: 14.08.280.022 I slot print_timing: id  0 | task 4375 |   graph reallocs =         69    /     0        (same size) / (changed size)
+Dec 10 12:55:04 System llama-launch.sh[24658]: 14.08.280.049 I slot      release: id  0 | task 4375 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:55:04 System llama-launch.sh[24658]: 14.08.283.100 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2182840524
+Dec 10 12:55:04 System llama-launch.sh[24658]: 14.08.310.806 I slot launch_slot_: id  0 | task 4576 | processing task, is_child = 0
+Dec 10 12:55:13 System llama-launch.sh[24658]: 14.16.679.341 I slot print_timing: id  0 | task 4576 | n_gen =    100, tg =  23.16 t/s, tg_3s =  23.39 t/s
+Dec 10 12:55:16 System llama-launch.sh[24658]: 14.19.717.210 I slot print_timing: id  0 | task 4576 | n_gen =    176, tg =  23.93 t/s, tg_3s =  25.02 t/s
+Dec 10 12:55:17 System llama-launch.sh[24658]: 14.20.672.164 I slot print_timing: id  0 | task 4576 | prompt eval time =    4093.13 ms /  1473 tokens (    2.78 ms per token,   359.87 tokens per second)
+Dec 10 12:55:17 System llama-launch.sh[24658]: 14.20.672.167 I slot print_timing: id  0 | task 4576 |        eval time =    8268.20 ms /   200 tokens (   41.55 ms per token,    24.07 tokens per second)
+Dec 10 12:55:17 System llama-launch.sh[24658]: 14.20.672.168 I slot print_timing: id  0 | task 4576 |       total time =   12361.33 ms /  1673 tokens
+Dec 10 12:55:17 System llama-launch.sh[24658]: 14.20.672.169 I slot print_timing: id  0 | task 4576 |    graphs reused =       4632
+Dec 10 12:55:17 System llama-launch.sh[24658]: 14.20.672.169 I slot print_timing: id  0 | task 4576 |   graph reallocs =         72    /     0        (same size) / (changed size)
+Dec 10 12:55:17 System llama-launch.sh[24658]: 14.20.672.210 I slot      release: id  0 | task 4576 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:55:17 System llama-launch.sh[24658]: 14.20.675.363 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2195232688
+Dec 10 12:55:17 System llama-launch.sh[24658]: 14.20.701.699 I slot launch_slot_: id  0 | task 4777 | processing task, is_child = 0
+Dec 10 12:55:24 System llama-launch.sh[24658]: 14.28.053.136 I slot print_timing: id  0 | task 4777 | n_gen =    100, tg =  24.94 t/s, tg_3s =  25.19 t/s
+Dec 10 12:55:27 System llama-launch.sh[24658]: 14.31.055.235 I slot print_timing: id  0 | task 4777 | n_gen =    175, tg =  24.96 t/s, tg_3s =  24.98 t/s
+Dec 10 12:55:28 System llama-launch.sh[24658]: 14.32.068.560 I slot print_timing: id  0 | task 4777 | prompt eval time =    3381.32 ms /  1489 tokens (    2.27 ms per token,   440.36 tokens per second)
+Dec 10 12:55:28 System llama-launch.sh[24658]: 14.32.068.564 I slot print_timing: id  0 | task 4777 |        eval time =    7985.49 ms /   200 tokens (   40.13 ms per token,    24.92 tokens per second)
+Dec 10 12:55:28 System llama-launch.sh[24658]: 14.32.068.564 I slot print_timing: id  0 | task 4777 |       total time =   11366.82 ms /  1689 tokens
+Dec 10 12:55:28 System llama-launch.sh[24658]: 14.32.068.565 I slot print_timing: id  0 | task 4777 |    graphs reused =       4829
+Dec 10 12:55:28 System llama-launch.sh[24658]: 14.32.068.566 I slot print_timing: id  0 | task 4777 |   graph reallocs =         75    /     0        (same size) / (changed size)
+Dec 10 12:55:28 System llama-launch.sh[24658]: 14.32.068.594 I slot      release: id  0 | task 4777 | stop processing: n_tokens = 1696, truncated = 0
+Dec 10 12:55:28 System llama-launch.sh[24658]: 14.32.071.617 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1696, t_last = 2206629070
+Dec 10 12:55:28 System llama-launch.sh[24658]: 14.32.098.250 I slot launch_slot_: id  0 | task 4978 | processing task, is_child = 0
+Dec 10 12:55:34 System llama-launch.sh[24658]: 14.38.452.952 I slot print_timing: id  0 | task 4978 | n_gen =    101, tg =  33.26 t/s, tg_3s =  33.60 t/s
+Dec 10 12:55:37 System llama-launch.sh[24658]: 14.41.406.916 I slot print_timing: id  0 | task 4978 | prompt eval time =    3348.33 ms /  1488 tokens (    2.25 ms per token,   444.40 tokens per second)
+Dec 10 12:55:37 System llama-launch.sh[24658]: 14.41.406.919 I slot print_timing: id  0 | task 4978 |        eval time =    5960.31 ms /   200 tokens (   29.95 ms per token,    33.39 tokens per second)
+Dec 10 12:55:37 System llama-launch.sh[24658]: 14.41.406.919 I slot print_timing: id  0 | task 4978 |       total time =    9308.64 ms /  1688 tokens
+Dec 10 12:55:37 System llama-launch.sh[24658]: 14.41.406.920 I slot print_timing: id  0 | task 4978 |    graphs reused =       5026
+Dec 10 12:55:37 System llama-launch.sh[24658]: 14.41.406.920 I slot print_timing: id  0 | task 4978 |   graph reallocs =         78    /     0        (same size) / (changed size)
+Dec 10 12:55:37 System llama-launch.sh[24658]: 14.41.406.950 I slot      release: id  0 | task 4978 | stop processing: n_tokens = 1696, truncated = 0
+Dec 10 12:58:10 System llama-launch.sh[24658]: 17.14.092.162 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1696, t_last = 2215967425
+Dec 10 12:58:10 System llama-launch.sh[24658]: 17.14.124.567 I slot launch_slot_: id  0 | task 5179 | processing task, is_child = 0
+Dec 10 12:58:16 System llama-launch.sh[24658]: 17.20.493.985 I slot print_timing: id  0 | task 5179 | n_gen =    101, tg =  33.16 t/s, tg_3s =  33.49 t/s
+Dec 10 12:58:19 System llama-launch.sh[24658]: 17.23.462.943 I slot print_timing: id  0 | task 5179 | prompt eval time =    3353.66 ms /  1484 tokens (    2.26 ms per token,   442.50 tokens per second)
+Dec 10 12:58:19 System llama-launch.sh[24658]: 17.23.462.946 I slot print_timing: id  0 | task 5179 |        eval time =    5984.69 ms /   200 tokens (   30.07 ms per token,    33.25 tokens per second)
+Dec 10 12:58:19 System llama-launch.sh[24658]: 17.23.462.947 I slot print_timing: id  0 | task 5179 |       total time =    9338.35 ms /  1684 tokens
+Dec 10 12:58:19 System llama-launch.sh[24658]: 17.23.462.948 I slot print_timing: id  0 | task 5179 |    graphs reused =       5223
+Dec 10 12:58:19 System llama-launch.sh[24658]: 17.23.462.948 I slot print_timing: id  0 | task 5179 |   graph reallocs =         81    /     0        (same size) / (changed size)
+Dec 10 12:58:19 System llama-launch.sh[24658]: 17.23.462.975 I slot      release: id  0 | task 5179 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:58:19 System llama-launch.sh[24658]: 17.23.466.131 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2378023450
+Dec 10 12:58:19 System llama-launch.sh[24658]: 17.23.492.452 I slot launch_slot_: id  0 | task 5380 | processing task, is_child = 0
+Dec 10 12:58:26 System llama-launch.sh[24658]: 17.29.885.931 I slot print_timing: id  0 | task 5380 | n_gen =    101, tg =  33.21 t/s, tg_3s =  33.54 t/s
+Dec 10 12:58:29 System llama-launch.sh[24658]: 17.32.863.958 I slot print_timing: id  0 | task 5380 | prompt eval time =    3382.46 ms /  1482 tokens (    2.28 ms per token,   438.14 tokens per second)
+Dec 10 12:58:29 System llama-launch.sh[24658]: 17.32.863.961 I slot print_timing: id  0 | task 5380 |        eval time =    5989.02 ms /   200 tokens (   30.10 ms per token,    33.23 tokens per second)
+Dec 10 12:58:29 System llama-launch.sh[24658]: 17.32.863.961 I slot print_timing: id  0 | task 5380 |       total time =    9371.48 ms /  1682 tokens
+Dec 10 12:58:29 System llama-launch.sh[24658]: 17.32.863.962 I slot print_timing: id  0 | task 5380 |    graphs reused =       5420
+Dec 10 12:58:29 System llama-launch.sh[24658]: 17.32.863.962 I slot print_timing: id  0 | task 5380 |   graph reallocs =         84    /     0        (same size) / (changed size)
+Dec 10 12:58:29 System llama-launch.sh[24658]: 17.32.863.990 I slot      release: id  0 | task 5380 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:58:29 System llama-launch.sh[24658]: 17.32.867.476 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2387424465
+Dec 10 12:58:29 System llama-launch.sh[24658]: 17.32.894.562 I slot launch_slot_: id  0 | task 5581 | processing task, is_child = 0
+Dec 10 12:58:35 System llama-launch.sh[24658]: 17.39.267.290 I slot print_timing: id  0 | task 5581 | n_gen =    101, tg =  33.27 t/s, tg_3s =  33.60 t/s
+Dec 10 12:58:38 System llama-launch.sh[24658]: 17.42.233.901 I slot print_timing: id  0 | task 5581 | prompt eval time =    3366.81 ms /  1482 tokens (    2.27 ms per token,   440.18 tokens per second)
+Dec 10 12:58:38 System llama-launch.sh[24658]: 17.42.233.904 I slot print_timing: id  0 | task 5581 |        eval time =    5972.51 ms /   200 tokens (   30.01 ms per token,    33.32 tokens per second)
+Dec 10 12:58:38 System llama-launch.sh[24658]: 17.42.233.904 I slot print_timing: id  0 | task 5581 |       total time =    9339.32 ms /  1682 tokens
+Dec 10 12:58:38 System llama-launch.sh[24658]: 17.42.233.905 I slot print_timing: id  0 | task 5581 |    graphs reused =       5617
+Dec 10 12:58:38 System llama-launch.sh[24658]: 17.42.233.905 I slot print_timing: id  0 | task 5581 |   graph reallocs =         87    /     0        (same size) / (changed size)
+Dec 10 12:58:38 System llama-launch.sh[24658]: 17.42.233.934 I slot      release: id  0 | task 5581 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:58:38 System llama-launch.sh[24658]: 17.42.237.444 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2396794409
+Dec 10 12:58:38 System llama-launch.sh[24658]: 17.42.264.001 I slot launch_slot_: id  0 | task 5782 | processing task, is_child = 0
+Dec 10 12:58:45 System llama-launch.sh[24658]: 17.48.650.118 I slot print_timing: id  0 | task 5782 | n_gen =    101, tg =  33.23 t/s, tg_3s =  33.56 t/s
+Dec 10 12:58:47 System llama-launch.sh[24658]: 17.51.611.603 I slot print_timing: id  0 | task 5782 | prompt eval time =    3376.40 ms /  1482 tokens (    2.28 ms per token,   438.93 tokens per second)
+Dec 10 12:58:47 System llama-launch.sh[24658]: 17.51.611.606 I slot print_timing: id  0 | task 5782 |        eval time =    5971.18 ms /   200 tokens (   30.01 ms per token,    33.33 tokens per second)
+Dec 10 12:58:47 System llama-launch.sh[24658]: 17.51.611.606 I slot print_timing: id  0 | task 5782 |       total time =    9347.58 ms /  1682 tokens
+Dec 10 12:58:47 System llama-launch.sh[24658]: 17.51.611.607 I slot print_timing: id  0 | task 5782 |    graphs reused =       5814
+Dec 10 12:58:47 System llama-launch.sh[24658]: 17.51.611.607 I slot print_timing: id  0 | task 5782 |   graph reallocs =         90    /     0        (same size) / (changed size)
+Dec 10 12:58:47 System llama-launch.sh[24658]: 17.51.611.637 I slot      release: id  0 | task 5782 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:58:47 System llama-launch.sh[24658]: 17.51.615.122 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2406172112
+Dec 10 12:58:48 System llama-launch.sh[24658]: 17.51.641.755 I slot launch_slot_: id  0 | task 5983 | processing task, is_child = 0
+Dec 10 12:58:54 System llama-launch.sh[24658]: 17.58.031.241 I slot print_timing: id  0 | task 5983 | n_gen =    101, tg =  33.14 t/s, tg_3s =  33.47 t/s
+Dec 10 12:58:57 System llama-launch.sh[24658]: 18.00.995.590 I slot print_timing: id  0 | task 5983 | prompt eval time =    3371.70 ms /  1482 tokens (    2.28 ms per token,   439.54 tokens per second)
+Dec 10 12:58:57 System llama-launch.sh[24658]: 18.00.995.594 I slot print_timing: id  0 | task 5983 |        eval time =    5982.12 ms /   200 tokens (   30.06 ms per token,    33.27 tokens per second)
+Dec 10 12:58:57 System llama-launch.sh[24658]: 18.00.995.594 I slot print_timing: id  0 | task 5983 |       total time =    9353.82 ms /  1682 tokens
+Dec 10 12:58:57 System llama-launch.sh[24658]: 18.00.995.595 I slot print_timing: id  0 | task 5983 |    graphs reused =       6011
+Dec 10 12:58:57 System llama-launch.sh[24658]: 18.00.995.595 I slot print_timing: id  0 | task 5983 |   graph reallocs =         93    /     0        (same size) / (changed size)
+Dec 10 12:58:57 System llama-launch.sh[24658]: 18.00.995.623 I slot      release: id  0 | task 5983 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:58:57 System llama-launch.sh[24658]: 18.00.998.974 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2415556098
+Dec 10 12:58:57 System llama-launch.sh[24658]: 18.01.025.681 I slot launch_slot_: id  0 | task 6184 | processing task, is_child = 0
+Dec 10 12:59:03 System llama-launch.sh[24658]: 18.07.421.867 I slot print_timing: id  0 | task 6184 | n_gen =    101, tg =  33.05 t/s, tg_3s =  33.38 t/s
+Dec 10 12:59:06 System llama-launch.sh[24658]: 18.10.395.348 I slot print_timing: id  0 | task 6184 | prompt eval time =    3370.53 ms /  1482 tokens (    2.27 ms per token,   439.69 tokens per second)
+Dec 10 12:59:06 System llama-launch.sh[24658]: 18.10.395.350 I slot print_timing: id  0 | task 6184 |        eval time =    5999.11 ms /   200 tokens (   30.15 ms per token,    33.17 tokens per second)
+Dec 10 12:59:06 System llama-launch.sh[24658]: 18.10.395.351 I slot print_timing: id  0 | task 6184 |       total time =    9369.65 ms /  1682 tokens
+Dec 10 12:59:06 System llama-launch.sh[24658]: 18.10.395.352 I slot print_timing: id  0 | task 6184 |    graphs reused =       6208
+Dec 10 12:59:06 System llama-launch.sh[24658]: 18.10.395.352 I slot print_timing: id  0 | task 6184 |   graph reallocs =         96    /     0        (same size) / (changed size)
+Dec 10 12:59:06 System llama-launch.sh[24658]: 18.10.395.380 I slot      release: id  0 | task 6184 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:59:06 System llama-launch.sh[24658]: 18.10.398.831 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2424955855
+Dec 10 12:59:06 System llama-launch.sh[24658]: 18.10.425.668 I slot launch_slot_: id  0 | task 6385 | processing task, is_child = 0
+Dec 10 12:59:13 System llama-launch.sh[24658]: 18.16.806.395 I slot print_timing: id  0 | task 6385 | n_gen =    101, tg =  33.15 t/s, tg_3s =  33.48 t/s
+Dec 10 12:59:16 System llama-launch.sh[24658]: 18.19.779.062 I slot print_timing: id  0 | task 6385 | prompt eval time =    3364.33 ms /  1482 tokens (    2.27 ms per token,   440.50 tokens per second)
+Dec 10 12:59:16 System llama-launch.sh[24658]: 18.19.779.066 I slot print_timing: id  0 | task 6385 |        eval time =    5989.04 ms /   200 tokens (   30.10 ms per token,    33.23 tokens per second)
+Dec 10 12:59:16 System llama-launch.sh[24658]: 18.19.779.067 I slot print_timing: id  0 | task 6385 |       total time =    9353.37 ms /  1682 tokens
+Dec 10 12:59:16 System llama-launch.sh[24658]: 18.19.779.068 I slot print_timing: id  0 | task 6385 |    graphs reused =       6405
+Dec 10 12:59:16 System llama-launch.sh[24658]: 18.19.779.068 I slot print_timing: id  0 | task 6385 |   graph reallocs =         99    /     0        (same size) / (changed size)
+Dec 10 12:59:16 System llama-launch.sh[24658]: 18.19.779.096 I slot      release: id  0 | task 6385 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:59:16 System llama-launch.sh[24658]: 18.19.782.507 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2434339572
+Dec 10 12:59:16 System llama-launch.sh[24658]: 18.19.808.322 I slot launch_slot_: id  0 | task 6586 | processing task, is_child = 0
+Dec 10 12:59:22 System llama-launch.sh[24658]: 18.26.196.320 I slot print_timing: id  0 | task 6586 | n_gen =    101, tg =  33.29 t/s, tg_3s =  33.62 t/s
+Dec 10 12:59:25 System llama-launch.sh[24658]: 18.29.147.996 I slot print_timing: id  0 | task 6586 | prompt eval time =    3383.90 ms /  1482 tokens (    2.28 ms per token,   437.96 tokens per second)
+Dec 10 12:59:25 System llama-launch.sh[24658]: 18.29.147.999 I slot print_timing: id  0 | task 6586 |        eval time =    5955.74 ms /   200 tokens (   29.93 ms per token,    33.41 tokens per second)
+Dec 10 12:59:25 System llama-launch.sh[24658]: 18.29.148.000 I slot print_timing: id  0 | task 6586 |       total time =    9339.64 ms /  1682 tokens
+Dec 10 12:59:25 System llama-launch.sh[24658]: 18.29.148.001 I slot print_timing: id  0 | task 6586 |    graphs reused =       6602
+Dec 10 12:59:25 System llama-launch.sh[24658]: 18.29.148.001 I slot print_timing: id  0 | task 6586 |   graph reallocs =        102    /     0        (same size) / (changed size)
+Dec 10 12:59:25 System llama-launch.sh[24658]: 18.29.148.042 I slot      release: id  0 | task 6586 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:59:25 System llama-launch.sh[24658]: 18.29.151.593 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2443708519
+Dec 10 12:59:25 System llama-launch.sh[24658]: 18.29.179.288 I slot launch_slot_: id  0 | task 6787 | processing task, is_child = 0
+Dec 10 12:59:31 System llama-launch.sh[24658]: 18.35.570.423 I slot print_timing: id  0 | task 6787 | n_gen =    101, tg =  33.27 t/s, tg_3s =  33.60 t/s
+Dec 10 12:59:34 System llama-launch.sh[24658]: 18.38.522.011 I slot print_timing: id  0 | task 6787 | prompt eval time =    3385.30 ms /  1482 tokens (    2.28 ms per token,   437.77 tokens per second)
+Dec 10 12:59:34 System llama-launch.sh[24658]: 18.38.522.015 I slot print_timing: id  0 | task 6787 |        eval time =    5957.39 ms /   200 tokens (   29.94 ms per token,    33.40 tokens per second)
+Dec 10 12:59:34 System llama-launch.sh[24658]: 18.38.522.016 I slot print_timing: id  0 | task 6787 |       total time =    9342.69 ms /  1682 tokens
+Dec 10 12:59:34 System llama-launch.sh[24658]: 18.38.522.017 I slot print_timing: id  0 | task 6787 |    graphs reused =       6799
+Dec 10 12:59:34 System llama-launch.sh[24658]: 18.38.522.017 I slot print_timing: id  0 | task 6787 |   graph reallocs =        105    /     0        (same size) / (changed size)
+Dec 10 12:59:34 System llama-launch.sh[24658]: 18.38.522.055 I slot      release: id  0 | task 6787 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:59:34 System llama-launch.sh[24658]: 18.38.525.509 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2453082530
+Dec 10 12:59:34 System llama-launch.sh[24658]: 18.38.552.420 I slot launch_slot_: id  0 | task 6988 | processing task, is_child = 0
+Dec 10 12:59:41 System llama-launch.sh[24658]: 18.44.971.326 I slot print_timing: id  0 | task 6988 | n_gen =    102, tg =  33.34 t/s, tg_3s =  33.67 t/s
+Dec 10 12:59:44 System llama-launch.sh[24658]: 18.47.903.676 I slot print_timing: id  0 | task 6988 | prompt eval time =    3389.36 ms /  1482 tokens (    2.29 ms per token,   437.25 tokens per second)
+Dec 10 12:59:44 System llama-launch.sh[24658]: 18.47.903.678 I slot print_timing: id  0 | task 6988 |        eval time =    5961.87 ms /   200 tokens (   29.96 ms per token,    33.38 tokens per second)
+Dec 10 12:59:44 System llama-launch.sh[24658]: 18.47.903.679 I slot print_timing: id  0 | task 6988 |       total time =    9351.23 ms /  1682 tokens
+Dec 10 12:59:44 System llama-launch.sh[24658]: 18.47.903.680 I slot print_timing: id  0 | task 6988 |    graphs reused =       6996
+Dec 10 12:59:44 System llama-launch.sh[24658]: 18.47.903.680 I slot print_timing: id  0 | task 6988 |   graph reallocs =        108    /     0        (same size) / (changed size)
+Dec 10 12:59:44 System llama-launch.sh[24658]: 18.47.903.707 I slot      release: id  0 | task 6988 | stop processing: n_tokens = 1688, truncated = 0
+Dec 10 12:59:44 System llama-launch.sh[24658]: 18.47.906.770 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1688, t_last = 2462464183
+Dec 10 12:59:44 System llama-launch.sh[24658]: 18.47.933.243 I slot launch_slot_: id  0 | task 7189 | processing task, is_child = 0
+Dec 10 12:59:50 System llama-launch.sh[24658]: 18.54.345.542 I slot print_timing: id  0 | task 7189 | n_gen =    102, tg =  33.37 t/s, tg_3s =  33.70 t/s
+Dec 10 12:59:53 System llama-launch.sh[24658]: 18.57.269.462 I slot print_timing: id  0 | task 7189 | prompt eval time =    3385.27 ms /  1474 tokens (    2.30 ms per token,   435.42 tokens per second)
+Dec 10 12:59:53 System llama-launch.sh[24658]: 18.57.269.465 I slot print_timing: id  0 | task 7189 |        eval time =    5950.92 ms /   200 tokens (   29.90 ms per token,    33.44 tokens per second)
+Dec 10 12:59:53 System llama-launch.sh[24658]: 18.57.269.465 I slot print_timing: id  0 | task 7189 |       total time =    9336.19 ms /  1674 tokens
+Dec 10 12:59:53 System llama-launch.sh[24658]: 18.57.269.466 I slot print_timing: id  0 | task 7189 |    graphs reused =       7193
+Dec 10 12:59:53 System llama-launch.sh[24658]: 18.57.269.467 I slot print_timing: id  0 | task 7189 |   graph reallocs =        111    /     0        (same size) / (changed size)
+Dec 10 12:59:53 System llama-launch.sh[24658]: 18.57.269.495 I slot      release: id  0 | task 7189 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 12:59:53 System llama-launch.sh[24658]: 18.57.272.841 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2471829970
+Dec 10 12:59:53 System llama-launch.sh[24658]: 18.57.299.141 I slot launch_slot_: id  0 | task 7390 | processing task, is_child = 0
+Dec 10 13:00:00 System llama-launch.sh[24658]: 19.03.682.006 I slot print_timing: id  0 | task 7390 | n_gen =    101, tg =  33.32 t/s, tg_3s =  33.65 t/s
+Dec 10 13:00:03 System llama-launch.sh[24658]: 19.06.657.694 I slot print_timing: id  0 | task 7390 | prompt eval time =    3381.20 ms /  1473 tokens (    2.30 ms per token,   435.64 tokens per second)
+Dec 10 13:00:03 System llama-launch.sh[24658]: 19.06.657.697 I slot print_timing: id  0 | task 7390 |        eval time =    5977.32 ms /   200 tokens (   30.04 ms per token,    33.29 tokens per second)
+Dec 10 13:00:03 System llama-launch.sh[24658]: 19.06.657.697 I slot print_timing: id  0 | task 7390 |       total time =    9358.52 ms /  1673 tokens
+Dec 10 13:00:03 System llama-launch.sh[24658]: 19.06.657.698 I slot print_timing: id  0 | task 7390 |    graphs reused =       7390
+Dec 10 13:00:03 System llama-launch.sh[24658]: 19.06.657.698 I slot print_timing: id  0 | task 7390 |   graph reallocs =        114    /     0        (same size) / (changed size)
+Dec 10 13:00:03 System llama-launch.sh[24658]: 19.06.657.725 I slot      release: id  0 | task 7390 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 13:00:03 System llama-launch.sh[24658]: 19.06.661.159 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2481218201
+Dec 10 13:00:03 System llama-launch.sh[24658]: 19.06.687.787 I slot launch_slot_: id  0 | task 7591 | processing task, is_child = 0
+Dec 10 13:00:09 System llama-launch.sh[24658]: 19.13.099.417 I slot print_timing: id  0 | task 7591 | n_gen =    102, tg =  33.34 t/s, tg_3s =  33.67 t/s
+Dec 10 13:00:12 System llama-launch.sh[24658]: 19.16.024.609 I slot print_timing: id  0 | task 7591 | prompt eval time =    3382.51 ms /  1473 tokens (    2.30 ms per token,   435.47 tokens per second)
+Dec 10 13:00:12 System llama-launch.sh[24658]: 19.16.024.611 I slot print_timing: id  0 | task 7591 |        eval time =    5954.28 ms /   200 tokens (   29.92 ms per token,    33.42 tokens per second)
+Dec 10 13:00:12 System llama-launch.sh[24658]: 19.16.024.612 I slot print_timing: id  0 | task 7591 |       total time =    9336.80 ms /  1673 tokens
+Dec 10 13:00:12 System llama-launch.sh[24658]: 19.16.024.613 I slot print_timing: id  0 | task 7591 |    graphs reused =       7587
+Dec 10 13:00:12 System llama-launch.sh[24658]: 19.16.024.613 I slot print_timing: id  0 | task 7591 |   graph reallocs =        117    /     0        (same size) / (changed size)
+Dec 10 13:00:12 System llama-launch.sh[24658]: 19.16.024.640 I slot      release: id  0 | task 7591 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 13:00:12 System llama-launch.sh[24658]: 19.16.028.072 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2490585115
+Dec 10 13:00:12 System llama-launch.sh[24658]: 19.16.054.949 I slot launch_slot_: id  0 | task 7792 | processing task, is_child = 0
+Dec 10 13:00:18 System llama-launch.sh[24658]: 19.22.454.604 I slot print_timing: id  0 | task 7792 | n_gen =    102, tg =  33.42 t/s, tg_3s =  33.76 t/s
+Dec 10 13:00:21 System llama-launch.sh[24658]: 19.25.361.731 I slot print_timing: id  0 | task 7792 | prompt eval time =    3377.92 ms /  1473 tokens (    2.29 ms per token,   436.07 tokens per second)
+Dec 10 13:00:21 System llama-launch.sh[24658]: 19.25.361.734 I slot print_timing: id  0 | task 7792 |        eval time =    5928.84 ms /   200 tokens (   29.79 ms per token,    33.56 tokens per second)
+Dec 10 13:00:21 System llama-launch.sh[24658]: 19.25.361.735 I slot print_timing: id  0 | task 7792 |       total time =    9306.76 ms /  1673 tokens
+Dec 10 13:00:21 System llama-launch.sh[24658]: 19.25.361.735 I slot print_timing: id  0 | task 7792 |    graphs reused =       7784
+Dec 10 13:00:21 System llama-launch.sh[24658]: 19.25.361.736 I slot print_timing: id  0 | task 7792 |   graph reallocs =        120    /     0        (same size) / (changed size)
+Dec 10 13:00:21 System llama-launch.sh[24658]: 19.25.361.767 I slot      release: id  0 | task 7792 | stop processing: n_tokens = 1680, truncated = 0
+Dec 10 13:05:19 System llama-launch.sh[24658]: 24.22.931.421 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1680, t_last = 2499922242
+Dec 10 13:05:19 System llama-launch.sh[24658]: 24.22.965.369 I slot launch_slot_: id  0 | task 7993 | processing task, is_child = 0
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.672 I slot print_timing: id  0 | task 7993 | prompt eval time =    2224.28 ms /   552 tokens (    4.03 ms per token,   248.17 tokens per second)
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.676 I slot print_timing: id  0 | task 7993 |        eval time =     611.00 ms /     6 tokens (  122.20 ms per token,     8.18 tokens per second)
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.677 I slot print_timing: id  0 | task 7993 |       total time =    2835.27 ms /   558 tokens
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.678 I slot print_timing: id  0 | task 7993 |    graphs reused =       7788
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.678 I slot print_timing: id  0 | task 7993 |   graph reallocs =        121    /     0        (same size) / (changed size)
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.717 I slot      release: id  0 | task 7993 | stop processing: n_tokens = 558, truncated = 0
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.13.968.124 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.991
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.13.968.207 I slot launch_slot_: id  0 | task 8000 | processing task, is_child = 0
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.13.968.220 W slot   operator(): id  0 | task 8000 | need to evaluate at least 1 token for each active slot (n_past = 553, task.n_tokens() = 553)
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.13.968.221 W slot   operator(): id  0 | task 8000 | n_past was set to 552
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.182 I slot print_timing: id  0 | task 8000 | prompt eval time =      68.26 ms /     1 tokens (   68.26 ms per token,    14.65 tokens per second)
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.185 I slot print_timing: id  0 | task 8000 |        eval time =     274.68 ms /     6 tokens (   54.94 ms per token,    18.20 tokens per second)
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.186 I slot print_timing: id  0 | task 8000 |       total time =     342.95 ms /     7 tokens
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.187 I slot print_timing: id  0 | task 8000 |    graphs reused =       7794
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.187 I slot print_timing: id  0 | task 8000 |   graph reallocs =        121    /     0        (same size) / (changed size)
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.247 I slot      release: id  0 | task 8000 | stop processing: n_tokens = 558, truncated = 0
+Dec 10 13:17:09 System llama-launch.sh[24658]: 36.13.317.457 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.991
+Dec 10 13:17:09 System llama-launch.sh[24658]: 36.13.317.577 I slot launch_slot_: id  0 | task 8007 | processing task, is_child = 0
+Dec 10 13:17:09 System llama-launch.sh[24658]: 36.13.317.593 W slot   operator(): id  0 | task 8007 | need to evaluate at least 1 token for each active slot (n_past = 553, task.n_tokens() = 553)
+Dec 10 13:17:09 System llama-launch.sh[24658]: 36.13.317.594 W slot   operator(): id  0 | task 8007 | n_past was set to 552
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.782 I slot print_timing: id  0 | task 8007 | prompt eval time =      66.40 ms /     1 tokens (   66.40 ms per token,    15.06 tokens per second)
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.785 I slot print_timing: id  0 | task 8007 |        eval time =     262.77 ms /     6 tokens (   52.55 ms per token,    19.03 tokens per second)
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.785 I slot print_timing: id  0 | task 8007 |       total time =     329.17 ms /     7 tokens
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.786 I slot print_timing: id  0 | task 8007 |    graphs reused =       7800
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.787 I slot print_timing: id  0 | task 8007 |   graph reallocs =        121    /     0        (same size) / (changed size)
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.841 I slot      release: id  0 | task 8007 | stop processing: n_tokens = 558, truncated = 0

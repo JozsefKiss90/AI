@@ -1,0 +1,2132 @@
+[
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                },
+                "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796902880,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 281,
+        "total_tokens": 303,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "id": "chatcmpl-wOAxR71RoYMWz5EzhDAXcNF0diTGOh1g",
+      "timings": {
+        "cache_n": 1,
+        "prompt_n": 280,
+        "prompt_ms": 1158.614,
+        "prompt_per_token_ms": 4.137907142857143,
+        "prompt_per_second": 241.6680620120247,
+        "predicted_n": 22,
+        "predicted_ms": 636.481,
+        "predicted_per_token_ms": 30.308619047619047,
+        "predicted_per_second": 32.99391497939452
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 128,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+          }
+        }
+      ],
+      "created": 1796902882,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 337,
+        "total_tokens": 354,
+        "prompt_tokens_details": {
+          "cached_tokens": 302
+        }
+      },
+      "id": "chatcmpl-cQ6DojlMmsREiMu4NYi50sTV3O57afcu",
+      "timings": {
+        "cache_n": 302,
+        "prompt_n": 35,
+        "prompt_ms": 813.468,
+        "prompt_per_token_ms": 23.241942857142856,
+        "prompt_per_second": 43.02566296400104,
+        "predicted_n": 17,
+        "predicted_ms": 492.399,
+        "predicted_per_token_ms": 30.7749375,
+        "predicted_per_second": 32.493973383374055
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Tokyo\"}"
+                },
+                "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796902883,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 373,
+        "total_tokens": 396,
+        "prompt_tokens_details": {
+          "cached_tokens": 353
+        }
+      },
+      "id": "chatcmpl-M22exbseDqXAArvrK3ZShPm52TnKUriA",
+      "timings": {
+        "cache_n": 353,
+        "prompt_n": 20,
+        "prompt_ms": 147.317,
+        "prompt_per_token_ms": 7.36585,
+        "prompt_per_second": 135.76165683526003,
+        "predicted_n": 23,
+        "predicted_ms": 659.544,
+        "predicted_per_token_ms": 29.979272727272726,
+        "predicted_per_second": 33.35637955921061
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 128,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+          }
+        }
+      ],
+      "created": 1796902884,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 431,
+        "total_tokens": 448,
+        "prompt_tokens_details": {
+          "cached_tokens": 395
+        }
+      },
+      "id": "chatcmpl-G6EZhvjPK4q3ONtXvx5s6JogZsL67ZdH",
+      "timings": {
+        "cache_n": 395,
+        "prompt_n": 36,
+        "prompt_ms": 823.759,
+        "prompt_per_token_ms": 22.882194444444444,
+        "prompt_per_second": 43.70210219251018,
+        "predicted_n": 17,
+        "predicted_ms": 493.677,
+        "predicted_per_token_ms": 30.8548125,
+        "predicted_per_second": 32.40985502666723
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Lima\"}"
+                },
+                "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796902885,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 467,
+        "total_tokens": 490,
+        "prompt_tokens_details": {
+          "cached_tokens": 447
+        }
+      },
+      "id": "chatcmpl-G8z7YHZSQMrVAWWq8DLwT8sjMLzwyAd5",
+      "timings": {
+        "cache_n": 447,
+        "prompt_n": 20,
+        "prompt_ms": 145.64,
+        "prompt_per_token_ms": 7.281999999999999,
+        "prompt_per_second": 137.32491073880803,
+        "predicted_n": 23,
+        "predicted_ms": 666.426,
+        "predicted_per_token_ms": 30.292090909090913,
+        "predicted_per_second": 33.011917302146074
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 128,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+          }
+        }
+      ],
+      "created": 1796902886,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 525,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 489
+        }
+      },
+      "id": "chatcmpl-hkprXRR7Noaqdhb4moIjOUO0ytNqB2mZ",
+      "timings": {
+        "cache_n": 489,
+        "prompt_n": 36,
+        "prompt_ms": 827.98,
+        "prompt_per_token_ms": 22.999444444444446,
+        "prompt_per_second": 43.47931109447089,
+        "predicted_n": 17,
+        "predicted_ms": 502.582,
+        "predicted_per_token_ms": 31.411375,
+        "predicted_per_second": 31.83560095665981
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Oslo\"}"
+                },
+                "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796902887,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 561,
+        "total_tokens": 584,
+        "prompt_tokens_details": {
+          "cached_tokens": 541
+        }
+      },
+      "id": "chatcmpl-EmyzElmpM4vMeo5hrGAOsR3sYmiRsndZ",
+      "timings": {
+        "cache_n": 541,
+        "prompt_n": 20,
+        "prompt_ms": 172.218,
+        "prompt_per_token_ms": 8.610899999999999,
+        "prompt_per_second": 116.13187936220372,
+        "predicted_n": 23,
+        "predicted_ms": 667.107,
+        "predicted_per_token_ms": 30.323045454545454,
+        "predicted_per_second": 32.97821788708558
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 128,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+          }
+        }
+      ],
+      "created": 1796902888,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 619,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 583
+        }
+      },
+      "id": "chatcmpl-wxPiMwyr8rMroe6lDnt68Ur19x7bARCS",
+      "timings": {
+        "cache_n": 583,
+        "prompt_n": 36,
+        "prompt_ms": 822.659,
+        "prompt_per_token_ms": 22.85163888888889,
+        "prompt_per_second": 43.76053747664585,
+        "predicted_n": 17,
+        "predicted_ms": 499.268,
+        "predicted_per_token_ms": 31.20425,
+        "predicted_per_second": 32.04691668602835
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Cairo\"}"
+                },
+                "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796902889,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 655,
+        "total_tokens": 678,
+        "prompt_tokens_details": {
+          "cached_tokens": 635
+        }
+      },
+      "id": "chatcmpl-RBkMNbj7tUvDiWwDIPNT9zqMO5gaeRPp",
+      "timings": {
+        "cache_n": 635,
+        "prompt_n": 20,
+        "prompt_ms": 150.851,
+        "prompt_per_token_ms": 7.54255,
+        "prompt_per_second": 132.58115624026357,
+        "predicted_n": 23,
+        "predicted_ms": 669.709,
+        "predicted_per_token_ms": 30.44131818181818,
+        "predicted_per_second": 32.85008862057999
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant. Use the get_weather tool for weather questions."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "39b6wd5T7yPIUi8VEXppVyjo6koSB044",
+          "content": "{\"city\": \"Paris\", \"forecast\": \"sunny\", \"temp_c\": 20}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Paris is sunny with a temperature of 20\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Tokyo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Tokyo\"}"
+              },
+              "id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "j4pJaANvxpsq4gO7GiGOWqXKIYEJq4Kh",
+          "content": "{\"city\": \"Tokyo\", \"forecast\": \"sunny\", \"temp_c\": 21}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Tokyo is sunny with a temperature of 21\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Lima."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lima\"}"
+              },
+              "id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "HZuBtgIHaJFEnmDnROH1Lv926tmLwwqQ",
+          "content": "{\"city\": \"Lima\", \"forecast\": \"sunny\", \"temp_c\": 22}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Lima is sunny with a temperature of 22\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Oslo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Oslo\"}"
+              },
+              "id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "FlV1PM95lZWbWoVylgxQEaQoKAl6HvhM",
+          "content": "{\"city\": \"Oslo\", \"forecast\": \"sunny\", \"temp_c\": 23}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Oslo is sunny with a temperature of 23\u00b0C."
+        },
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Cairo."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Cairo\"}"
+              },
+              "id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "4BlBWQjr0LdtA1tA5KYzzqjjYg7HfFx5",
+          "content": "{\"city\": \"Cairo\", \"forecast\": \"sunny\", \"temp_c\": 24}"
+        },
+        {
+          "role": "assistant",
+          "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+        }
+      ],
+      "max_tokens": 128,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The current weather in Cairo is sunny with a temperature of 24\u00b0C."
+          }
+        }
+      ],
+      "created": 1796902890,
+      "model": "/home/jozsef/AI/models/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 713,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 677
+        }
+      },
+      "id": "chatcmpl-w2J8Vn3DlOF07FHG0lXWnLI2FFksUyi9",
+      "timings": {
+        "cache_n": 677,
+        "prompt_n": 36,
+        "prompt_ms": 821.887,
+        "prompt_per_token_ms": 22.830194444444444,
+        "prompt_per_second": 43.801641831541325,
+        "predicted_n": 17,
+        "predicted_ms": 501.583,
+        "predicted_per_token_ms": 31.3489375,
+        "predicted_per_second": 31.89900774149044
+      }
+    }
+  }
+]

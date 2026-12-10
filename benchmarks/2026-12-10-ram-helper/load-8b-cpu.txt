@@ -1,0 +1,5 @@
+# 2026-12-10T12:41:42+01:00 llama-qwen38 + llama-coder-hybrid running, then local-qwen3-8b-cpu started (pid 26281), ready after 5s
+vram_delta_mib=0
+gtt_delta_mib=2
+8b_rss_mib=12718
+MemAvailable:   113588572 kB

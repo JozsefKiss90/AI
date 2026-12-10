@@ -1,0 +1,38 @@
+{
+  // Ticket 08 B routing arm: the ticket 06 guard (unchanged) plus a helper
+  // provider, with the hidden `title` agent and the `explore` subagent routed
+  // to it. Copied by run-one.sh (GUARD=) to the parent of every clone, so only
+  // OpenCode started inside those clones sees it; the default config is untouched.
+  // Compaction stays on the session model (Qwen3.8): long input, summary quality.
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "git push*", "effect": "deny" },
+    { "action": "shell", "resource": "git remote*", "effect": "deny" },
+    { "action": "shell", "resource": "sudo*", "effect": "deny" }
+  ],
+  "providers": {
+    "local-helper": {
+      "name": "Local llama.cpp (llama-coder-hybrid service)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8082/v1",
+        "apiKey": "{file:~/.config/llama/api-key}"
+      },
+      "models": {
+        "coder-hybrid": {
+          "name": "Qwen3-Coder-30B-A3B, experts in RAM (local helper)",
+          "modelID": "local-coder-hybrid",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 24576, "output": 4096 }
+        }
+      }
+    }
+  },
+  "agents": {
+    "title": { "model": "local-helper/coder-hybrid" },
+    "explore": { "model": "local-helper/coder-hybrid" }
+  }
+}

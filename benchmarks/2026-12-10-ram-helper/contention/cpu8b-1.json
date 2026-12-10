@@ -1,0 +1,120 @@
+{
+ "label": "cpu8b-1",
+ "main_url": "http://127.0.0.1:8081",
+ "helper_url": "http://127.0.0.1:8083",
+ "started": "2026-12-10T12:48:26",
+ "warmup": {
+  "wall_s": 21.78,
+  "prompt_n": 19756,
+  "cache_n": 42,
+  "prompt_tps": 940.4,
+  "predicted_n": 1,
+  "gen_tps": 0
+ },
+ "steps": [
+  {
+   "wall_s": 22.02,
+   "prompt_n": 3489,
+   "cache_n": 19282,
+   "prompt_tps": 800.7,
+   "predicted_n": 500,
+   "gen_tps": 28.28
+  },
+  {
+   "wall_s": 22.26,
+   "prompt_n": 3489,
+   "cache_n": 22255,
+   "prompt_tps": 784.0,
+   "predicted_n": 500,
+   "gen_tps": 28.05
+  },
+  {
+   "wall_s": 22.5,
+   "prompt_n": 3489,
+   "cache_n": 25228,
+   "prompt_tps": 767.9,
+   "predicted_n": 500,
+   "gen_tps": 27.82
+  },
+  {
+   "wall_s": 22.86,
+   "prompt_n": 3489,
+   "cache_n": 28201,
+   "prompt_tps": 751.3,
+   "predicted_n": 500,
+   "gen_tps": 27.45
+  },
+  {
+   "wall_s": 23.05,
+   "prompt_n": 3489,
+   "cache_n": 31174,
+   "prompt_tps": 735.9,
+   "predicted_n": 500,
+   "gen_tps": 27.32
+  }
+ ],
+ "median_step_wall_s": 22.5,
+ "median_prompt_tps": 767.9,
+ "median_gen_tps": 27.82,
+ "helper_requests": [
+  {
+   "wall_s": 21.69,
+   "prompt_n": 1463,
+   "cache_n": 4,
+   "prompt_tps": 243.0,
+   "predicted_n": 200,
+   "gen_tps": 12.72
+  },
+  {
+   "wall_s": 21.91,
+   "prompt_n": 1457,
+   "cache_n": 10,
+   "prompt_tps": 240.8,
+   "predicted_n": 200,
+   "gen_tps": 12.58
+  },
+  {
+   "wall_s": 21.7,
+   "prompt_n": 1457,
+   "cache_n": 10,
+   "prompt_tps": 244.8,
+   "predicted_n": 200,
+   "gen_tps": 12.66
+  },
+  {
+   "wall_s": 21.84,
+   "prompt_n": 1457,
+   "cache_n": 10,
+   "prompt_tps": 241.2,
+   "predicted_n": 200,
+   "gen_tps": 12.62
+  },
+  {
+   "wall_s": 21.77,
+   "prompt_n": 1457,
+   "cache_n": 10,
+   "prompt_tps": 244.3,
+   "predicted_n": 200,
+   "gen_tps": 12.62
+  },
+  {
+   "wall_s": 21.84,
+   "prompt_n": 1457,
+   "cache_n": 10,
+   "prompt_tps": 240.8,
+   "predicted_n": 200,
+   "gen_tps": 12.63
+  },
+  {
+   "wall_s": 21.68,
+   "prompt_n": 1457,
+   "cache_n": 10,
+   "prompt_tps": 239.7,
+   "predicted_n": 200,
+   "gen_tps": 12.78
+  }
+ ],
+ "helper_median_gen_tps": 12.63,
+ "helper_median_prompt_tps": 241.2,
+ "helper_median_wall_s": 21.77
+}

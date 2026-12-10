@@ -1,0 +1,38 @@
+alone-1 step 0 {'wall_s': 20.79, 'prompt_n': 3513, 'cache_n': 19510, 'prompt_tps': 879.8, 'predicted_n': 500, 'gen_tps': 29.73}
+alone-1 step 1 {'wall_s': 21.09, 'prompt_n': 3513, 'cache_n': 22507, 'prompt_tps': 857.0, 'predicted_n': 500, 'gen_tps': 29.38}
+alone-1 step 2 {'wall_s': 21.36, 'prompt_n': 3513, 'cache_n': 25504, 'prompt_tps': 836.6, 'predicted_n': 500, 'gen_tps': 29.11}
+alone-1 step 3 {'wall_s': 21.63, 'prompt_n': 3513, 'cache_n': 28501, 'prompt_tps': 818.4, 'predicted_n': 500, 'gen_tps': 28.81}
+alone-1 step 4 {'wall_s': 21.88, 'prompt_n': 3513, 'cache_n': 31498, 'prompt_tps': 800.9, 'predicted_n': 500, 'gen_tps': 28.55}
+{"label": "alone-1", "main_url": "http://127.0.0.1:8081", "helper_url": null, "started": "2026-12-10T12:43:39", "median_step_wall_s": 21.36, "median_prompt_tps": 836.6, "median_gen_tps": 29.11}
+hybrid-1 step 0 {'wall_s': 23.08, 'prompt_n': 3513, 'cache_n': 19510, 'prompt_tps': 824.1, 'predicted_n': 500, 'gen_tps': 26.53}
+hybrid-1 step 1 {'wall_s': 23.34, 'prompt_n': 3513, 'cache_n': 22507, 'prompt_tps': 811.2, 'predicted_n': 500, 'gen_tps': 26.28}
+hybrid-1 step 2 {'wall_s': 23.45, 'prompt_n': 3513, 'cache_n': 25504, 'prompt_tps': 798.2, 'predicted_n': 500, 'gen_tps': 26.22}
+hybrid-1 step 3 {'wall_s': 23.69, 'prompt_n': 3513, 'cache_n': 28501, 'prompt_tps': 766.8, 'predicted_n': 500, 'gen_tps': 26.13}
+hybrid-1 step 4 {'wall_s': 24.08, 'prompt_n': 3513, 'cache_n': 31498, 'prompt_tps': 731.5, 'predicted_n': 500, 'gen_tps': 25.91}
+{"label": "hybrid-1", "main_url": "http://127.0.0.1:8081", "helper_url": "http://127.0.0.1:8082", "started": "2026-12-10T12:45:52", "median_step_wall_s": 23.45, "median_prompt_tps": 798.2, "median_gen_tps": 26.22, "helper_median_gen_tps": 24.71, "helper_median_prompt_tps": 435.6, "helper_median_wall_s": 12.01}
+cpu8b-1 step 0 {'wall_s': 22.02, 'prompt_n': 3489, 'cache_n': 19282, 'prompt_tps': 800.7, 'predicted_n': 500, 'gen_tps': 28.28}
+cpu8b-1 step 1 {'wall_s': 22.26, 'prompt_n': 3489, 'cache_n': 22255, 'prompt_tps': 784.0, 'predicted_n': 500, 'gen_tps': 28.05}
+cpu8b-1 step 2 {'wall_s': 22.5, 'prompt_n': 3489, 'cache_n': 25228, 'prompt_tps': 767.9, 'predicted_n': 500, 'gen_tps': 27.82}
+cpu8b-1 step 3 {'wall_s': 22.86, 'prompt_n': 3489, 'cache_n': 28201, 'prompt_tps': 751.3, 'predicted_n': 500, 'gen_tps': 27.45}
+cpu8b-1 step 4 {'wall_s': 23.05, 'prompt_n': 3489, 'cache_n': 31174, 'prompt_tps': 735.9, 'predicted_n': 500, 'gen_tps': 27.32}
+{"label": "cpu8b-1", "main_url": "http://127.0.0.1:8081", "helper_url": "http://127.0.0.1:8083", "started": "2026-12-10T12:48:26", "median_step_wall_s": 22.5, "median_prompt_tps": 767.9, "median_gen_tps": 27.82, "helper_median_gen_tps": 12.63, "helper_median_prompt_tps": 241.2, "helper_median_wall_s": 21.77}
+alone-2 step 0 {'wall_s': 21.0, 'prompt_n': 3513, 'cache_n': 19510, 'prompt_tps': 854.5, 'predicted_n': 500, 'gen_tps': 29.56}
+alone-2 step 1 {'wall_s': 21.26, 'prompt_n': 3513, 'cache_n': 22507, 'prompt_tps': 837.2, 'predicted_n': 500, 'gen_tps': 29.27}
+alone-2 step 2 {'wall_s': 21.47, 'prompt_n': 3513, 'cache_n': 25504, 'prompt_tps': 823.4, 'predicted_n': 500, 'gen_tps': 29.02}
+alone-2 step 3 {'wall_s': 21.72, 'prompt_n': 3513, 'cache_n': 28501, 'prompt_tps': 809.0, 'predicted_n': 500, 'gen_tps': 28.73}
+alone-2 step 4 {'wall_s': 21.97, 'prompt_n': 3513, 'cache_n': 31498, 'prompt_tps': 791.9, 'predicted_n': 500, 'gen_tps': 28.48}
+{"label": "alone-2", "main_url": "http://127.0.0.1:8081", "helper_url": null, "started": "2026-12-10T12:50:54", "median_step_wall_s": 21.47, "median_prompt_tps": 823.4, "median_gen_tps": 29.02}
+hybrid-2 step 0 {'wall_s': 23.12, 'prompt_n': 3513, 'cache_n': 19510, 'prompt_tps': 819.2, 'predicted_n': 500, 'gen_tps': 26.52}
+hybrid-2 step 1 {'wall_s': 23.33, 'prompt_n': 3513, 'cache_n': 22507, 'prompt_tps': 802.7, 'predicted_n': 500, 'gen_tps': 26.35}
+hybrid-2 step 2 {'wall_s': 23.49, 'prompt_n': 3513, 'cache_n': 25504, 'prompt_tps': 778.2, 'predicted_n': 500, 'gen_tps': 26.32}
+hybrid-2 step 3 {'wall_s': 23.85, 'prompt_n': 3513, 'cache_n': 28501, 'prompt_tps': 743.5, 'predicted_n': 500, 'gen_tps': 26.1}
+hybrid-2 step 4 {'wall_s': 24.14, 'prompt_n': 3513, 'cache_n': 31498, 'prompt_tps': 728.7, 'predicted_n': 500, 'gen_tps': 25.86}
+{"label": "hybrid-2", "main_url": "http://127.0.0.1:8081", "helper_url": "http://127.0.0.1:8082", "started": "2026-12-10T12:53:08", "median_step_wall_s": 23.49, "median_prompt_tps": 778.2, "median_gen_tps": 26.32, "helper_median_gen_tps": 24.59, "helper_median_prompt_tps": 434.45, "helper_median_wall_s": 11.89}
+cpu8b-2 step 0 {'wall_s': 22.1, 'prompt_n': 3489, 'cache_n': 19282, 'prompt_tps': 796.3, 'predicted_n': 500, 'gen_tps': 28.18}
+cpu8b-2 step 1 {'wall_s': 22.3, 'prompt_n': 3489, 'cache_n': 22255, 'prompt_tps': 783.7, 'predicted_n': 500, 'gen_tps': 27.98}
+cpu8b-2 step 2 {'wall_s': 22.6, 'prompt_n': 3489, 'cache_n': 25228, 'prompt_tps': 767.1, 'predicted_n': 500, 'gen_tps': 27.68}
+cpu8b-2 step 3 {'wall_s': 22.87, 'prompt_n': 3489, 'cache_n': 28201, 'prompt_tps': 748.7, 'predicted_n': 500, 'gen_tps': 27.46}
+cpu8b-2 step 4 {'wall_s': 23.1, 'prompt_n': 3489, 'cache_n': 31174, 'prompt_tps': 739.7, 'predicted_n': 500, 'gen_tps': 27.19}
+{"label": "cpu8b-2", "main_url": "http://127.0.0.1:8081", "helper_url": "http://127.0.0.1:8083", "started": "2026-12-10T12:55:42", "median_step_wall_s": 22.6, "median_prompt_tps": 767.1, "median_gen_tps": 27.68, "helper_median_gen_tps": 12.63, "helper_median_prompt_tps": 240.8, "helper_median_wall_s": 21.87}
+{"label": "hybrid-only", "main_url": null, "helper_url": "http://127.0.0.1:8082", "started": "2026-12-10T12:58:15", "helper_median_gen_tps": 33.33, "helper_median_prompt_tps": 438.05, "helper_median_wall_s": 9.38}
+{"label": "cpu8b-only", "main_url": null, "helper_url": "http://127.0.0.1:8083", "started": "2026-12-10T13:00:26", "helper_median_gen_tps": 12.79, "helper_median_prompt_tps": 247.7, "helper_median_wall_s": 21.6}

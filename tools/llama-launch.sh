@@ -20,9 +20,12 @@ actual=$(stat -c %s "$MODEL_PATH")
 [[ -x $RUNTIME ]] || { echo "llama-launch: runtime not executable: $RUNTIME" >&2; exit 3; }
 
 # Memory-shaping flags come only from the profile, so the budget check below holds.
+# Weight and KV placement too (ticket 08): a profile declares RAM-resident weights.
+# "${a%%=*}" also catches the --flag=value form.
 for a in "$@"; do
-  case $a in
-    -c|--ctx-size|-ngl|--n-gpu-layers|-dev|--device|-fit|--fit|-ctk|-ctv|--cache-type-*|-np|--parallel|-m|--model)
+  case ${a%%=*} in
+    -c|--ctx-size|-ngl|--n-gpu-layers|--gpu-layers|-dev|--device|-fit|--fit|-ctk|-ctv|--cache-type-*|-np|--parallel|-m|--model|\
+    -ncmoe|--n-cpu-moe|-cmoe|--cpu-moe|-ot|--override-tensor|-ncffn|--n-cpu-ffn|-nkvo|--no-kv-offload|-kvo|--kv-offload)
       echo "llama-launch: '$a' must be set in the profile, not on the command line" >&2; exit 2 ;;
   esac
 done
@@ -34,23 +37,40 @@ for v in GPU_SYSFS KV_BYTES_PER_TOKEN COMPUTE_MARGIN_MIB VRAM_RESERVE_MIB; do
 done
 mib=1048576
 vram_total=$(( $(cat "$GPU_SYSFS/mem_info_vram_total") / mib ))
-need=$(( MODEL_SIZE / mib + KV_BYTES_PER_TOKEN * CTX_SIZE / mib + COMPUTE_MARGIN_MIB ))
-# amdgpu frees a stopped server's VRAM over a few hundred ms after it exits, so
-# a switch via Conflicts= (llama-coder <-> llama-qwen38) can start us while the
-# old model is still draining. Re-check for up to BUDGET_WAIT_S before refusing.
-budget_deadline=$(( SECONDS + ${BUDGET_WAIT_S:-15} ))
-while :; do
-  vram_used=$(( $(cat "$GPU_SYSFS/mem_info_vram_used") / mib ))
-  avail=$(( vram_total - vram_used - VRAM_RESERVE_MIB ))
-  (( need > avail && SECONDS < budget_deadline )) || break
-  sleep 0.5
-done
-if (( need > avail )); then
-  echo "llama-launch: VRAM budget exceeded: need ${need} MiB, available ${avail} MiB" \
-       "(total ${vram_total} - in use ${vram_used} - reserve ${VRAM_RESERVE_MIB})" >&2
-  exit 4
+# RAM-resident weights are explicit: N_CPU_MOE keeps that many layers' experts
+# in system RAM, and GPU_WEIGHTS_MIB (measured at load) is what stays on the GPU.
+offload=()
+gpu_weights_mib=$(( MODEL_SIZE / mib ))
+if [[ -n ${N_CPU_MOE:-} ]]; then
+  [[ -n ${GPU_WEIGHTS_MIB:-} ]] || {
+    echo "llama-launch: N_CPU_MOE needs GPU_WEIGHTS_MIB (GPU-resident weights, measured at load) in $profile" >&2; exit 2; }
+  offload=(--n-cpu-moe "$N_CPU_MOE")
+  gpu_weights_mib=$GPU_WEIGHTS_MIB
 fi
-echo "llama-launch: VRAM budget ok: need ${need} MiB of ${avail} MiB available" >&2
+need=$(( gpu_weights_mib + KV_BYTES_PER_TOKEN * CTX_SIZE / mib + COMPUTE_MARGIN_MIB ))
+if [[ $DEVICE == none ]]; then
+  # CPU only: weights and KV live in system RAM; nothing to budget on the card.
+  ngl=0
+  echo "llama-launch: DEVICE=none, VRAM budget skipped (CPU only)" >&2
+else
+  ngl=99
+  # amdgpu frees a stopped server's VRAM over a few hundred ms after it exits, so
+  # a switch via Conflicts= (llama-coder <-> llama-qwen38) can start us while the
+  # old model is still draining. Re-check for up to BUDGET_WAIT_S before refusing.
+  budget_deadline=$(( SECONDS + ${BUDGET_WAIT_S:-15} ))
+  while :; do
+    vram_used=$(( $(cat "$GPU_SYSFS/mem_info_vram_used") / mib ))
+    avail=$(( vram_total - vram_used - VRAM_RESERVE_MIB ))
+    (( need > avail && SECONDS < budget_deadline )) || break
+    sleep 0.5
+  done
+  if (( need > avail )); then
+    echo "llama-launch: VRAM budget exceeded: need ${need} MiB, available ${avail} MiB" \
+         "(total ${vram_total} - in use ${vram_used} - reserve ${VRAM_RESERVE_MIB})" >&2
+    exit 4
+  fi
+  echo "llama-launch: VRAM budget ok: need ${need} MiB of ${avail} MiB available" >&2
+fi
 
 # Record GTT (system RAM used by the GPU) before load, so llama-health.sh can
 # detect a spill afterwards. Only under systemd, which sets RUNTIME_DIRECTORY.
@@ -59,9 +79,10 @@ if [[ -n ${RUNTIME_DIRECTORY:-} ]]; then
 fi
 
 # -fit off: never shrink ctx/offload to make the model fit; fail instead.
-# -ngl 99 on an explicit device: full offload or load failure, never CPU layers.
+# -ngl 99 on an explicit device: full offload or load failure, never CPU layers
+# beyond what the profile declares (N_CPU_MOE); DEVICE=none runs -ngl 0.
 exec "$RUNTIME" \
-  -m "$MODEL_PATH" -dev "$DEVICE" -ngl 99 -fit off \
+  -m "$MODEL_PATH" -dev "$DEVICE" -ngl "$ngl" -fit off "${offload[@]}" \
   -c "$CTX_SIZE" -np 1 -ctk f16 -ctv f16 -fa on --jinja \
   --cache-ram "${CACHE_RAM_MIB:-8192}" \
   --host 127.0.0.1 --port "$PORT" --api-key-file "$API_KEY_FILE" \

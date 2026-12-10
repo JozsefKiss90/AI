@@ -1,0 +1,6 @@
+# 2026-12-10T12:41:04+01:00 after llama-qwen38 then llama-coder-hybrid start
+vram_used_mib=27482 of 32624
+gtt_used_mib=286
+hybrid_rss_mib=17613
+qwen38_rss_mib=884
+MemAvailable:   121838124 kB

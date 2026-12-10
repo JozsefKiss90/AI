@@ -1,0 +1,59 @@
+{
+ "label": "cpu8b-only",
+ "main_url": null,
+ "helper_url": "http://127.0.0.1:8083",
+ "started": "2026-12-10T13:00:26",
+ "helper_requests": [
+  {
+   "wall_s": 21.58,
+   "prompt_n": 1490,
+   "cache_n": 7,
+   "prompt_tps": 247.6,
+   "predicted_n": 200,
+   "gen_tps": 12.81
+  },
+  {
+   "wall_s": 21.58,
+   "prompt_n": 1488,
+   "cache_n": 9,
+   "prompt_tps": 247.9,
+   "predicted_n": 200,
+   "gen_tps": 12.81
+  },
+  {
+   "wall_s": 21.58,
+   "prompt_n": 1488,
+   "cache_n": 9,
+   "prompt_tps": 248.0,
+   "predicted_n": 200,
+   "gen_tps": 12.8
+  },
+  {
+   "wall_s": 21.62,
+   "prompt_n": 1488,
+   "cache_n": 9,
+   "prompt_tps": 247.8,
+   "predicted_n": 200,
+   "gen_tps": 12.77
+  },
+  {
+   "wall_s": 21.64,
+   "prompt_n": 1488,
+   "cache_n": 9,
+   "prompt_tps": 246.5,
+   "predicted_n": 200,
+   "gen_tps": 12.78
+  },
+  {
+   "wall_s": 21.64,
+   "prompt_n": 1488,
+   "cache_n": 9,
+   "prompt_tps": 246.5,
+   "predicted_n": 200,
+   "gen_tps": 12.78
+  }
+ ],
+ "helper_median_gen_tps": 12.79,
+ "helper_median_prompt_tps": 247.7,
+ "helper_median_wall_s": 21.6
+}

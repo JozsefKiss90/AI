@@ -14,7 +14,9 @@ clones=${CLONES_DIR:?set CLONES_DIR}
 base=533a25c
 out=$here/runs/$name; mkdir -p "$out"
 work=$clones/$name; rm -rf "$work"; mkdir -p "$work"
-cp "$q6/opencode.jsonc" "$clones/opencode.jsonc"   # guard: parent of every clone
+# guard: parent of every clone. GUARD= swaps in another file (ticket 08 B
+# routing arm: the same guard plus agent routes); use a separate CLONES_DIR.
+cp "${GUARD:-$q6/opencode.jsonc}" "$clones/opencode.jsonc"
 
 git clone -q --no-hardlinks ~/Code/agentic-os "$work/agentic-os"
 cd "$work/agentic-os"

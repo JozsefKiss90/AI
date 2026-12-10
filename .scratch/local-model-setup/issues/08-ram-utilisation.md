@@ -8,7 +8,7 @@ Machine: Ryzen 9 9950X (16C/32T), 123 GiB usable RAM (dual-channel DDR5, speed n
 
 **Blocked by:** none (07 done; the host-RAM prompt cache shipped in b38308e)
 
-**Status:** in progress (A done 2026-12-10; B–E open)
+**Status:** in progress (A, B done 2026-12-10; C–E open)
 
 ## Why
 - At rest, programs use ~11 GiB and the file cache ~47 GiB; ~112 GiB is available.
@@ -39,15 +39,15 @@ Use case: switching between OpenCode sessions or subagents without re-reading a 
 - [x] Peak llama-server RSS vs `CACHE_RAM_MIB` after 5 alternating sessions; confirm the limit holds.
 - [x] Verdict: keep 32768, lower it, or raise it. Record in both profiles and OPERATIONS.md.
 
-## Scenario B: helper model beside Qwen3.8, with OpenCode routing
+## Scenario B: helper model beside Qwen3.8, with OpenCode routing: done, REJECT both routes (`benchmarks/2026-12-10-ram-helper/GATE.md`)
 Use case: titles and read-only exploration run on a second server, so Qwen3.8's single slot keeps its state and subagents can overlap.
 OpenCode keys: `agents.title.model`, `agents.<subagent>.model` (e.g. `explore`); an unset subagent inherits the session model. Keep `agents.compaction.model` on Qwen3.8 (long input; summary quality matters).
-- [ ] B1 profile `local-coder-hybrid`: coder with experts in RAM, port 8082, systemd unit that does **not** conflict with `llama-qwen38` but does conflict with `llama-coder`. Load VRAM, GTT and RSS recorded.
-- [ ] B2 profile `local-qwen3-8b-cpu`: Qwen3-8B, `-dev none`, port 8083 (fallback if B1 doesn't fit beside Qwen3.8).
-- [ ] Smoke checks 7/7 on each helper.
-- [ ] Contention: llama-bench / live per-step on Qwen3.8 alone vs while the helper runs a steady load. Record the slowdown of each.
-- [ ] Route `title` and `explore` to the helper in a separate OpenCode config (not the default config) and run the ticket 06 task 3x: wall time, suite pass, mutation catch, report accuracy, vs Qwen3.8 alone (`benchmarks/2026-12-09-model-compare/` numbers or a fresh baseline).
-- [ ] Verdict per route (title, explore): adopt, or reject with the number that decided it.
+- [x] B1 profile `local-coder-hybrid`: coder with experts in RAM, port 8082, systemd unit that does **not** conflict with `llama-qwen38` but does conflict with `llama-coder`. Load VRAM, GTT and RSS recorded.
+- [x] B2 profile `local-qwen3-8b-cpu`: Qwen3-8B, `-dev none`, port 8083 (fallback if B1 doesn't fit beside Qwen3.8).
+- [x] Smoke checks 7/7 on each helper.
+- [x] Contention: llama-bench / live per-step on Qwen3.8 alone vs while the helper runs a steady load. Record the slowdown of each.
+- [x] Route `title` and `explore` to the helper in a separate OpenCode config (not the default config) and run the ticket 06 task 3x: wall time, suite pass, mutation catch, report accuracy, vs Qwen3.8 alone (`benchmarks/2026-12-09-model-compare/` numbers or a fresh baseline).
+- [x] Verdict per route (title, explore): adopt, or reject with the number that decided it. Title: reject (saves 2.7–8.3 s once per session; helper slows Qwen3.8 steps +9.8 % when busy). Explore: reject, never called (0 subagent calls in 12 runs).
 
 ## Scenario C: larger MoE with experts in RAM
 Use case: higher-quality model for AFK runs, where 3x slower is fine if results are clearly better.

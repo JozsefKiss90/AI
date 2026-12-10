@@ -1,0 +1,33 @@
+# Title requests during the routing runs (unit journals, print_timing lines)
+## llama-qwen38, base runs: the first request of each OpenCode session (title), before step 1
+Dec 10 13:02:52 System llama-launch.sh[22204]: 23.11.507.803 I slot print_timing: id  0 | task 15226 | prompt eval time =    1133.75 ms /   603 tokens (    1.88 ms per token,   531.86 tokens per second)
+Dec 10 13:02:52 System llama-launch.sh[22204]: 23.11.507.805 I slot print_timing: id  0 | task 15226 |        eval time =    3821.82 ms /   123 tokens (   31.33 ms per token,    31.92 tokens per second)
+Dec 10 13:02:52 System llama-launch.sh[22204]: 23.11.507.806 I slot print_timing: id  0 | task 15226 |       total time =    4955.57 ms /   726 tokens
+Dec 10 13:02:52 System llama-launch.sh[22204]: 23.11.507.807 I slot print_timing: id  0 | task 15226 |    graphs reused =      15020
+Dec 10 13:02:52 System llama-launch.sh[22204]: 23.11.507.807 I slot print_timing: id  0 | task 15226 |   graph reallocs =          0    /     0        (same size) / (changed size)
+Dec 10 13:08:28 System llama-launch.sh[22204]: 28.47.625.560 I slot print_timing: id  0 | task 22022 | prompt eval time =      83.75 ms /     4 tokens (   20.94 ms per token,    47.76 tokens per second)
+Dec 10 13:08:28 System llama-launch.sh[22204]: 28.47.625.562 I slot print_timing: id  0 | task 22022 |        eval time =    2578.43 ms /    82 tokens (   31.83 ms per token,    31.41 tokens per second)
+Dec 10 13:08:28 System llama-launch.sh[22204]: 28.47.625.563 I slot print_timing: id  0 | task 22022 |       total time =    2662.18 ms /    86 tokens
+Dec 10 13:08:28 System llama-launch.sh[22204]: 28.47.625.564 I slot print_timing: id  0 | task 22022 |    graphs reused =      21653
+Dec 10 13:08:28 System llama-launch.sh[22204]: 28.47.625.564 I slot print_timing: id  0 | task 22022 |   graph reallocs =          0    /     0        (same size) / (changed size)
+Dec 10 13:14:08 System llama-launch.sh[22204]: 34.27.669.785 I slot print_timing: id  0 | task 28561 | prompt eval time =      82.21 ms /     4 tokens (   20.55 ms per token,    48.66 tokens per second)
+Dec 10 13:14:08 System llama-launch.sh[22204]: 34.27.669.788 I slot print_timing: id  0 | task 28561 |        eval time =    8229.52 ms /   262 tokens (   31.53 ms per token,    31.72 tokens per second)
+Dec 10 13:14:08 System llama-launch.sh[22204]: 34.27.669.788 I slot print_timing: id  0 | task 28561 |       total time =    8311.73 ms /   266 tokens
+Dec 10 13:14:08 System llama-launch.sh[22204]: 34.27.669.789 I slot print_timing: id  0 | task 28561 |    graphs reused =      28256
+Dec 10 13:14:08 System llama-launch.sh[22204]: 34.27.669.790 I slot print_timing: id  0 | task 28561 |   graph reallocs =          0    /     0        (same size) / (changed size)
+## llama-coder-hybrid, routed runs: its only requests
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.672 I slot print_timing: id  0 | task 7993 | prompt eval time =    2224.28 ms /   552 tokens (    4.03 ms per token,   248.17 tokens per second)
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.676 I slot print_timing: id  0 | task 7993 |        eval time =     611.00 ms /     6 tokens (  122.20 ms per token,     8.18 tokens per second)
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.677 I slot print_timing: id  0 | task 7993 |       total time =    2835.27 ms /   558 tokens
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.678 I slot print_timing: id  0 | task 7993 |    graphs reused =       7788
+Dec 10 13:05:22 System llama-launch.sh[24658]: 24.25.800.678 I slot print_timing: id  0 | task 7993 |   graph reallocs =        121    /     0        (same size) / (changed size)
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.182 I slot print_timing: id  0 | task 8000 | prompt eval time =      68.26 ms /     1 tokens (   68.26 ms per token,    14.65 tokens per second)
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.185 I slot print_timing: id  0 | task 8000 |        eval time =     274.68 ms /     6 tokens (   54.94 ms per token,    18.20 tokens per second)
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.186 I slot print_timing: id  0 | task 8000 |       total time =     342.95 ms /     7 tokens
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.187 I slot print_timing: id  0 | task 8000 |    graphs reused =       7794
+Dec 10 13:11:10 System llama-launch.sh[24658]: 30.14.311.187 I slot print_timing: id  0 | task 8000 |   graph reallocs =        121    /     0        (same size) / (changed size)
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.782 I slot print_timing: id  0 | task 8007 | prompt eval time =      66.40 ms /     1 tokens (   66.40 ms per token,    15.06 tokens per second)
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.785 I slot print_timing: id  0 | task 8007 |        eval time =     262.77 ms /     6 tokens (   52.55 ms per token,    19.03 tokens per second)
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.785 I slot print_timing: id  0 | task 8007 |       total time =     329.17 ms /     7 tokens
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.786 I slot print_timing: id  0 | task 8007 |    graphs reused =       7800
+Dec 10 13:17:10 System llama-launch.sh[24658]: 36.13.646.787 I slot print_timing: id  0 | task 8007 |   graph reallocs =        121    /     0        (same size) / (changed size)
