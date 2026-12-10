@@ -1,0 +1,147 @@
+{
+ "label": "qwen38",
+ "cache_ram_mib": 0,
+ "peak_rss_mib": 1720.97265625,
+ "x_tokens": 60000,
+ "y_tokens": 10000,
+ "rotation_tokens": 40000,
+ "switch": [
+  {
+   "label": "X cold",
+   "prompt_tokens": 59257,
+   "cache_n": 0,
+   "prompt_n": 59257,
+   "prompt_ms": 68655.786,
+   "wall_s": 68.95,
+   "reply": ""
+  },
+  {
+   "label": "Y 1",
+   "prompt_tokens": 9962,
+   "cache_n": 42,
+   "prompt_n": 9920,
+   "prompt_ms": 10134.376,
+   "wall_s": 10.37,
+   "reply": ""
+  },
+  {
+   "label": "X return",
+   "prompt_tokens": 59257,
+   "cache_n": 42,
+   "prompt_n": 59215,
+   "prompt_ms": 69843.476,
+   "wall_s": 70.13,
+   "reply": ""
+  },
+  {
+   "label": "Y 2",
+   "prompt_tokens": 9962,
+   "cache_n": 42,
+   "prompt_n": 9920,
+   "prompt_ms": 10241.966,
+   "wall_s": 10.48,
+   "reply": ""
+  },
+  {
+   "label": "X continue",
+   "prompt_tokens": 59278,
+   "cache_n": 42,
+   "prompt_n": 59236,
+   "prompt_ms": 70454.534,
+   "wall_s": 70.75,
+   "reply": ""
+  }
+ ],
+ "rotation": [
+  {
+   "label": "S1 r1",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 44824.443,
+   "wall_s": 45.09,
+   "reply": ""
+  },
+  {
+   "label": "S2 r1",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 44741.851,
+   "wall_s": 45.01,
+   "reply": ""
+  },
+  {
+   "label": "S3 r1",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 44849.517,
+   "wall_s": 45.12,
+   "reply": ""
+  },
+  {
+   "label": "S4 r1",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 44981.375,
+   "wall_s": 45.25,
+   "reply": ""
+  },
+  {
+   "label": "S5 r1",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 45001.25,
+   "wall_s": 45.27,
+   "reply": ""
+  },
+  {
+   "label": "S1 r2",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 45032.842,
+   "wall_s": 45.3,
+   "reply": ""
+  },
+  {
+   "label": "S2 r2",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 45047.838,
+   "wall_s": 45.32,
+   "reply": ""
+  },
+  {
+   "label": "S3 r2",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 45066.408,
+   "wall_s": 45.33,
+   "reply": ""
+  },
+  {
+   "label": "S4 r2",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 45090.234,
+   "wall_s": 45.36,
+   "reply": ""
+  },
+  {
+   "label": "S5 r2",
+   "prompt_tokens": 39871,
+   "cache_n": 42,
+   "prompt_n": 39829,
+   "prompt_ms": 45084.965,
+   "wall_s": 45.35,
+   "reply": ""
+  }
+ ]
+}

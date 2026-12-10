@@ -1,0 +1,78 @@
+# 08: Put the idle system RAM to work (prompt cache, helper model, expert offload, embeddings)
+
+Spec: `artifacts/local-model-setup/SPEC.md` · Related: ticket 04 (VRAM budget, "no quiet host spill"), 07 (local-qwen38), `benchmarks/2026-12-09-model-compare/` (ticket 06 task harness)
+
+**What to build:** Measure, and adopt where it pays off, several ways to use the ~110 GiB of RAM that sits free while a model runs on the 32 GB card. Each scenario gets its own evidence folder and a keep/reject verdict. Nothing here changes the default model or the two existing GPU profiles unless its gate passes.
+
+Machine: Ryzen 9 9950X (16C/32T), 123 GiB usable RAM (dual-channel DDR5, speed not yet read: needs `sudo dmidecode -t memory`), Radeon AI PRO R9700 32 GB, llama.cpp b13070 (Vulkan).
+
+**Blocked by:** none (07 done; the host-RAM prompt cache shipped in b38308e)
+
+**Status:** in progress (A done 2026-12-10; B–E open)
+
+## Why
+- At rest, programs use ~11 GiB and the file cache ~47 GiB; ~112 GiB is available.
+- The GPU models cannot get faster from RAM, but RAM can (a) save re-reading prompts, (b) host a second model so Qwen3.8 isn't interrupted, (c) hold experts of models too large for VRAM, (d) host a CPU embedding model for code search.
+- Target use: long unattended (AFK) agent sessions on Qwen3.8, where per-step time and an undisturbed main session matter over hours.
+
+## Preliminary numbers (2026-12-09, scratch runs, to be redone under the protocol below)
+| Setup | pp512 | pp4096 | tg128 | VRAM |
+|---|---|---|---|---|
+| Coder, full GPU (ticket 04, pp2048/pp8192/tg256) | 3765 | 3217 | 175.5 | ~19 GB |
+| Coder, all experts in RAM (`-ncmoe 48`, 16 threads) | 431 | 437 | 32.9 | ~1.5 GB |
+| Qwen3-8B Q4_K_M, CPU only (`-dev none`, 16 threads) | 266 | 231 | 13.5 | 0 |
+| Qwen3.8 27B, full GPU (ticket 07, pp2048/pp8192/tg256) | 1027 | 997 | 32.0 | ~23 GB |
+
+Takeaway so far: a CPU-only dense 8B writes slower than Qwen3.8 on the GPU; an MoE with experts in RAM is the faster helper.
+
+## Ground rules (all scenarios)
+- **RAM-resident weights are explicit.** A profile that keeps weights in RAM declares it (e.g. `N_CPU_MOE=`, `DEVICE=none`); the launcher passes it, and still refuses the same flags on the command line. Profiles without it keep today's "no host spill" rule and GTT check.
+- **VRAM budget covers the GPU part.** For offload profiles, the launcher's budget is computed from the GPU-resident share (attention/shared weights + KV + margin), measured at load and recorded. A helper running beside Qwen3.8 must fit in what Qwen3.8 leaves above the 4 GiB reserve (~3.7 GB today).
+- **RAM budget.** Sum of all servers' RSS + every `--cache-ram` limit stays ≤ 96 GiB, leaving ≥ 25 GiB for the desktop and builds. Record peak RSS and `MemAvailable` during each test.
+- **Benchmarks:** `llama-bench -r 3`, other servers stopped unless the test is about contention. Agent runs use `benchmarks/2026-12-09-model-compare/run-one.sh` with `OC_EXTRA=--standalone` in throwaway clones, 3 runs per arm, with the same guard config as ticket 06.
+- **Per-step metric** for AFK comparisons: wall time of one agent step with ~3K new prompt tokens and ~500 output tokens, warm cache, measured live (not computed from llama-bench).
+
+## Scenario A: host-RAM prompt cache: done, KEEP 32768 (`benchmarks/2026-12-10-ram-prompt-cache/GATE.md`)
+Use case: switching between OpenCode sessions or subagents without re-reading a long prompt.
+- [x] Session-switch test on Qwen3.8: session X at ~60K tokens, a different 10K-token request, then X again. Time to first token for the return to X with `--cache-ram` 0, 8192, 32768.
+- [x] Same on the coder at ~50K tokens.
+- [x] Peak llama-server RSS vs `CACHE_RAM_MIB` after 5 alternating sessions; confirm the limit holds.
+- [x] Verdict: keep 32768, lower it, or raise it. Record in both profiles and OPERATIONS.md.
+
+## Scenario B: helper model beside Qwen3.8, with OpenCode routing
+Use case: titles and read-only exploration run on a second server, so Qwen3.8's single slot keeps its state and subagents can overlap.
+OpenCode keys: `agents.title.model`, `agents.<subagent>.model` (e.g. `explore`); an unset subagent inherits the session model. Keep `agents.compaction.model` on Qwen3.8 (long input; summary quality matters).
+- [ ] B1 profile `local-coder-hybrid`: coder with experts in RAM, port 8082, systemd unit that does **not** conflict with `llama-qwen38` but does conflict with `llama-coder`. Load VRAM, GTT and RSS recorded.
+- [ ] B2 profile `local-qwen3-8b-cpu`: Qwen3-8B, `-dev none`, port 8083 (fallback if B1 doesn't fit beside Qwen3.8).
+- [ ] Smoke checks 7/7 on each helper.
+- [ ] Contention: llama-bench / live per-step on Qwen3.8 alone vs while the helper runs a steady load. Record the slowdown of each.
+- [ ] Route `title` and `explore` to the helper in a separate OpenCode config (not the default config) and run the ticket 06 task 3x: wall time, suite pass, mutation catch, report accuracy, vs Qwen3.8 alone (`benchmarks/2026-12-09-model-compare/` numbers or a fresh baseline).
+- [ ] Verdict per route (title, explore): adopt, or reject with the number that decided it.
+
+## Scenario C: larger MoE with experts in RAM
+Use case: higher-quality model for AFK runs, where 3x slower is fine if results are clearly better.
+- [ ] Shortlist 2–3 MoE models that fit 123 GiB RAM + 32 GB VRAM with ≥ 25 GiB RAM left (e.g. ~100B total / ~10–12B active at Q4; 235B-class only at ≤ Q3). Check licence, llama.cpp b13070 architecture support, published scores. Pick one; record why.
+- [ ] Pinned download, sha256 vs HF LFS digest, MANIFEST row.
+- [ ] Sweep `N_CPU_MOE` (all experts in RAM down to the most that fits beside the 4 GiB reserve): llama-bench pp512, pp4096, tg128 at each point; record VRAM and RSS.
+- [ ] Smoke 7/7 and a long-context needle at the chosen context.
+- [ ] Live per-step metric vs Qwen3.8 on GPU.
+- [ ] Quality: ticket 06 task 3x vs Qwen3.8's 3 runs (fix, test strength, report accuracy), and one harder multi-file task on both, because ticket 06 doesn't separate strong models.
+- [ ] Verdict: adopt as an AFK profile only if quality is clearly better than Qwen3.8; otherwise delete the GGUF and record the result.
+
+## Scenario D: CPU embedding model for code search (stretch)
+Use case: meaning-based search over `~/AI` and agentic-os for OpenCode, without touching the GPU.
+- [ ] Pick a small open embedding model with GGUF and llama.cpp support; serve with `--embedding` on CPU, port 8084.
+- [ ] Index time and RSS for agentic-os; query latency.
+- [ ] Find how OpenCode can consume it (MCP server or plugin); check docs via Context7 first.
+- [ ] Retrieval check: 10 hand-written questions about agentic-os with known answer files; hit@5.
+- [ ] Verdict, and whether it's worth a follow-up ticket for the OpenCode integration.
+
+## Scenario E: KV cache in RAM for 256K (expected reject, measure once)
+- [ ] Qwen3.8 with `--no-kv-offload` at 262144: llama-bench tg128 and a short live request, vs 8-bit KV on GPU (`-ctk q8_0 -ctv q8_0`, needs the launcher to honour `KV_CACHE`).
+- [ ] Record both; expected outcome is that q8_0 on GPU wins and RAM KV is rejected.
+
+## Done when
+- [ ] Each scenario has `benchmarks/2026-12-??-ram-<scenario>/` with a `GATE.md` stating keep or reject and the numbers behind it.
+- [ ] Adopted profiles, units and OpenCode routes are in OPERATIONS.md (start, stop, which may run together, RAM budget) and the run log, with rollback steps.
+- [ ] Rejected options leave no running services, profiles or model files behind (or the files are listed in MANIFEST as kept for later, with a reason).
+- [ ] RAM budget table in OPERATIONS.md: each server's peak RSS, cache limits, and the worst-case total when the adopted ones run together.

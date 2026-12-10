@@ -81,3 +81,13 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - OpenCode `local/local-coder` limit raised to 65536. Profile `TESTED_LIMITS`/`PEAK_VRAM_GIB` updated; OPERATIONS.md 32K references updated.
 - Rollback: `CTX_SIZE=32768` in the profile and `"context": 32768` in `~/.config/opencode/opencode.jsonc`, then restart llama-coder.
 - Evidence: `~/AI/benchmarks/2026-12-09-local-coder-64k/`.
+
+## 2026-12-09: Ticket 08 opened (RAM utilisation)
+- `.scratch/local-model-setup/issues/08-ram-utilisation.md`: prompt cache, helper model beside Qwen3.8 with OpenCode routing, larger MoE with experts in RAM, CPU embeddings, KV in RAM for 256K.
+- Scratch numbers so far: coder with all experts in RAM pp512 431 / tg128 32.9 t/s at ~1.5 GB VRAM; Qwen3-8B CPU-only pp512 266 / tg128 13.5 t/s.
+
+## 2026-12-10: Ticket 08 Scenario A: host-RAM prompt cache, keep 32768 MiB
+- New tool `tools/cache-bench.py` (switch and rotation tests; 7 tests against the fake server).
+- Switching back to a cached 60K/50K-token session: Qwen3.8 70 s → 0.10 s, coder 33 s → 0.02 s. 5 × 40K sessions in rotation: 5/5 hits at 32768, 0/5 at 8192. Peak RSS ≤ 24.9 GiB; MemAvailable ≥ 92 GiB.
+- Both profiles keep `CACHE_RAM_MIB=32768`; OPERATIONS.md §6.1b added. llama-qwen38 restored afterwards.
+- Evidence: `~/AI/benchmarks/2026-12-10-ram-prompt-cache/GATE.md`.

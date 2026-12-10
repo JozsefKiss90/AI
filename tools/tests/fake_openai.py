@@ -30,13 +30,18 @@ COUNT = "1 2 3 4 5 6 7 8 9 10"
 
 
 class FakeServer:
-    def __init__(self, faults=(), ctx=512):
+    def __init__(self, faults=(), ctx=512, cache_tokens=0):
         unknown = set(faults) - FAULTS
         if unknown:
             raise ValueError(f"unknown faults: {unknown}")
         self.faults = set(faults)
         self.ctx = ctx
         self.dead = False
+        # Prompt-cache model (tokens = words): one slot holds the last sequence;
+        # on a switch the old slot moves to a host cache capped at cache_tokens.
+        self.cache_tokens = cache_tokens
+        self.slot = []
+        self.cache = []
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
 
@@ -72,6 +77,9 @@ class FakeServer:
                 if fake.dead:
                     self.close_connection = True
                     return
+                if self.path == "/tokenize":
+                    req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                    return self._json(200, {"tokens": list(range(len(req["content"].split())))})
                 if self.path != "/v1/chat/completions":
                     return self._json(404, {"error": {"message": "not found"}})
                 req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -97,8 +105,11 @@ class FakeServer:
                 msg, finish = fake._reply(req)
                 if req.get("stream") and "no_stream" not in fake.faults:
                     return self._stream(msg, finish)
+                timings = fake._account(req, msg)
                 self._json(200, {"object": "chat.completion",
-                                 "choices": [{"index": 0, "message": msg, "finish_reason": finish}]})
+                                 "choices": [{"index": 0, "message": msg, "finish_reason": finish}],
+                                 "usage": {"prompt_tokens": timings["cache_n"] + timings["prompt_n"]},
+                                 "timings": timings})
 
             def _stream(self, msg, finish):
                 self.send_response(200)
@@ -116,6 +127,31 @@ class FakeServer:
                 self.close_connection = True
 
         return Handler
+
+    def _account(self, req, msg):
+        """Prompt-cache bookkeeping; tokens are words of the message contents."""
+        prompt = [w for m in req["messages"] for w in str(m.get("content") or "").split()]
+
+        def lcp(seq):
+            n = 0
+            for a, b in zip(seq, prompt):
+                if a != b:
+                    break
+                n += 1
+            return n
+
+        best, src = lcp(self.slot), None
+        for entry in self.cache:
+            if lcp(entry) > best:
+                best, src = lcp(entry), entry
+        if src is not None:
+            self.cache.remove(src)
+        if self.slot and best < len(self.slot) and self.cache_tokens > 0:
+            self.cache.append(self.slot)
+            while sum(map(len, self.cache)) > self.cache_tokens:
+                self.cache.pop(0)
+        self.slot = prompt + str(msg.get("content") or "").split()
+        return {"cache_n": best, "prompt_n": len(prompt) - best, "prompt_ms": float(len(prompt) - best)}
 
     def _reply(self, req):
         faults = self.faults

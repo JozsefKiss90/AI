@@ -120,6 +120,13 @@ The rule: **settings live in the profile, nowhere else.** The launcher refuses `
 4. Then update `limit.context` in `~/.config/opencode/opencode.jsonc` to the same number.
 5. 32K and 64K have been measured (peak VRAM, long-prompt answer). Re-measure before you rely on a bigger value, and record the result in the profile's `TESTED_LIMITS`.
 
+### 6.1b Prompt cache in system RAM (`CACHE_RAM_MIB`)
+
+1. Each server keeps up to `CACHE_RAM_MIB` (both profiles: 32768) of past prompt state in system RAM. Switching back to a cached OpenCode session or subagent then takes well under a second instead of re-reading it (60K tokens: 70 s on Qwen3.8, 33 s on the coder).
+2. One 40K-token session takes ~2.5 GiB on Qwen3.8 and ~3.75 GiB on the coder. 32 GiB holds 5 such sessions; 8 GiB (llama.cpp's default) holds 1–2 and misses when you rotate between more.
+3. It is a cap, not a reservation: RSS grows as prompts are cached, to at most ~34 GiB per server. The cache is empty after a restart or a service switch.
+4. To change it, edit `CACHE_RAM_MIB` in the profile and restart the service. `0` disables it. Evidence: `benchmarks/2026-12-10-ram-prompt-cache/GATE.md`.
+
 ### 6.2 Service unit
 
 Edit `~/AI/systemd/llama-coder.service` (the repo copy is the source of truth), then:
