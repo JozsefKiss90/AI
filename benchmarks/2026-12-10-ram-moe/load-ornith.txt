@@ -1,0 +1,2 @@
+llama-health: ok, GTT growth 1217 MiB (limit 2304)
+vram_before=1142 vram_loaded=24767 rss_mib=59972 (pid 337290; first reading hit the wrong pid) memavail_mib=114855

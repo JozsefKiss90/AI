@@ -109,6 +109,7 @@ def test_cpu_only_profile_skips_the_vram_budget_and_offloads_nothing(rig):
     ["--n-cpu-moe", "4"], ["-ncmoe", "4"], ["--n-cpu-moe=4"], ["-cmoe"], ["--cpu-moe"],
     ["-ot", "exps=CPU"], ["--override-tensor=exps=CPU"], ["-ncffn", "4"], ["--n-cpu-ffn", "4"],
     ["-nkvo"], ["--no-kv-offload"], ["--ctx-size=262144"], ["--device=none"],
+    ["-ub", "4096"], ["--ubatch-size=4096"], ["-b", "4096"], ["--batch-size", "4096"],
 ])
 def test_weight_placement_flags_are_refused_on_the_command_line(rig, args):
     p = rig.profile(1000)
@@ -128,3 +129,21 @@ def test_full_gpu_profile_still_budgets_the_whole_model(rig):
     argv = rig.server_argv()
     assert flag(argv, "-ngl") == "99"
     assert "--n-cpu-moe" not in argv
+
+
+def test_batch_size_comes_from_the_profile(rig):
+    # Ticket 08 C: a 4096-token micro-batch makes prompt reading ~5x faster with
+    # experts in RAM, at the cost of a larger compute buffer the profile budgets.
+    p = rig.profile(1000, UBATCH_SIZE=4096)
+    r = rig.launch(p)
+    assert r.returncode == 0, r.stderr
+    argv = rig.server_argv()
+    assert flag(argv, "-b") == "4096"
+    assert flag(argv, "-ub") == "4096"
+
+
+def test_profile_without_batch_size_keeps_llama_cpp_defaults(rig):
+    r = rig.launch(rig.profile(1000))
+    assert r.returncode == 0, r.stderr
+    argv = rig.server_argv()
+    assert "-b" not in argv and "-ub" not in argv

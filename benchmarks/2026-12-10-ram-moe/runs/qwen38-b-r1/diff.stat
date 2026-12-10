@@ -1,0 +1,4 @@
+ engine/cli.ts           |  16 +++--
+ engine/commands/help.ts |  58 ++++++++++++++++++
+ tests/help.test.ts      | 160 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 230 insertions(+), 4 deletions(-)

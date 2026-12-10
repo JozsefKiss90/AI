@@ -1,0 +1,1 @@
+ncmoe=49 rc=0 vram_before=979 peak_vram=7639 vram_delta=6660 gtt_growth=299 peak_rss_mib=75783 min_memavail_mib=116150 valid=yes

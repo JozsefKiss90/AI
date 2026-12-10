@@ -1,0 +1,59 @@
+diff --git a/engine/cli.ts b/engine/cli.ts
+index 300a8a4..6796cd5 100644
+--- a/engine/cli.ts
++++ b/engine/cli.ts
+@@ -32,7 +32,7 @@ export function runCli(argv: string[], env: Env = process.env): CommandResult {
+   const command = name !== undefined && Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : undefined;
+   if (command === undefined) {
+     const problem = name === undefined ? 'No command given.' : `There is no command "${name}".`;
+-    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).join(', ')}\n` };
++    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).sort().join(', ')}\n` };
+   }
+   try {
+     return command(args, env);
+diff --git a/tests/cli.test.ts b/tests/cli.test.ts
+new file mode 100644
+index 0000000..236fdf4
+--- /dev/null
++++ b/tests/cli.test.ts
+@@ -0,0 +1,40 @@
++// The command line's error path: what runCli reports when no recognised
++// command is given, and in what order it lists the commands it does know.
++import { describe, expect, test } from 'vitest';
++import { runCli } from '@/engine/cli';
++
++/** The comma-separated list of commands on the "Commands:" line of a stderr. */
++function commandList(stderr: string): string[] {
++  const line = stderr.split('\n').find((entry) => entry.startsWith('Commands: '));
++  if (line === undefined) throw new Error('no Commands line in stderr');
++  return line.slice('Commands: '.length).split(', ');
++}
++
++describe('runCli with an unknown command', () => {
++  test('exits with 2 and names the command that was not found', () => {
++    const result = runCli(['no-such-command']);
++
++    expect(result.exitCode).toBe(2);
++    expect(result.stdout).toBe('');
++    expect(result.stderr).toContain('There is no command "no-such-command".');
++  });
++
++  test('lists the known commands in alphabetical order', () => {
++    const result = runCli(['no-such-command']);
++
++    const commands = commandList(result.stderr);
++    expect(commands).toEqual([...commands].sort());
++    expect(commands).toEqual([
++      'export-schemas',
++      'export-state',
++      'generate',
++      'lint',
++      'normalise',
++      'presence',
++      'promote',
++      'prune',
++      'retire',
++      'sync-matrix',
++    ]);
++  });
++});

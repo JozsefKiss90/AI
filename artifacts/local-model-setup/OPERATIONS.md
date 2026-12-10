@@ -148,12 +148,16 @@ The rule: **settings live in the profile, nowhere else.** The launcher refuses `
 3. It is a cap, not a reservation: RSS grows as prompts are cached, to at most ~33 GiB per server (measured: 32,365 MiB with the cache full). The cache is empty after a restart or a service switch.
 4. To change it, edit `CACHE_RAM_MIB` in the profile and restart the service. `0` disables it. Evidence: `benchmarks/2026-12-10-ram-prompt-cache/GATE.md`.
 
-### 6.1c Weights in system RAM (`N_CPU_MOE`, `DEVICE=none`)
+### 6.1c Weights in system RAM (`N_CPU_MOE`, `DEVICE=none`, `UBATCH_SIZE`)
 
 1. A profile that keeps weights in RAM says so; the launcher refuses the same flags (`--n-cpu-moe`, `--cpu-moe`, `-ot`, `--n-cpu-ffn`, `--no-kv-offload`, also as `--flag=value`) on the command line.
 2. `N_CPU_MOE=<layers>` keeps those layers' MoE experts in RAM. It needs `GPU_WEIGHTS_MIB`: the weights that stay on the GPU, read from the load log (`Vulkan0 model buffer size`, start once with `-lv 4`). The VRAM budget uses it instead of the file size.
 3. `DEVICE=none` runs on the CPU only (`-ngl 0`) and skips the VRAM budget.
 4. Profiles without these keys behave as before: whole model on the GPU, whole file budgeted.
+5. `UBATCH_SIZE=<tokens>` sets `-b` and `-ub` (refused on the command line). With experts in RAM, prompt reading is the bottleneck. A 4096 micro-batch read ~4.6x faster in ticket 08 C (611 t/s instead of 133), but it costs more VRAM. Two other keys must cover the change, both measured from the load log:
+   - `COMPUTE_MARGIN_MIB` must cover the larger `Vulkan0 compute buffer`;
+   - `GTT_GROWTH_LIMIT_MIB` must cover the pinned `Vulkan_Host compute buffer`, which shows as GTT growth and is not a spill.
+6. Larger models with experts in RAM were tested and rejected (Ornith-1.5-122B: not better than Qwen3.8, 1.9x slower per step; `benchmarks/2026-12-10-ram-moe/GATE.md`). Its profile is kept there as a template.
 
 ### 6.2 Service unit
 

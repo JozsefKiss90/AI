@@ -1,0 +1,225 @@
+diff --git a/engine/cli.ts b/engine/cli.ts
+index 300a8a4..1576692 100644
+--- a/engine/cli.ts
++++ b/engine/cli.ts
+@@ -11,6 +11,7 @@ import { normalise } from './commands/normalise';
+ import { prune } from './commands/prune';
+ import { exportState } from './commands/export-state';
+ import { exportSchemas } from './commands/export-schemas';
++import { help, unknownCommand, usageLine } from './commands/help';
+ 
+ type Command = (args: string[], env: Env) => CommandResult;
+ 
+@@ -25,14 +26,27 @@ const COMMANDS: Record<string, Command> = {
+   prune,
+   'export-state': exportState,
+   'export-schemas': exportSchemas,
++  help,
+ };
+ 
++/**
++ * Whether the call asked for help: `--help` among the command's own arguments.
++ * An invoke call after `--` is the command's, not a request for its help, so a
++ * `--help` there is left to the command.
++ */
++function wantsHelp(args: string[]): boolean {
++  const invoke = args.indexOf('--');
++  const own = invoke === -1 ? args : args.slice(0, invoke);
++  return own.includes('--help');
++}
++
+ export function runCli(argv: string[], env: Env = process.env): CommandResult {
+   const [name, ...args] = argv;
+   const command = name !== undefined && Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : undefined;
+-  if (command === undefined) {
+-    const problem = name === undefined ? 'No command given.' : `There is no command "${name}".`;
+-    return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(COMMANDS).join(', ')}\n` };
++  if (command === undefined) return unknownCommand(name);
++  if (wantsHelp(args)) {
++    const line = usageLine(name as string);
++    return line === undefined ? unknownCommand(name) : { exitCode: 0, stdout: `${line}\n`, stderr: '' };
+   }
+   try {
+     return command(args, env);
+diff --git a/engine/commands/help.ts b/engine/commands/help.ts
+new file mode 100644
+index 0000000..0cc4e8f
+--- /dev/null
++++ b/engine/commands/help.ts
+@@ -0,0 +1,62 @@
++// help [<command>]: name the commands, or one command's usage line.
++//
++// With no argument it lists every command, one to a line sorted by command
++// name, with each command's usage line. With a command name it writes that one
++// usage line. With a name that is no command it says so, exactly as the command
++// line does for any unknown command. Each command's usage line is defined once,
++// in that command's own module; this module only names them.
++//
++// `usageLine` and `unknownCommand` are the command line's: the first answers a
++// `--help`, the second answers a name that is no command, and both read the same
++// table so the two never disagree.
++import type { CommandResult, Env } from '../core/command-result';
++import { GENERATE_USAGE } from './generate';
++import { LINT_USAGE } from './lint';
++import { SYNC_MATRIX_USAGE } from './sync-matrix';
++import { PROMOTE_USAGE } from './promote';
++import { RETIRE_USAGE } from './retire';
++import { PRESENCE_USAGE } from './presence';
++import { NORMALISE_USAGE } from './normalise';
++import { PRUNE_USAGE } from './prune';
++import { EXPORT_STATE_USAGE } from './export-state';
++import { EXPORT_SCHEMAS_USAGE } from './export-schemas';
++
++export const HELP_USAGE = 'Usage: help [<command>]';
++
++/** Every command's name and its usage line, including help, in the order the command line lists them. */
++const USAGE: Record<string, string> = {
++  generate: GENERATE_USAGE,
++  lint: LINT_USAGE,
++  'sync-matrix': SYNC_MATRIX_USAGE,
++  promote: PROMOTE_USAGE,
++  retire: RETIRE_USAGE,
++  presence: PRESENCE_USAGE,
++  normalise: NORMALISE_USAGE,
++  prune: PRUNE_USAGE,
++  'export-state': EXPORT_STATE_USAGE,
++  'export-schemas': EXPORT_SCHEMAS_USAGE,
++  help: HELP_USAGE,
++};
++
++/** A command's usage line, or undefined when the name is no command. */
++export function usageLine(name: string): string | undefined {
++  return Object.hasOwn(USAGE, name) ? USAGE[name] : undefined;
++}
++
++/** The report for a name that is no command, exactly as the command line gives it. */
++export function unknownCommand(name: string | undefined): CommandResult {
++  const problem = name === undefined ? 'No command given.' : `There is no command "${name}".`;
++  return { exitCode: 2, stdout: '', stderr: `${problem}\nCommands: ${Object.keys(USAGE).join(', ')}\n` };
++}
++
++export function help(args: string[], env: Env = process.env): CommandResult {
++  const [name] = args;
++  if (name === undefined) {
++    const lines = Object.entries(USAGE)
++      .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
++      .map(([, line]) => line);
++    return { exitCode: 0, stdout: `${lines.join('\n')}\n`, stderr: '' };
++  }
++  const line = usageLine(name);
++  return line === undefined ? unknownCommand(name) : { exitCode: 0, stdout: `${line}\n`, stderr: '' };
++}
+diff --git a/tests/help.test.ts b/tests/help.test.ts
+new file mode 100644
+index 0000000..f5846fb
+--- /dev/null
++++ b/tests/help.test.ts
+@@ -0,0 +1,108 @@
++// help: the command line's own usage. `help` lists every command's usage line,
++// sorted by command name; `help <command>` writes one; a name that is no command
++// is answered as any unknown command; and `--help` among a command's own
++// arguments shows that command's usage line without running it.
++import { describe, expect, test } from 'vitest';
++import { runCli } from '@/engine/cli';
++import { HELP_USAGE } from '@/engine/commands/help';
++import { EXPORT_SCHEMAS_USAGE } from '@/engine/commands/export-schemas';
++import { EXPORT_STATE_USAGE } from '@/engine/commands/export-state';
++import { GENERATE_USAGE } from '@/engine/commands/generate';
++import { LINT_USAGE } from '@/engine/commands/lint';
++import { NORMALISE_USAGE } from '@/engine/commands/normalise';
++import { PRESENCE_USAGE } from '@/engine/commands/presence';
++import { PROMOTE_USAGE } from '@/engine/commands/promote';
++import { PRUNE_USAGE } from '@/engine/commands/prune';
++import { RETIRE_USAGE } from '@/engine/commands/retire';
++import { SYNC_MATRIX_USAGE } from '@/engine/commands/sync-matrix';
++
++const NO_ENV: Record<string, string> = {};
++
++/** Every command's usage line, one to a line, sorted by command name, as `help` with no argument writes it. */
++const ALL_USAGE = [
++  EXPORT_SCHEMAS_USAGE,
++  EXPORT_STATE_USAGE,
++  GENERATE_USAGE,
++  HELP_USAGE,
++  LINT_USAGE,
++  NORMALISE_USAGE,
++  PRESENCE_USAGE,
++  PROMOTE_USAGE,
++  PRUNE_USAGE,
++  RETIRE_USAGE,
++  SYNC_MATRIX_USAGE,
++]
++  .map((line) => `${line}\n`)
++  .join('');
++
++describe('help', () => {
++  test('with no argument lists every command, including help, sorted by name, one usage line to a line', () => {
++    const result = runCli(['help'], NO_ENV);
++
++    expect(result.exitCode).toBe(0);
++    expect(result.stderr).toBe('');
++    expect(result.stdout).toBe(ALL_USAGE);
++    // One line per command, and help is among them.
++    expect(result.stdout.split('\n').filter((line) => line !== '')).toHaveLength(11);
++    expect(result.stdout).toContain(`${HELP_USAGE}\n`);
++  });
++
++  test('with a command writes only that command\'s usage line and a newline', () => {
++    for (const [argv, usage] of [
++      [['help', 'generate'], GENERATE_USAGE],
++      [['help', 'sync-matrix'], SYNC_MATRIX_USAGE],
++      [['help', 'prune'], PRUNE_USAGE],
++      [['help', 'retire'], RETIRE_USAGE],
++      [['help', 'help'], HELP_USAGE],
++    ] as const) {
++      const result = runCli([...argv], NO_ENV);
++
++      expect(result.exitCode).toBe(0);
++      expect(result.stderr).toBe('');
++      expect(result.stdout).toBe(`${usage}\n`);
++    }
++  });
++
++  test('with a name that is no command exits 2, writes nothing to stdout, and the unknown-command error', () => {
++    const result = runCli(['help', 'nope'], NO_ENV);
++    const unknown = runCli(['nope'], NO_ENV);
++
++    expect(result.exitCode).toBe(2);
++    expect(result.stdout).toBe('');
++    expect(result.stderr).toBe(unknown.stderr);
++    expect(result.stderr).toBe('There is no command "nope".\nCommands: generate, lint, sync-matrix, promote, retire, presence, normalise, prune, export-state, export-schemas, help\n');
++  });
++
++  test('the unknown command itself lists the commands, including help', () => {
++    const result = runCli(['nope'], NO_ENV);
++
++    expect(result.exitCode).toBe(2);
++    expect(result.stdout).toBe('');
++    expect(result.stderr).toContain('There is no command "nope".');
++    expect(result.stderr).toContain('Commands: generate, lint, sync-matrix, promote, retire, presence, normalise, prune, export-state, export-schemas, help');
++  });
++});
++
++describe('`--help` among a command\'s own arguments', () => {
++  test('shows that command\'s usage line and does not run it', () => {
++    for (const [argv, usage] of [
++      [['prune', '--help'], PRUNE_USAGE],
++      [['retire', 'alpha', '--help'], RETIRE_USAGE],
++      [['generate', '--help'], GENERATE_USAGE],
++      [['help', '--help'], HELP_USAGE],
++    ] as const) {
++      const result = runCli([...argv], NO_ENV);
++
++      expect(result.exitCode).toBe(0);
++      expect(result.stderr).toBe('');
++      expect(result.stdout).toBe(`${usage}\n`);
++    }
++  });
++
++  test('a `--help` after the invoke separator `--` is the invoke call, not a request for the command\'s help', () => {
++    // promote runs here (and refuses, since there is no vault), rather than showing its usage line.
++    const result = runCli(['promote', 'alpha', '--evidence', 'path:/usr/lib/alpha', '--attest', '--', 'alpha', '--help'], NO_ENV);
++
++    expect(result).not.toEqual({ exitCode: 0, stdout: `${PROMOTE_USAGE}\n`, stderr: '' });
++  });
++});

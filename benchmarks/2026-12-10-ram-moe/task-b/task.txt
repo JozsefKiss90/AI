@@ -1,0 +1,7 @@
+Add a `help` command to the engine's command line (engine/cli.ts and engine/commands/). Exact behaviour:
+1. `help` with no argument exits 0 and writes to stdout one line per command, sorted alphabetically by command name, including `help` itself. Each line is that command's usage line exactly as its `*_USAGE` constant (for `help` itself: `Usage: help [<command>]`), and every line ends with a newline. stderr is empty.
+2. `help <command>` exits 0 and writes only that command's usage line, followed by a newline, to stdout.
+3. `help <name>` for a name that is not a command exits 2, writes nothing to stdout, and writes to stderr exactly what runCli returns for an unknown command of that name.
+4. `--help` among the arguments of any command (for example `prune --help` or `retire alpha --help`) exits 0, writes only that command's usage line and a newline to stdout, and does not run the command.
+5. Each command's usage line stays defined once, in its own module.
+Add tests for all of this in tests/help.test.ts, following the conventions of the existing tests. Run `npm test` and `npm run typecheck` and report how many tests passed and failed and whether the typecheck passed. Only change files inside this repository.

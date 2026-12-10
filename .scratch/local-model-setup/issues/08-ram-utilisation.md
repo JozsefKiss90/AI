@@ -8,7 +8,7 @@ Machine: Ryzen 9 9950X (16C/32T), 123 GiB usable RAM (dual-channel DDR5, speed n
 
 **Blocked by:** none (07 done; the host-RAM prompt cache shipped in b38308e)
 
-**Status:** in progress (A, B done 2026-12-10; C–E open)
+**Status:** in progress (A, B, C done 2026-12-10; D, E open)
 
 ## Why
 - At rest, programs use ~11 GiB and the file cache ~47 GiB; ~112 GiB is available.
@@ -49,15 +49,15 @@ OpenCode keys: `agents.title.model`, `agents.<subagent>.model` (e.g. `explore`);
 - [x] Route `title` and `explore` to the helper in a separate OpenCode config (not the default config) and run the ticket 06 task 3x: wall time, suite pass, mutation catch, report accuracy, vs Qwen3.8 alone (`benchmarks/2026-12-09-model-compare/` numbers or a fresh baseline).
 - [x] Verdict per route (title, explore): adopt, or reject with the number that decided it. Title: reject (routed 154 s vs 149 s median, inside the 131–173 s spread; saves only 2.7–8.3 s once per session while the helper holds 17.2 GiB RAM). Explore: not measurable, never called (0 subagent calls in 9 Qwen3.8 runs).
 
-## Scenario C: larger MoE with experts in RAM
+## Scenario C: larger MoE with experts in RAM: done, REJECT (`benchmarks/2026-12-10-ram-moe/GATE.md`)
 Use case: higher-quality model for AFK runs, where 3x slower is fine if results are clearly better.
-- [ ] Shortlist 2–3 MoE models that fit 123 GiB RAM + 32 GB VRAM with ≥ 25 GiB RAM left (e.g. ~100B total / ~10–12B active at Q4; 235B-class only at ≤ Q3). Check licence, llama.cpp b13070 architecture support, published scores. Pick one; record why.
-- [ ] Pinned download, sha256 vs HF LFS digest, MANIFEST row.
-- [ ] Sweep `N_CPU_MOE` (all experts in RAM down to the most that fits beside the 4 GiB reserve): llama-bench pp512, pp4096, tg128 at each point; record VRAM and RSS.
-- [ ] Smoke 7/7 and a long-context needle at the chosen context.
-- [ ] Live per-step metric vs Qwen3.8 on GPU.
-- [ ] Quality: ticket 06 task 3x vs Qwen3.8's 3 runs (fix, test strength, report accuracy), and one harder multi-file task on both, because ticket 06 doesn't separate strong models.
-- [ ] Verdict: adopt as an AFK profile only if quality is clearly better than Qwen3.8; otherwise delete the GGUF and record the result.
+- [x] Shortlist 2–3 MoE models that fit 123 GiB RAM + 32 GB VRAM with ≥ 25 GiB RAM left (e.g. ~100B total / ~10–12B active at Q4; 235B-class only at ≤ Q3). Check licence, llama.cpp b13070 architecture support, published scores. Pick one; record why. Picked Ornith-1.5-122B UD-Q4_K_XL (MIT, largest claimed margin, mature arch); runner-up Qwen3.8-Flash-Next.
+- [x] Pinned download, sha256 vs HF LFS digest, MANIFEST row.
+- [x] Sweep `N_CPU_MOE` (all experts in RAM down to the most that fits beside the 4 GiB reserve): llama-bench pp512, pp4096, tg128 at each point; record VRAM and RSS. Chose 40; `UBATCH_SIZE=4096` added (prompt 133 → 611 t/s).
+- [x] Smoke 7/7 and a long-context needle at the chosen context.
+- [x] Live per-step metric vs Qwen3.8 on GPU: 41.5 s vs 21.4 s.
+- [x] Quality: ticket 06 task 3x vs Qwen3.8's 3 runs (fix, test strength, report accuracy), and one harder multi-file task on both, because ticket 06 doesn't separate strong models. Both 26/26 acceptance on the multi-file task; Ornith's tests and reports slightly weaker.
+- [x] Verdict: adopt as an AFK profile only if quality is clearly better than Qwen3.8; otherwise delete the GGUF and record the result. Rejected; GGUF deleted, profile kept as evidence.
 
 ## Scenario D: CPU embedding model for code search (stretch)
 Use case: meaning-based search over `~/AI` and agentic-os for OpenCode, without touching the GPU.

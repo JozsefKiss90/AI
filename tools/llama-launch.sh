@@ -25,7 +25,8 @@ actual=$(stat -c %s "$MODEL_PATH")
 for a in "$@"; do
   case ${a%%=*} in
     -c|--ctx-size|-ngl|--n-gpu-layers|--gpu-layers|-dev|--device|-fit|--fit|-ctk|-ctv|--cache-type-*|-np|--parallel|-m|--model|\
-    -ncmoe|--n-cpu-moe|-cmoe|--cpu-moe|-ot|--override-tensor|-ncffn|--n-cpu-ffn|-nkvo|--no-kv-offload|-kvo|--kv-offload)
+    -ncmoe|--n-cpu-moe|-cmoe|--cpu-moe|-ot|--override-tensor|-ncffn|--n-cpu-ffn|-nkvo|--no-kv-offload|-kvo|--kv-offload|\
+    -b|--batch-size|-ub|--ubatch-size)
       echo "llama-launch: '$a' must be set in the profile, not on the command line" >&2; exit 2 ;;
   esac
 done
@@ -47,6 +48,11 @@ if [[ -n ${N_CPU_MOE:-} ]]; then
   offload=(--n-cpu-moe "$N_CPU_MOE")
   gpu_weights_mib=$GPU_WEIGHTS_MIB
 fi
+# UBATCH_SIZE (ticket 08 C): one micro-batch size for -b and -ub. Bigger batches
+# read prompts faster when experts sit in RAM; COMPUTE_MARGIN_MIB must cover the
+# larger compute buffer, and GTT_GROWTH_LIMIT_MIB its pinned host staging buffer.
+batch=()
+[[ -n ${UBATCH_SIZE:-} ]] && batch=(-b "$UBATCH_SIZE" -ub "$UBATCH_SIZE")
 need=$(( gpu_weights_mib + KV_BYTES_PER_TOKEN * CTX_SIZE / mib + COMPUTE_MARGIN_MIB ))
 if [[ $DEVICE == none ]]; then
   # CPU only: weights and KV live in system RAM; nothing to budget on the card.
@@ -82,7 +88,7 @@ fi
 # -ngl 99 on an explicit device: full offload or load failure, never CPU layers
 # beyond what the profile declares (N_CPU_MOE); DEVICE=none runs -ngl 0.
 exec "$RUNTIME" \
-  -m "$MODEL_PATH" -dev "$DEVICE" -ngl "$ngl" -fit off "${offload[@]}" \
+  -m "$MODEL_PATH" -dev "$DEVICE" -ngl "$ngl" -fit off "${offload[@]}" "${batch[@]}" \
   -c "$CTX_SIZE" -np 1 -ctk f16 -ctv f16 -fa on --jinja \
   --cache-ram "${CACHE_RAM_MIB:-8192}" \
   --host 127.0.0.1 --port "$PORT" --api-key-file "$API_KEY_FILE" \

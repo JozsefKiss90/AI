@@ -1,0 +1,18 @@
+== qwen38-b-r1
+opencode_rc=0 wall_s=1897
+npm_test_rc=0
+typecheck_rc=0
+acceptance=26/26
+mutants=M0:1,M1:1,M2:1,M3:1,M4:1,M5:1
+== qwen38-b-r2
+opencode_rc=0 wall_s=2028
+npm_test_rc=0
+typecheck_rc=0
+acceptance=26/26
+mutants=M0:1,M1:1,M2:1,M3:1,M4:1,M5:1
+== qwen38-b-r3
+opencode_rc=0 wall_s=2006
+npm_test_rc=0
+typecheck_rc=0
+acceptance=26/26
+mutants=M0:1,M1:1,M2:1,M3:1,M4:1,M5:1

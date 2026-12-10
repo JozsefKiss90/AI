@@ -101,3 +101,12 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - Ticket 06 task 3x base vs 3x with title + explore routed to the hybrid: all pass, mutation caught, reports accurate; median 149 vs 154 s. Title on Qwen3.8 costs 2.7–8.3 s per session; explore never called (0/6), so not measurable. Both routes rejected; default OpenCode config unchanged.
 - `run-one.sh` gains `GUARD=` (alternative guard/routing config). llama-coder-hybrid stopped and uninstalled; llama-qwen38 left running.
 - Evidence: `~/AI/benchmarks/2026-12-10-ram-helper/GATE.md`.
+
+## 2026-12-10: Ticket 08 Scenario C: larger MoE with experts in RAM, reject
+- Shortlist (HF, 2026-12-10): Ornith-1.5-122B (MIT, qwen35moe, ~10B active) picked over Qwen3.8-Flash-Next (custom licence, experimental architecture, Q4 104 GiB) and older 80–120B MoEs. Pinned `unsloth/Ornith-1.5-122B-GGUF@745bd742` UD-Q4_K_XL: 3 shards sha256-checked against LFS, merged (79.7 GB).
+- Sweep N_CPU_MOE 49→36: tg128 16.3→18.8 t/s; chose 40 (18.6 GB VRAM). Prompt reading was 133 t/s; `-ub 4096` gives 611 t/s.
+- Launcher: profile key `UBATCH_SIZE` (`-b`/`-ub`), and `-b`/`-ub` refused on the command line. 2 new tests + 4 refusal cases; full suite 55 passed.
+- Profile at 128K: 23.6 GB VRAM, GTT +1.2 GB (pinned batch buffer, declared), RSS 60 GB. Smoke 7/7, 117.7K needle correct (231 s). Per step 41.5 s vs Qwen3.8 21.4 s.
+- Quality, 3 runs each: ticket 06 task all pass (257 vs 171 s median), but no missing-command tests and 1 false report. New multi-file task (`help` + `--help`, hidden acceptance test, mutants): both models 26/26 every run; Ornith's tests caught 14/15 mutants vs Qwen3.8's 15/15; 2668 vs 2006 s median.
+- Verdict: reject (not clearly better). The GGUF is deleted and its MANIFEST row marked; the profile moved to the evidence folder. llama-qwen38 restarted.
+- Evidence: `~/AI/benchmarks/2026-12-10-ram-moe/GATE.md`.

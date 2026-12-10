@@ -1,0 +1,5 @@
+opencode_rc=0 wall_s=2672
+npm_test_rc=0
+typecheck_rc=0
+acceptance=26/26
+mutants=4/5 m0_pass=4/6 killed=M1-separator,M2-unsorted,M3-no-self,M5-first-only survived=M4-unknown-exit

@@ -1,0 +1,55 @@
+[
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Reply with one short sentence: what is 2+2?"
+        }
+      ],
+      "max_tokens": 128,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "2+2 equals 4."
+          }
+        }
+      ],
+      "created": 1796917286,
+      "model": "/home/jozsef/AI/models/unsloth/Ornith-1.5-122B-GGUF/Ornith-1.5-122B-UD-Q4_K_XL.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 25,
+        "total_tokens": 33,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-0n8LO2J8kRdvJKBvbqHaeHGIsMbKNlux",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 25,
+        "prompt_ms": 572.499,
+        "prompt_per_token_ms": 22.89996,
+        "prompt_per_second": 43.6681985470717,
+        "predicted_n": 8,
+        "predicted_ms": 410.609,
+        "predicted_per_token_ms": 58.658428571428566,
+        "predicted_per_second": 17.047848439756557
+      }
+    }
+  }
+]

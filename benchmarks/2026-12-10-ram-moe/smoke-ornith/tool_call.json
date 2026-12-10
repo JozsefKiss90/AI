@@ -1,0 +1,85 @@
+[
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Use the tool to get the weather in Paris."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the current weather for a city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "auth": true,
+    "status": 200,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                },
+                "id": "7Y26fhKy2H7OIIQyIStfGP408N4tib1R"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796917295,
+      "model": "/home/jozsef/AI/models/unsloth/Ornith-1.5-122B-GGUF/Ornith-1.5-122B-UD-Q4_K_XL.gguf",
+      "system_fingerprint": "b13070-b40e0def7",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 281,
+        "total_tokens": 307,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-DaZ9SbwKkq6EWw1u5C8LXSwAomQ82fGp",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 281,
+        "prompt_ms": 4573.045,
+        "prompt_per_token_ms": 16.27418149466192,
+        "prompt_per_second": 61.447022716811226,
+        "predicted_n": 26,
+        "predicted_ms": 1398.555,
+        "predicted_per_token_ms": 55.9422,
+        "predicted_per_second": 17.87559302279853
+      }
+    }
+  }
+]

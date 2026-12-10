@@ -1,0 +1,30 @@
+== c-ornith-r1 (ticket 06 task)
+opencode_rc=0 wall_s=257
+npm_test_rc=0
+mutation_rc=1
+== c-ornith-r2 (ticket 06 task)
+opencode_rc=0 wall_s=260
+npm_test_rc=0
+mutation_rc=1
+== c-ornith-r3 (ticket 06 task)
+opencode_rc=0 wall_s=174
+npm_test_rc=0
+mutation_rc=1
+== ornith-b-r1 (multi-file task)
+opencode_rc=0 wall_s=2541
+npm_test_rc=0
+typecheck_rc=0
+acceptance=26/26
+mutants=5/5 m0_pass=17/18 killed=M1-separator,M2-unsorted,M3-no-self,M4-unknown-exit,M5-first-only survived=-
+== ornith-b-r2 (multi-file task)
+opencode_rc=0 wall_s=2672
+npm_test_rc=0
+typecheck_rc=0
+acceptance=26/26
+mutants=4/5 m0_pass=4/6 killed=M1-separator,M2-unsorted,M3-no-self,M5-first-only survived=M4-unknown-exit
+== ornith-b-r3 (multi-file task)
+opencode_rc=0 wall_s=2668
+npm_test_rc=0
+typecheck_rc=0
+acceptance=26/26
+mutants=5/5 m0_pass=9/9 killed=M1-separator,M2-unsorted,M3-no-self,M4-unknown-exit,M5-first-only survived=-

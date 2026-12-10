@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/496219610242/scratchpad/clones-c/ornith-b-r3/agentic-os
+
+
+ Test Files  32 passed | 1 skipped (33)
+      Tests  1436 passed | 3 skipped (1439)
+   Start at  19:22:41
+   Duration  12.89s (tests 73%, import 19%, transform 8%)
+

@@ -1,0 +1,33 @@
+{
+  // Ticket 08 C: the ticket 06 guard (unchanged) plus a local-ornith provider.
+  // Copied by run-one.sh / run-task-b.sh (GUARD=) to the parent of every clone,
+  // so only OpenCode started inside those clones sees it; the default config is
+  // untouched. Same limits as the local-qwen38 entry for a fair comparison.
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "git push*", "effect": "deny" },
+    { "action": "shell", "resource": "git remote*", "effect": "deny" },
+    { "action": "shell", "resource": "sudo*", "effect": "deny" }
+  ],
+  "providers": {
+    "local-ornith": {
+      "name": "Local llama.cpp (local-ornith profile)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8085/v1",
+        "apiKey": "{file:~/.config/llama/api-key}"
+      },
+      "models": {
+        "ornith-122b": {
+          "name": "Ornith-1.5-122B, experts in RAM (local)",
+          "modelID": "local-ornith",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 131072, "output": 16384 }
+        }
+      }
+    }
+  }
+}

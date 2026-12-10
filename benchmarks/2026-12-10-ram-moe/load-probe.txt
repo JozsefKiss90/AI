@@ -1,0 +1,1 @@
+vram_before=1170 vram_loaded=24804 delta=23634 gtt_growth=1218 rss_mib=59971

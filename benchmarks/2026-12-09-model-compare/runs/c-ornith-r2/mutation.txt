@@ -1,0 +1,50 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/496219610242/scratchpad/clones-c6/c-ornith-r2/agentic-os
+
+ ❯ tests/cli.test.ts (2 tests | 1 failed) 5ms
+   ❯ runCli with an unknown command (2)
+     × lists the known commands in alphabetical order 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cli.test.ts > runCli with an unknown command > lists the known commands in alphabetical order
+AssertionError: expected [ 'generate', 'lint', …(8) ] to deeply equal [ 'export-schemas', …(9) ]
+
+- Expected
++ Received
+
+  [
+-   "export-schemas",
+-   "export-state",
+    "generate",
+    "lint",
+-   "normalise",
+-   "presence",
++   "sync-matrix",
+    "promote",
+-   "prune",
+    "retire",
+-   "sync-matrix",
++   "presence",
++   "normalise",
++   "prune",
++   "export-state",
++   "export-schemas",
+  ]
+
+ ❯ tests/cli.test.ts:26:22
+     24|
+     25|     const commands = commandList(result.stderr);
+     26|     expect(commands).toEqual([...commands].sort());
+       |                      ^
+     27|     expect(commands).toEqual([
+     28|       'export-schemas',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  17:07:36
+   Duration  217ms (import 72%, transform 23%, tests 3%, worker 2%)
+
