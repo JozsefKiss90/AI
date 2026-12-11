@@ -76,7 +76,7 @@ Ticket 08 Scenario D measured meaning-based search over agentic-os with an embed
 
 ## 1e. 256K context on Qwen3.8 (tested, not in use)
 
-Ticket 08 Scenario E measured Qwen3.8 at its full 262,144-token context. **KV cache in system RAM (`KV_IN_RAM=1`): rejected.** Attention then runs on the CPU, and an AFK agent step takes 88 s instead of 22 s. **8-bit KV on the GPU (`KV_CACHE=q8_0`) works:** 25.3 GiB (25,902 MiB) peak VRAM whole-card, the same per-step time as today's 128K f16, and it found a needle at 251.7K tokens. It is not adopted: `local-qwen38` stays at 128K f16 until someone decides to switch. Evidence: `benchmarks/2026-12-11-ram-kv/GATE.md`.
+Ticket 08 Scenario E measured Qwen3.8 at its full 262,144-token context. **KV cache in system RAM (`KV_IN_RAM=1`): rejected.** Attention then runs on the CPU, and an AFK agent step takes 88 s instead of 22 s. **8-bit KV on the GPU (`KV_CACHE=q8_0`) works:** 25.3 GiB (25,902 MiB) peak VRAM whole-card, the same per-step time as today's 128K f16, and it found a needle at 251.7K tokens. It is not adopted: `local-qwen38` stays at 128K f16. The switch, its trigger and the checks before it are in ticket 09 (`.scratch/local-model-setup/issues/09-qwen38-256k.md`). Evidence: `benchmarks/2026-12-11-ram-kv/GATE.md`.
 
 - To try it: `~/AI/tools/llama-launch.sh ~/AI/benchmarks/2026-12-11-ram-kv/profile-qwen38-256k-q8.env` (port 8086; stop `llama-qwen38` first).
 - To adopt it: in `profiles/local-qwen38.env` set `CTX_SIZE=262144`, `KV_CACHE=q8_0` and `KV_BYTES_PER_TOKEN=34816`. Raise `GTT_GROWTH_LIMIT_MIB` only after checking what pinned ~1 GiB of GTT during the 251.7K prompt. Update the OpenCode model's context limit and `TESTED_LIMITS`. To roll back, restore the three keys.
