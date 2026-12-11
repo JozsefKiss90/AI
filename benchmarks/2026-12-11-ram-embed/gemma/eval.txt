@@ -1,0 +1,2 @@
+embed: hit@5 9/10  median query 0.042 s
+bm25: hit@5 8/10  median query 0.002 s

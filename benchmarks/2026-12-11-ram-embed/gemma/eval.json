@@ -1,0 +1,317 @@
+{
+ "embed": {
+  "hits": 9,
+  "n": 10,
+  "k": 5,
+  "per_question": [
+   {
+    "q": "How does a command make sure writing several files is all-or-nothing, and put things back if a rename fails halfway?",
+    "answers": [
+     "engine/core/write-files.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/core/write-files.ts",
+     "tests/write-files.test.ts",
+     "engine/commands/sync-matrix.ts",
+     "engine/commands/prune.ts",
+     "docs/plans/2026-12-02-review-and-complexity.md"
+    ],
+    "seconds": 0.0525
+   },
+   {
+    "q": "What stops environment variables set by a git hook from pointing git at the wrong repository?",
+    "answers": [
+     "engine/core/git.ts"
+    ],
+    "rank": 2,
+    "top": [
+     "tests/git-environment.test.ts",
+     "engine/core/git.ts",
+     "tests/fixture-roadmap.ts",
+     "tests/pre-commit.test.ts",
+     "vault/tools/git-hooks.md"
+    ],
+    "seconds": 0.041
+   },
+   {
+    "q": "When does the web app rebuild its in-memory data instead of answering from memory?",
+    "answers": [
+     "engine/read/cache.ts"
+    ],
+    "rank": 2,
+    "top": [
+     "engine/read/index.ts",
+     "engine/read/cache.ts",
+     "vault/tools/basic-memory.md",
+     "app/api/summary/route.ts",
+     "engine/routes/answer.ts"
+    ],
+    "seconds": 0.0422
+   },
+   {
+    "q": "How are quoted cells that contain line breaks handled when reading the tool spreadsheet?",
+    "answers": [
+     "engine/read/csv.ts"
+    ],
+    "rank": 2,
+    "top": [
+     "tests/matrix-read.test.ts",
+     "engine/read/csv.ts",
+     "engine/read/matrix.ts",
+     "engine/read/tool-state.ts",
+     "engine/note/text.ts"
+    ],
+    "seconds": 0.0409
+   },
+   {
+    "q": "Which command deletes notes that dropped out of the matrix, and what keeps a note from being deleted?",
+    "answers": [
+     "engine/commands/prune.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/prune.ts",
+     "tests/prune.test.ts",
+     "README.md",
+     "engine/commands/generate.ts",
+     "vault/tools/delete-dead-code.md"
+    ],
+    "seconds": 0.0413
+   },
+   {
+    "q": "How do I mark a tool as no longer used, giving a reason and what replaces it?",
+    "answers": [
+     "engine/commands/retire.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/retire.ts",
+     "vault/tools/delete-dead-code.md",
+     "README.md",
+     "vault/tools/posttooluse-hook.md",
+     "engine/commands/lint.ts"
+    ],
+    "seconds": 0.0467
+   },
+   {
+    "q": "How are YAML header keys changed without reformatting the rest of the note?",
+    "answers": [
+     "engine/translate/frontmatter-splice.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/translate/frontmatter-splice.ts",
+     "engine/translate/normal-form.ts",
+     "engine/read/note.ts",
+     "tests/frontmatter-splice.property.test.ts",
+     "engine/note/text.ts"
+    ],
+    "seconds": 0.0421
+   },
+   {
+    "q": "What checks that the history of tool status changes was only appended to and never rewritten?",
+    "answers": [
+     "engine/commands/lint-moves.ts"
+    ],
+    "rank": null,
+    "top": [
+     "engine/schema/tool-state.ts",
+     "engine/note/holds-state.ts",
+     "engine/schema/tool-note-status.ts",
+     "engine/note/tool-state.ts",
+     "README.md"
+    ],
+    "seconds": 0.0425
+   },
+   {
+    "q": "How is the matrix copied in from the roadmap repository, and why is a checkout with uncommitted changes refused?",
+    "answers": [
+     "engine/commands/sync-matrix.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/sync-matrix.ts",
+     "tests/fixture-roadmap.ts",
+     "tests/lint-roadmap.test.ts",
+     "tests/sync-matrix.test.ts",
+     "engine/commands/lint-roadmap.ts"
+    ],
+    "seconds": 0.0419
+   },
+   {
+    "q": "Where can a test point the code at a different list of partners?",
+    "answers": [
+     "engine/read/partners.ts"
+    ],
+    "rank": 2,
+    "top": [
+     "engine/schema/partners.ts",
+     "engine/read/partners.ts",
+     "tests/promote.test.ts",
+     "tests/generate.test.ts",
+     "tests/export-state.test.ts"
+    ],
+    "seconds": 0.0416
+   }
+  ]
+ },
+ "bm25": {
+  "hits": 8,
+  "n": 10,
+  "k": 5,
+  "per_question": [
+   {
+    "q": "How does a command make sure writing several files is all-or-nothing, and put things back if a rename fails halfway?",
+    "answers": [
+     "engine/core/write-files.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/core/write-files.ts",
+     "tests/write-files.test.ts",
+     "tests/sync-matrix.test.ts",
+     "engine/commands/normalise.ts",
+     "README.md"
+    ],
+    "seconds": 0.0041
+   },
+   {
+    "q": "What stops environment variables set by a git hook from pointing git at the wrong repository?",
+    "answers": [
+     "engine/core/git.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/core/git.ts",
+     "tests/pre-commit.test.ts",
+     "tests/git-environment.test.ts",
+     "README.md",
+     "tests/fixture-roadmap.ts"
+    ],
+    "seconds": 0.0022
+   },
+   {
+    "q": "When does the web app rebuild its in-memory data instead of answering from memory?",
+    "answers": [
+     "engine/read/cache.ts"
+    ],
+    "rank": null,
+    "top": [
+     "engine/read/tool-state.ts",
+     "engine/read/vault-notes.ts",
+     "README.md",
+     "engine/note/links.ts",
+     "engine/translate/normal-form.ts"
+    ],
+    "seconds": 0.0017
+   },
+   {
+    "q": "How are quoted cells that contain line breaks handled when reading the tool spreadsheet?",
+    "answers": [
+     "engine/read/csv.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/read/csv.ts",
+     "tests/matrix-read.test.ts",
+     "README.md",
+     "engine/translate/pipeline.ts",
+     "engine/read/matrix.ts"
+    ],
+    "seconds": 0.0016
+   },
+   {
+    "q": "Which command deletes notes that dropped out of the matrix, and what keeps a note from being deleted?",
+    "answers": [
+     "engine/commands/prune.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/prune.ts",
+     "README.md",
+     "engine/commands/generate.ts",
+     "tests/prune.test.ts",
+     "engine/commands/sync-matrix.ts"
+    ],
+    "seconds": 0.0019
+   },
+   {
+    "q": "How do I mark a tool as no longer used, giving a reason and what replaces it?",
+    "answers": [
+     "engine/commands/retire.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/retire.ts",
+     "docs/plans/2026-12-02-review-and-complexity.md",
+     "README.md",
+     "vault/tools/markitdown.md",
+     "engine/core/git.ts"
+    ],
+    "seconds": 0.0019
+   },
+   {
+    "q": "How are YAML header keys changed without reformatting the rest of the note?",
+    "answers": [
+     "engine/translate/frontmatter-splice.ts"
+    ],
+    "rank": 5,
+    "top": [
+     "tests/frontmatter-splice.property.test.ts",
+     "engine/schema/normal-form.ts",
+     "engine/read/note.ts",
+     "engine/commands/generate.ts",
+     "engine/translate/frontmatter-splice.ts"
+    ],
+    "seconds": 0.0012
+   },
+   {
+    "q": "What checks that the history of tool status changes was only appended to and never rewritten?",
+    "answers": [
+     "engine/commands/lint-moves.ts"
+    ],
+    "rank": null,
+    "top": [
+     "README.md",
+     "tests/lint-moves.test.ts",
+     "engine/core/command-result.ts",
+     "docs/plans/2026-12-02-review-and-complexity.md",
+     "engine/note/links.ts"
+    ],
+    "seconds": 0.0017
+   },
+   {
+    "q": "How is the matrix copied in from the roadmap repository, and why is a checkout with uncommitted changes refused?",
+    "answers": [
+     "engine/commands/sync-matrix.ts"
+    ],
+    "rank": 2,
+    "top": [
+     "tests/sync-matrix.test.ts",
+     "engine/commands/sync-matrix.ts",
+     "engine/commands/lint-roadmap.ts",
+     "engine/commands/lint.ts",
+     "engine/read/tool-state.ts"
+    ],
+    "seconds": 0.0018
+   },
+   {
+    "q": "Where can a test point the code at a different list of partners?",
+    "answers": [
+     "engine/read/partners.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/read/partners.ts",
+     "engine/read/vault.ts",
+     "tests/promote.test.ts",
+     "tests/round-trip.property.test.ts",
+     "docs/adr/0001-one-parse-configuration-serves-lint-rendering-and-serialising.md"
+    ],
+    "seconds": 0.0014
+   }
+  ]
+ },
+ "preset": "gemma"
+}

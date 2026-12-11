@@ -8,7 +8,7 @@ Machine: Ryzen 9 9950X (16C/32T), 123 GiB usable RAM (dual-channel DDR5, speed n
 
 **Blocked by:** none (07 done; the host-RAM prompt cache shipped in b38308e)
 
-**Status:** in progress (A, B, C done 2026-12-10; D, E open)
+**Status:** in progress (A, B, C done 2026-12-10; D done 2026-12-11; E open)
 
 ## Why
 - At rest, programs use ~11 GiB and the file cache ~47 GiB; ~112 GiB is available.
@@ -59,13 +59,13 @@ Use case: higher-quality model for AFK runs, where 3x slower is fine if results 
 - [x] Quality: ticket 06 task 3x vs Qwen3.8's 3 runs (fix, test strength, report accuracy), and one harder multi-file task on both, because ticket 06 doesn't separate strong models. Both 26/26 acceptance on the multi-file task; Ornith's tests and reports slightly weaker.
 - [x] Verdict: adopt as an AFK profile only if quality is clearly better than Qwen3.8; otherwise delete the GGUF and record the result. Rejected; GGUF deleted, profile kept as evidence.
 
-## Scenario D: CPU embedding model for code search (stretch)
+## Scenario D: CPU embedding model for code search (stretch): done, REJECT, no follow-up ticket (`benchmarks/2026-12-11-ram-embed/GATE.md`)
 Use case: meaning-based search over `~/AI` and agentic-os for OpenCode, without touching the GPU.
-- [ ] Pick a small open embedding model with GGUF and llama.cpp support; serve with `--embedding` on CPU, port 8084.
-- [ ] Index time and RSS for agentic-os; query latency.
-- [ ] Find how OpenCode can consume it (MCP server or plugin); check docs via Context7 first.
-- [ ] Retrieval check: 10 hand-written questions about agentic-os with known answer files; hit@5.
-- [ ] Verdict, and whether it's worth a follow-up ticket for the OpenCode integration.
+- [x] Pick a small open embedding model with GGUF and llama.cpp support; serve with `--embedding` on CPU, port 8084. Picked EmbeddingGemma 2 Q8_0 (Apache-2.0, MTEB-Code 78.7, 296 MiB); runner-up Qwen3-Embedding-0.6B measured too.
+- [x] Index time and RSS for agentic-os; query latency. Gemma: 1,784 chunks in 193 s, peak RSS 822 MiB, no VRAM/GTT, query 42 ms (Qwen: 300 s, 1,854 MiB, 70 ms).
+- [x] Find how OpenCode can consume it (MCP server or plugin); check docs via Context7 first. Local MCP server (`mcp.servers.<name>`, `type: local`) or a plugin tool (`plugins`, `ctx.tool.transform`); neither built.
+- [x] Retrieval check: 10 hand-written questions about agentic-os with known answer files; hit@5. Gemma 9/10, Qwen 7/10, BM25 baseline on the same chunks 8/10 (rank 1: 5, 5, 6).
+- [x] Verdict, and whether it's worth a follow-up ticket for the OpenCode integration. Reject: one question better than keyword search is not worth a service + plugin; no follow-up ticket. Qwen GGUF deleted, Gemma GGUF kept for later (MANIFEST), profiles moved to the evidence folder, `tools/code-search.py` kept.
 
 ## Scenario E: KV cache in RAM for 256K (expected reject, measure once)
 - [ ] Qwen3.8 with `--no-kv-offload` at 262144: llama-bench tg128 and a short live request, vs 8-bit KV on GPU (`-ctk q8_0 -ctv q8_0`, needs the launcher to honour `KV_CACHE`).

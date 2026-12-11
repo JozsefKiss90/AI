@@ -1,0 +1,12 @@
+[
+ {"q": "How does a command make sure writing several files is all-or-nothing, and put things back if a rename fails halfway?", "answers": ["engine/core/write-files.ts"]},
+ {"q": "What stops environment variables set by a git hook from pointing git at the wrong repository?", "answers": ["engine/core/git.ts"]},
+ {"q": "When does the web app rebuild its in-memory data instead of answering from memory?", "answers": ["engine/read/cache.ts"]},
+ {"q": "How are quoted cells that contain line breaks handled when reading the tool spreadsheet?", "answers": ["engine/read/csv.ts"]},
+ {"q": "Which command deletes notes that dropped out of the matrix, and what keeps a note from being deleted?", "answers": ["engine/commands/prune.ts"]},
+ {"q": "How do I mark a tool as no longer used, giving a reason and what replaces it?", "answers": ["engine/commands/retire.ts"]},
+ {"q": "How are YAML header keys changed without reformatting the rest of the note?", "answers": ["engine/translate/frontmatter-splice.ts"]},
+ {"q": "What checks that the history of tool status changes was only appended to and never rewritten?", "answers": ["engine/commands/lint-moves.ts"]},
+ {"q": "How is the matrix copied in from the roadmap repository, and why is a checkout with uncommitted changes refused?", "answers": ["engine/commands/sync-matrix.ts"]},
+ {"q": "Where can a test point the code at a different list of partners?", "answers": ["engine/read/partners.ts"]}
+]

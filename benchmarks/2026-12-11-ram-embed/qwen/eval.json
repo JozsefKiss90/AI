@@ -1,0 +1,317 @@
+{
+ "embed": {
+  "hits": 7,
+  "n": 10,
+  "k": 5,
+  "per_question": [
+   {
+    "q": "How does a command make sure writing several files is all-or-nothing, and put things back if a rename fails halfway?",
+    "answers": [
+     "engine/core/write-files.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/core/write-files.ts",
+     "tests/write-files.test.ts",
+     "tests/sync-matrix.test.ts",
+     "engine/commands/normalise.ts",
+     ".archify/code-analysis-20261202-180952/analysis/findings.json"
+    ],
+    "seconds": 0.0736
+   },
+   {
+    "q": "What stops environment variables set by a git hook from pointing git at the wrong repository?",
+    "answers": [
+     "engine/core/git.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/core/git.ts",
+     "tests/git-environment.test.ts",
+     "vault/tools/git-hooks.md",
+     "tests/pre-commit.test.ts",
+     "tests/fixture-roadmap.ts"
+    ],
+    "seconds": 0.069
+   },
+   {
+    "q": "When does the web app rebuild its in-memory data instead of answering from memory?",
+    "answers": [
+     "engine/read/cache.ts"
+    ],
+    "rank": null,
+    "top": [
+     "vault/tools/sqlite-session-database.md",
+     "vault/tools/hermes-rag-refresh.md",
+     "vault/tools/basic-memory.md",
+     "vault/tools/duckdb.md",
+     "vault/tools/ontology-rag-refresh.md"
+    ],
+    "seconds": 0.0695
+   },
+   {
+    "q": "How are quoted cells that contain line breaks handled when reading the tool spreadsheet?",
+    "answers": [
+     "engine/read/csv.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/read/csv.ts",
+     "tests/matrix-read.test.ts",
+     "engine/read/matrix.ts",
+     "engine/read/tool-state.ts",
+     "docs/plans/2026-12-02-review-and-complexity.md"
+    ],
+    "seconds": 0.0684
+   },
+   {
+    "q": "Which command deletes notes that dropped out of the matrix, and what keeps a note from being deleted?",
+    "answers": [
+     "engine/commands/prune.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/prune.ts",
+     "tests/prune.test.ts",
+     "tests/generate.test.ts",
+     ".archify/code-analysis-20261202-180952/analysis/findings.json",
+     "engine/note/place-notes.ts"
+    ],
+    "seconds": 0.0704
+   },
+   {
+    "q": "How do I mark a tool as no longer used, giving a reason and what replaces it?",
+    "answers": [
+     "engine/commands/retire.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/retire.ts",
+     "engine/schema/json/tool-note.schema.json",
+     "README.md",
+     "engine/schema/json/tool-state.schema.json",
+     "engine/note/tool-note.ts"
+    ],
+    "seconds": 0.0779
+   },
+   {
+    "q": "How are YAML header keys changed without reformatting the rest of the note?",
+    "answers": [
+     "engine/translate/frontmatter-splice.ts"
+    ],
+    "rank": null,
+    "top": [
+     "vault/tools/yaml-frontmatter.md",
+     "vault/tools/yaml.md",
+     "tests/generate.test.ts",
+     "engine/translate/normal-form.ts",
+     "engine/read/note.ts"
+    ],
+    "seconds": 0.0694
+   },
+   {
+    "q": "What checks that the history of tool status changes was only appended to and never rewritten?",
+    "answers": [
+     "engine/commands/lint-moves.ts"
+    ],
+    "rank": null,
+    "top": [
+     "engine/schema/json/tool-state.schema.json",
+     "engine/schema/tool-state.ts",
+     "engine/commands/lint-roadmap.ts",
+     "engine/note/tool-state.ts",
+     "engine/read/tool-state.ts"
+    ],
+    "seconds": 0.0712
+   },
+   {
+    "q": "How is the matrix copied in from the roadmap repository, and why is a checkout with uncommitted changes refused?",
+    "answers": [
+     "engine/commands/sync-matrix.ts"
+    ],
+    "rank": 2,
+    "top": [
+     "tests/sync-matrix.test.ts",
+     "engine/commands/sync-matrix.ts",
+     "tests/lint-roadmap.test.ts",
+     "engine/commands/lint-roadmap.ts",
+     "tests/fixture-roadmap.ts"
+    ],
+    "seconds": 0.0713
+   },
+   {
+    "q": "Where can a test point the code at a different list of partners?",
+    "answers": [
+     "engine/read/partners.ts"
+    ],
+    "rank": 3,
+    "top": [
+     "engine/schema/partners.json",
+     "engine/schema/partners.ts",
+     "engine/read/partners.ts",
+     "vault/tools/approvaltests.md",
+     "matrix-snapshot/overlaps.json"
+    ],
+    "seconds": 0.0684
+   }
+  ]
+ },
+ "bm25": {
+  "hits": 8,
+  "n": 10,
+  "k": 5,
+  "per_question": [
+   {
+    "q": "How does a command make sure writing several files is all-or-nothing, and put things back if a rename fails halfway?",
+    "answers": [
+     "engine/core/write-files.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/core/write-files.ts",
+     "tests/write-files.test.ts",
+     "tests/sync-matrix.test.ts",
+     "engine/commands/normalise.ts",
+     "README.md"
+    ],
+    "seconds": 0.0039
+   },
+   {
+    "q": "What stops environment variables set by a git hook from pointing git at the wrong repository?",
+    "answers": [
+     "engine/core/git.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/core/git.ts",
+     "tests/pre-commit.test.ts",
+     "tests/git-environment.test.ts",
+     "README.md",
+     "tests/fixture-roadmap.ts"
+    ],
+    "seconds": 0.0022
+   },
+   {
+    "q": "When does the web app rebuild its in-memory data instead of answering from memory?",
+    "answers": [
+     "engine/read/cache.ts"
+    ],
+    "rank": null,
+    "top": [
+     "engine/read/tool-state.ts",
+     "engine/read/vault-notes.ts",
+     "README.md",
+     "engine/note/links.ts",
+     "engine/translate/normal-form.ts"
+    ],
+    "seconds": 0.0016
+   },
+   {
+    "q": "How are quoted cells that contain line breaks handled when reading the tool spreadsheet?",
+    "answers": [
+     "engine/read/csv.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/read/csv.ts",
+     "tests/matrix-read.test.ts",
+     "README.md",
+     "engine/translate/pipeline.ts",
+     "engine/read/matrix.ts"
+    ],
+    "seconds": 0.0016
+   },
+   {
+    "q": "Which command deletes notes that dropped out of the matrix, and what keeps a note from being deleted?",
+    "answers": [
+     "engine/commands/prune.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/prune.ts",
+     "README.md",
+     "engine/commands/generate.ts",
+     "tests/prune.test.ts",
+     "engine/commands/sync-matrix.ts"
+    ],
+    "seconds": 0.002
+   },
+   {
+    "q": "How do I mark a tool as no longer used, giving a reason and what replaces it?",
+    "answers": [
+     "engine/commands/retire.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/commands/retire.ts",
+     "docs/plans/2026-12-02-review-and-complexity.md",
+     "README.md",
+     "vault/tools/markitdown.md",
+     "engine/core/git.ts"
+    ],
+    "seconds": 0.0019
+   },
+   {
+    "q": "How are YAML header keys changed without reformatting the rest of the note?",
+    "answers": [
+     "engine/translate/frontmatter-splice.ts"
+    ],
+    "rank": 5,
+    "top": [
+     "tests/frontmatter-splice.property.test.ts",
+     "engine/schema/normal-form.ts",
+     "engine/read/note.ts",
+     "engine/commands/generate.ts",
+     "engine/translate/frontmatter-splice.ts"
+    ],
+    "seconds": 0.0012
+   },
+   {
+    "q": "What checks that the history of tool status changes was only appended to and never rewritten?",
+    "answers": [
+     "engine/commands/lint-moves.ts"
+    ],
+    "rank": null,
+    "top": [
+     "README.md",
+     "tests/lint-moves.test.ts",
+     "engine/core/command-result.ts",
+     "docs/plans/2026-12-02-review-and-complexity.md",
+     "engine/note/links.ts"
+    ],
+    "seconds": 0.0018
+   },
+   {
+    "q": "How is the matrix copied in from the roadmap repository, and why is a checkout with uncommitted changes refused?",
+    "answers": [
+     "engine/commands/sync-matrix.ts"
+    ],
+    "rank": 2,
+    "top": [
+     "tests/sync-matrix.test.ts",
+     "engine/commands/sync-matrix.ts",
+     "engine/commands/lint-roadmap.ts",
+     "engine/commands/lint.ts",
+     "engine/read/tool-state.ts"
+    ],
+    "seconds": 0.0018
+   },
+   {
+    "q": "Where can a test point the code at a different list of partners?",
+    "answers": [
+     "engine/read/partners.ts"
+    ],
+    "rank": 1,
+    "top": [
+     "engine/read/partners.ts",
+     "engine/read/vault.ts",
+     "tests/promote.test.ts",
+     "tests/round-trip.property.test.ts",
+     "docs/adr/0001-one-parse-configuration-serves-lint-rendering-and-serialising.md"
+    ],
+    "seconds": 0.0014
+   }
+  ]
+ },
+ "preset": "qwen"
+}

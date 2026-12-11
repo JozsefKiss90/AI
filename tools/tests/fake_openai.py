@@ -4,7 +4,9 @@ Behaves correctly by default. Each `faults` flag makes it misbehave in one
 specific way, so the tests can show that each smoke check FAILS when it should.
 """
 import json
+import re
 import threading
+import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 KEY = "test-key"
@@ -27,6 +29,16 @@ FAULTS = {
 }
 
 COUNT = "1 2 3 4 5 6 7 8 9 10"
+EMBED_DIM = 256
+
+
+def _bag_of_words(text):
+    """Unit-length hashed word counts: texts that share words point the same way."""
+    vec = [0.0] * EMBED_DIM
+    for w in re.findall(r"[a-z0-9]+", text.lower()):
+        vec[zlib.crc32(w.encode()) % EMBED_DIM] += 1.0
+    norm = sum(x * x for x in vec) ** 0.5 or 1.0
+    return [x / norm for x in vec]
 
 
 class FakeServer:
@@ -37,6 +49,7 @@ class FakeServer:
         self.faults = set(faults)
         self.ctx = ctx
         self.dead = False
+        self.embed_requests = 0
         # Prompt-cache model (tokens = words): one slot holds the last sequence;
         # on a switch the old slot moves to a host cache capped at cache_tokens.
         self.cache_tokens = cache_tokens
@@ -80,6 +93,19 @@ class FakeServer:
                 if self.path == "/tokenize":
                     req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                     return self._json(200, {"tokens": list(range(len(req["content"].split())))})
+                if self.path == "/v1/embeddings":
+                    req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                    if self.headers.get("Authorization", "") != f"Bearer {KEY}":
+                        return self._json(401, {"error": {"code": 401, "message": "Invalid API Key"}})
+                    inputs = req["input"] if isinstance(req["input"], list) else [req["input"]]
+                    fake.embed_requests += 1
+                    if any(len(t.split()) > fake.ctx for t in inputs):
+                        # llama-server refuses an input larger than its batch; it never truncates.
+                        return self._json(500, {"error": {"code": 500, "message":
+                                                          "input is too large to process. increase the physical batch size"}})
+                    data = [{"object": "embedding", "index": i, "embedding": _bag_of_words(t)}
+                            for i, t in enumerate(inputs)]
+                    return self._json(200, {"object": "list", "data": data})
                 if self.path != "/v1/chat/completions":
                     return self._json(404, {"error": {"message": "not found"}})
                 req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))

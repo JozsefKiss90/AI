@@ -110,3 +110,11 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - Quality, 3 runs each: ticket 06 task all pass (257 vs 171 s median), but no missing-command tests and 1 false report. New multi-file task (`help` + `--help`, hidden acceptance test, mutants): both models 26/26 every run; Ornith's tests caught 14/15 mutants vs Qwen3.8's 15/15; 2668 vs 2006 s median.
 - Verdict: reject (not clearly better). The GGUF is deleted and its MANIFEST row marked; the profile moved to the evidence folder. llama-qwen38 restarted.
 - Evidence: `~/AI/benchmarks/2026-12-10-ram-moe/GATE.md`.
+
+## 2026-12-11: Ticket 08 Scenario D: CPU embedding model for code search, reject
+- New tool `tools/code-search.py` (index git-tracked text files in 60-line / 6,000-char windows, skip files > 256 KiB, cosine search, BM25 baseline, hit@k eval); 5 tests against the fake server, which gains `/v1/embeddings`.
+- Candidates (HF, 2026-12-11): EmbeddingGemma 2 Q8_0 (`ggml-org/embeddinggemma-2-GGUF@6ea3e3a3`, Apache-2.0) and Qwen3-Embedding-0.6B Q8_0 (`Qwen/Qwen3-Embedding-0.6B-GGUF@370f27d7`, Apache-2.0); sha256 matched LFS.
+- agentic-os @ 533a25c, 1,784 chunks, CPU only on port 8084: Gemma 193 s, peak RSS 822 MiB, query 42 ms; Qwen 300 s, 1,854 MiB, 70 ms. No VRAM or GTT use.
+- 10 questions, hit@5: Gemma 9/10, Qwen 7/10, BM25 8/10 (first place 5, 5, 6).
+- OpenCode could use it through a local MCP server or a plugin tool (Context7); neither built. Verdict: reject, no follow-up ticket. Qwen GGUF deleted, Gemma GGUF kept for later (MANIFEST), profiles moved to the evidence folder. No service started or stopped besides the benchmark's own server.
+- Evidence: `~/AI/benchmarks/2026-12-11-ram-embed/GATE.md`.

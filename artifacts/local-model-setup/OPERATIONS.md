@@ -66,6 +66,14 @@ systemctl --user stop llama-coder-hybrid
 - The unit is not installed. Install it like the others (§6.2) from `~/AI/systemd/llama-coder-hybrid.service`. Start order matters: the helper fits only in what Qwen3.8 leaves, and Qwen3.8 does not fit if the helper loaded first.
 - To route OpenCode agents to it, add a provider for port 8082 and `"agents": { "title": { "model": "<provider>/<model>" } }` in a project or test config, as in `benchmarks/2026-12-10-ram-helper/opencode-routed.jsonc`. Leave the default config alone.
 
+## 1d. Code search with a CPU embedding model (tested, not in use)
+
+Ticket 08 Scenario D measured meaning-based search over agentic-os with an embedding model on the CPU. **Verdict: not worth running**: EmbeddingGemma 2 found the answer file for 9 of 10 questions, a plain BM25 keyword search 8 of 10, so it adds little over the grep the agent already uses. Nothing is installed or running. Evidence: `benchmarks/2026-12-11-ram-embed/GATE.md`.
+
+- Cost if started: port 8084, no VRAM, peak RSS 822 MiB, a full index of agentic-os in ~3 min.
+- To repeat the check: `~/AI/benchmarks/2026-12-11-ram-embed/run-embed.sh gemma` (starts and stops its own server; the GGUF is kept, see MANIFEST).
+- By hand: `~/AI/tools/llama-launch.sh ~/AI/benchmarks/2026-12-11-ram-embed/profile-local-embed-gemma.env --embedding`, then `~/AI/tools/code-search.py --api-key-file ~/.config/llama/api-key --preset gemma index --repo <repo> --out <index.json>` and `… query --index <index.json> "question"`.
+
 ## 2. Everyday commands
 
 ```bash
