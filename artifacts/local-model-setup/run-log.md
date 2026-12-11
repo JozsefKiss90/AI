@@ -144,3 +144,7 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - Removed `profiles/local-coder-hybrid.env`, `profiles/local-qwen3-8b-cpu.env` and `systemd/llama-coder-hybrid.service` (copies in `benchmarks/2026-12-10-ram-helper/`), and deleted `models/Qwen/Qwen3-8B-GGUF/` (4.7 GiB; MANIFEST row marked). The unit was not installed and nothing was running.
 - OPERATIONS §1c now says how to restore the helper from the evidence folder.
 - Ticket 08 closed; follow-up ticket 09.
+
+## 2026-12-11: Ticket 10 opened (Magnitude engine, one-off evaluation)
+- Read `github.com/magnitudedev/magnitude` (Apache-2.0, 0.3.26): a separate Rust/Vulkan engine with MoE experts streamed across VRAM, RAM and SSD, per-GPU kernel tuning and speculative-decoding drafters. Its device selection prefers a discrete GPU over an iGPU listed first. It runs `qwen35`; `qwen3moe` support is unclear.
+- It conflicts with the setup's rules: it updates itself, shrinks the context or quant to fit, manages its own memory outside the launcher and health checks, and needs no key from localhost. Ticket 10 measures it pinned and isolated: Qwen3.8 per step with a drafter (vs 21.4 s), and Ornith-122B with experts in RAM (vs Scenario C's 41.5 s). Gate and uninstall steps are in the ticket.
