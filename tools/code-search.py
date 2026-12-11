@@ -13,6 +13,7 @@ import json
 import math
 import os
 import re
+import statistics
 import subprocess
 import time
 import urllib.error
@@ -36,24 +37,26 @@ class EmbedError(RuntimeError):
 
 
 class Embedder:
-    def __init__(self, base_url, key, batch=16):
+    def __init__(self, base_url, key, batch=16, timeout=600):
         self.base_url = base_url.rstrip("/")
         self.key = key
         self.batch = batch
+        self.timeout = timeout
 
     def embed(self, texts):
         """One vector per text, in order."""
         out = []
         for i in range(0, len(texts), self.batch):
+            batch = texts[i:i + self.batch]
             req = urllib.request.Request(
                 self.base_url + "/v1/embeddings",
-                data=json.dumps({"input": texts[i:i + self.batch]}).encode(),
+                data=json.dumps({"input": batch}).encode(),
                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.key}"})
             try:
-                with urllib.request.urlopen(req) as r:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
                     data = json.load(r)["data"]
             except urllib.error.HTTPError as e:
-                raise EmbedError(f"embedding inputs {i}..{i + self.batch - 1}: HTTP {e.code}: "
+                raise EmbedError(f"embedding inputs {i}..{i + len(batch) - 1}: HTTP {e.code}: "
                                  f"{e.read().decode(errors='replace')[:300]}") from e
             out.extend(d["embedding"] for d in sorted(data, key=lambda d: d["index"]))
         return out
@@ -86,6 +89,8 @@ def chunks_of(lines, max_lines, overlap, max_chars):
     """(start, end, text) windows, lines 1-based inclusive: at most max_lines lines and
     max_chars characters, overlapping by up to `overlap` lines (at most half a window).
     A line longer than max_chars is cut into pieces of its own, each spanning that line."""
+    if max_lines < 1 or max_chars < 1 or overlap < 0:
+        raise ValueError("need max_lines >= 1, max_chars >= 1 and overlap >= 0")
     i, n = 0, len(lines)
     while i < n:
         if len(lines[i]) > max_chars:
@@ -106,9 +111,12 @@ def chunks_of(lines, max_lines, overlap, max_chars):
 def build_index(root, embedder, max_lines=60, overlap=10, doc_format="{path}\n{text}",
                 max_chars=6000, max_file_bytes=262144):
     """Embed every tracked text file; files over max_file_bytes (generated reports,
-    lock files) are left out and listed in Index.skipped."""
+    lock files) are left out and listed in Index.skipped. A tracked file missing from
+    the working tree (deleted, not yet staged) is passed over."""
     chunks, skipped = [], []
     for rel in tracked_text_files(root):
+        if not os.path.isfile(os.path.join(root, rel)):
+            continue
         size = os.path.getsize(os.path.join(root, rel))
         if size > max_file_bytes:
             skipped.append({"path": rel, "bytes": size})
@@ -202,7 +210,6 @@ def evaluate(index, embedder, questions, k=5, query_format="{query}"):
 
 def _load_cache_bench():
     import importlib.util
-    import os
     spec = importlib.util.spec_from_file_location(
         "cache_bench", os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache-bench.py"))
     mod = importlib.util.module_from_spec(spec)
@@ -225,7 +232,7 @@ def main(argv=None):
     ix.add_argument("--max-chars", type=int, default=6000)
     ix.add_argument("--max-file-bytes", type=int, default=262144)
     ix.add_argument("--batch", type=int, default=16)
-    ix.add_argument("--pid", type=int, help="llama-server PID, for peak RSS")
+    ix.add_argument("--pid", type=int, help="llama-server PID: records its peak RSS and the lowest MemAvailable")
     q = sub.add_parser("query")
     q.add_argument("--index", required=True)
     q.add_argument("-k", type=int, default=5)
@@ -242,10 +249,12 @@ def main(argv=None):
 
     if a.cmd == "index":
         emb = Embedder(a.base_url, key, batch=a.batch)
-        cb = _load_cache_bench()
-        status = f"/proc/{a.pid}/status" if a.pid else "/proc/self/status"
         t0 = time.perf_counter()
-        with cb.RssSampler(status, meminfo_path="/proc/meminfo") as rss:
+        if a.pid:
+            with _load_cache_bench().RssSampler(f"/proc/{a.pid}/status", meminfo_path="/proc/meminfo") as rss:
+                idx = build_index(a.repo, emb, a.max_lines, a.overlap, preset["doc"],
+                                  a.max_chars, a.max_file_bytes)
+        else:
             idx = build_index(a.repo, emb, a.max_lines, a.overlap, preset["doc"],
                               a.max_chars, a.max_file_bytes)
         seconds = time.perf_counter() - t0
@@ -254,8 +263,10 @@ def main(argv=None):
                  "skipped": idx.skipped,
                  "chunks": len(idx.chunks), "chars": sum(len(c["text"]) for c in idx.chunks),
                  "dim": len(idx.vectors[0]) if idx.vectors else 0, "seconds": round(seconds, 1),
-                 "chunks_per_s": round(len(idx.chunks) / seconds, 2),
-                 "peak_rss_mib": round(rss.peak_mib), "min_mem_available_mib": round(rss.min_available_mib or 0)}
+                 "chunks_per_s": round(len(idx.chunks) / seconds, 2)}
+        if a.pid:
+            stats |= {"peak_rss_mib": round(rss.peak_mib),
+                      "min_mem_available_mib": round(rss.min_available_mib or 0)}
         print(json.dumps(stats))
         return 0
 
@@ -276,8 +287,9 @@ def main(argv=None):
         json.dump(result, f, indent=1)
     for name in ("embed", "bm25"):
         r = result[name]
-        secs = sorted(x["seconds"] for x in r["per_question"])
-        print(f"{name}: hit@{r['k']} {r['hits']}/{r['n']}  median query {secs[len(secs) // 2]:.3f} s")
+        secs = [x["seconds"] for x in r["per_question"]]
+        median = f"{statistics.median(secs):.3f} s" if secs else "n/a"
+        print(f"{name}: hit@{r['k']} {r['hits']}/{r['n']}  median query {median}")
     return 0
 
 

@@ -38,6 +38,7 @@ Both downloads matched their LFS sha256 (MANIFEST rows).
 | Server RSS loaded → peak while indexing | 495 → 822 MiB | 1,652 → 1,854 MiB | 0 |
 | Query, median of 10 (embed + score, Python) | 42 ms | 70 ms | 2 ms |
 | Index file (vectors as JSON, not committed) | 32 MB | 41 MB | none |
+| Lowest MemAvailable while indexing | 118,876 MiB | 118,647 MiB | |
 | VRAM / GTT | none: GTT unchanged at 16.8 MiB; whole-card VRAM moved ≤ 17 MiB (desktop) | same | none |
 
 Per question (rank of the answer file, "miss" = not in the top 5):
@@ -56,8 +57,8 @@ Per question (rank of the answer file, "miss" = not in the top 5):
 | `engine/read/partners.ts` | 2 | 3 | 1 |
 
 - Gemma's only gain over BM25 is `cache.ts`. That question ("rebuild its in-memory data") shares no rare word with the file. Gemma also ranks `frontmatter-splice.ts` first where BM25 has it fifth. Where Gemma is second, the file above is usually the matching test or a sibling file, such as `tests/git-environment.test.ts` or `engine/schema/partners.ts`, which an agent would also find useful.
-- Qwen loses its misses to the 842 vault notes about tools: `vault/tools/yaml-frontmatter.md` and `sqlite-session-database.md` outrank the code.
-- All three miss `lint-moves.ts`. They return the state schema files instead.
+- Two of Qwen's three misses (`cache.ts`, `frontmatter-splice.ts`) go to the 842 vault notes about tools: `vault/tools/sqlite-session-database.md` and `yaml-frontmatter.md` outrank the code.
+- All three miss `lint-moves.ts`. Both embedding models return the state schema files instead. BM25 puts `README.md` first and the matching `tests/lint-moves.test.ts` second, so it nearly finds the file.
 
 ## OpenCode integration (Context7, `/anomalyco/opencode`, v2 docs)
 
@@ -74,6 +75,9 @@ Either one also needs the index kept fresh. Re-indexing takes 3 min per full run
 
 ## Limits
 
+- Only agentic-os was indexed and questioned. The ticket's use case also names `~/AI`, but that is mostly Markdown evidence and a few tools, so the same trade-off is expected there; it was not measured.
+- RAM was sampled (peak RSS, lowest MemAvailable) only while indexing. The queries add one 10-request burst, and RSS at the end of the run (`*/rss-end.txt`, VmHWM) equals the indexing peak.
+- Each question has one answer file. A matching test or sibling file above it counts as a lower rank or a miss, which understates all three methods alike.
 - 10 questions is a small sample: one question is 10 points of hit@5. The verdict rests on the gap being 0–1 question, not on exact rates.
 - I wrote the questions after reading the files' headers. Paraphrasing reduces the shared words but cannot remove them, which may favour BM25.
 - Query latency includes Python's cosine scoring over all 1,784 chunks (stdlib, no numpy), not split out from the server's embedding time; numpy or a vector store would lower it. Index time is the server's embedding work.

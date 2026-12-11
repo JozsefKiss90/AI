@@ -103,3 +103,11 @@ def test_index_caps_chunk_size_in_characters_and_skips_oversize_files(tmp_path):
     assert all(len(c["text"]) <= 100 for c in idx.chunks)
     assert "".join(c["text"] for c in idx.chunks[:3]) == long_line
     assert idx.skipped == [{"path": "report.html", "bytes": 3400}]
+
+
+def test_index_passes_over_a_tracked_file_deleted_from_the_working_tree(tmp_path):
+    root = make_repo(tmp_path, {"engine/cli.ts": "parse flags\n", "engine/gone.ts": "old code\n"})
+    (tmp_path / "engine/gone.ts").unlink()
+    with FakeServer(ctx=10_000) as srv:
+        idx = cs.build_index(root, embedder(srv))
+    assert [c["path"] for c in idx.chunks] == ["engine/cli.ts"]

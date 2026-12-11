@@ -49,7 +49,6 @@ class FakeServer:
         self.faults = set(faults)
         self.ctx = ctx
         self.dead = False
-        self.embed_requests = 0
         # Prompt-cache model (tokens = words): one slot holds the last sequence;
         # on a switch the old slot moves to a host cache capped at cache_tokens.
         self.cache_tokens = cache_tokens
@@ -98,7 +97,6 @@ class FakeServer:
                     if self.headers.get("Authorization", "") != f"Bearer {KEY}":
                         return self._json(401, {"error": {"code": 401, "message": "Invalid API Key"}})
                     inputs = req["input"] if isinstance(req["input"], list) else [req["input"]]
-                    fake.embed_requests += 1
                     if any(len(t.split()) > fake.ctx for t in inputs):
                         # llama-server refuses an input larger than its batch; it never truncates.
                         return self._json(500, {"error": {"code": 500, "message":

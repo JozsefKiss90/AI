@@ -22,12 +22,14 @@ cat "$gpu/mem_info_vram_used" "$gpu/mem_info_gtt_used" > "$out/gpu-before.txt"
 
 "$ai/tools/llama-launch.sh" "$profile" "${extra[@]}" > "$out/server.log" 2>&1 &
 pid=$!
-trap 'kill $pid 2>/dev/null; wait $pid 2>/dev/null || true' EXIT
+trap 'kill -INT "$pid" 2>/dev/null; wait "$pid" 2>/dev/null || true' EXIT
+ready=0
 for _ in $(seq 120); do
-  curl -sf "http://127.0.0.1:$PORT/health" >/dev/null && break
-  kill -0 $pid || { echo "server died; see $out/server.log" >&2; exit 1; }
+  curl -sf "http://127.0.0.1:$PORT/health" >/dev/null && { ready=1; break; }
+  kill -0 "$pid" || { echo "server died; see $out/server.log" >&2; exit 1; }
   sleep 0.5
 done
+(( ready )) || { echo "server not healthy after 60 s; see $out/server.log" >&2; exit 1; }
 grep VmRSS "/proc/$pid/status" > "$out/rss-loaded.txt"
 cat "$gpu/mem_info_vram_used" "$gpu/mem_info_gtt_used" > "$out/gpu-loaded.txt"
 
