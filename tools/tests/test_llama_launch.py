@@ -12,6 +12,8 @@ import pytest
 
 LAUNCH = os.path.join(os.path.dirname(__file__), "..", "llama-launch.sh")
 MIB = 1024 * 1024
+IGPU = "AMD Ryzen 9 9950X 16-Core Processor (RADV RAPHAEL_MENDOCINO) (64983 MiB, 64182 MiB free)"
+R9700 = "AMD Radeon Graphics (RADV GFX1201) (32624 MiB, 32498 MiB free)"
 
 
 class Rig:
@@ -19,13 +21,23 @@ class Rig:
         self.root = root
         self.argv_file = root / "argv"
         self.runtime = root / "llama-server"
-        self.runtime.write_text(f'#!/bin/sh\nprintf "%s\\n" "$@" > {self.argv_file}\n')
+        self.devices_file = root / "devices"
+        # --list-devices prints the device list (as b13070 does); anything else is a
+        # server start, whose argv is recorded.
+        self.runtime.write_text(
+            f'#!/bin/sh\nif [ "$1" = --list-devices ]; then cat {self.devices_file}; exit 0; fi\n'
+            f'printf "%s\\n" "$@" > {self.argv_file}\n')
         self.runtime.chmod(self.runtime.stat().st_mode | stat.S_IXUSR)
         self.sysfs = root / "gpu"
         self.sysfs.mkdir()
         self.key = root / "api-key"
         self.key.write_text("k")
         self.card(total_mib=8192, used_mib=0)
+        self.devices(IGPU, R9700)  # the order seen after the 2026-12-11 boot
+
+    def devices(self, *names):
+        lines = [f"  Vulkan{i}: {n}" for i, n in enumerate(names)]
+        self.devices_file.write_text("Available devices:\n" + "\n".join(lines) + "\n")
 
     def card(self, total_mib, used_mib):
         (self.sysfs / "mem_info_vram_total").write_text(str(total_mib * MIB))
@@ -38,7 +50,7 @@ class Rig:
             f.truncate(model_mib * MIB)
         keys = {
             "MODEL_PATH": model, "MODEL_SIZE": model_mib * MIB, "RUNTIME": self.runtime,
-            "DEVICE": "Vulkan0", "GPU_SYSFS": self.sysfs, "CTX_SIZE": 1024,
+            "DEVICE": "auto", "GPU_NAME": "GFX1201", "GPU_SYSFS": self.sysfs, "CTX_SIZE": 1024,
             "KV_BYTES_PER_TOKEN": MIB,  # 1024 MiB of KV at CTX_SIZE 1024
             "COMPUTE_MARGIN_MIB": 256, "VRAM_RESERVE_MIB": 1024,
             "PORT": 9999, "API_KEY_FILE": self.key,
@@ -196,3 +208,61 @@ def test_kv_in_ram_other_than_0_or_1_is_refused(rig, value):
     assert r.returncode == 2
     assert "KV_IN_RAM" in r.stderr
     assert rig.server_argv() is None
+
+
+@pytest.mark.parametrize("order, expected", [((IGPU, R9700), "Vulkan1"), ((R9700, IGPU), "Vulkan0")])
+def test_auto_device_follows_the_card_named_in_the_profile(rig, order, expected):
+    # The Vulkan order is not stable across boots; DEVICE=auto picks the card
+    # whose name contains GPU_NAME, whichever number it has today.
+    rig.devices(*order)
+    r = rig.launch(rig.profile(1000))
+    assert r.returncode == 0, r.stderr
+    assert flag(rig.server_argv(), "-dev") == expected
+
+
+def test_card_not_among_the_devices_is_refused(rig):
+    # Only the iGPU is visible: never fall back to it.
+    rig.devices(IGPU)
+    r = rig.launch(rig.profile(1000))
+    assert r.returncode == 3
+    assert "GFX1201" in r.stderr
+    assert rig.server_argv() is None
+
+
+def test_two_matching_cards_are_refused(rig):
+    # The list shows no PCI address, so two cards of the same name cannot be
+    # told apart from GPU_SYSFS: refuse instead of guessing.
+    rig.devices(IGPU, R9700, R9700)
+    r = rig.launch(rig.profile(1000))
+    assert r.returncode == 3
+    assert "more than one" in r.stderr
+    assert rig.server_argv() is None
+
+
+def test_fixed_device_that_is_not_the_named_card_is_refused(rig):
+    # Stricter form: the profile pins a number, and the launcher only checks it.
+    # Vulkan0 is the iGPU here (the 2026-12-11 order), so the start is refused.
+    r = rig.launch(rig.profile(1000, DEVICE="Vulkan0"))
+    assert r.returncode == 2
+    assert "DEVICE=Vulkan0" in r.stderr and "Vulkan1" in r.stderr
+    assert rig.server_argv() is None
+
+
+def test_fixed_device_that_is_the_named_card_starts(rig):
+    r = rig.launch(rig.profile(1000, DEVICE="Vulkan1"))
+    assert r.returncode == 0, r.stderr
+    assert flag(rig.server_argv(), "-dev") == "Vulkan1"
+
+
+def test_gpu_profile_without_gpu_name_is_refused(rig):
+    r = rig.launch(rig.profile(1000, GPU_NAME=None))
+    assert r.returncode == 2
+    assert "GPU_NAME" in r.stderr
+    assert rig.server_argv() is None
+
+
+def test_cpu_only_profile_needs_no_gpu_name(rig):
+    rig.devices()  # no Vulkan device at all
+    r = rig.launch(rig.profile(1000, DEVICE="none", GPU_NAME=None))
+    assert r.returncode == 0, r.stderr
+    assert flag(rig.server_argv(), "-dev") == "none"

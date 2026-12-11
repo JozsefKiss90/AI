@@ -19,7 +19,8 @@ driver=$here/../2026-12-10-ram-helper/contention.py
 needle=$here/../2026-12-10-ram-moe/needle.py
 
 # The Vulkan device order is not stable across boots (2026-12-11: the iGPU became
-# Vulkan0, the R9700 Vulkan1). Resolve the R9700 (RADV GFX1201) by name.
+# Vulkan0, the R9700 Vulkan1). Resolve the R9700 (RADV GFX1201) by name for
+# llama-bench; the server arms use DEVICE=auto, which the launcher resolves the same way.
 dev=$("$ai/runtimes/llama.cpp/b13070/llama-server" --list-devices 2>/dev/null |
       awk -F: '/GFX1201/{gsub(/ /,"",$1); print $1; exit}')
 [[ -n $dev ]] || { echo "R9700 (GFX1201) not among the Vulkan devices" >&2; exit 1; }
@@ -70,7 +71,6 @@ server)
   profile=$here/profile-qwen38-256k-$arm.env
   # shellcheck source=/dev/null
   source "$profile"
-  [[ $DEVICE == "$dev" ]] || { echo "profile DEVICE=$DEVICE but the R9700 is $dev" >&2; exit 1; }
   out=$here/server-$arm; mkdir -p "$out"
   url=http://127.0.0.1:$PORT
   "$ai/tools/llama-launch.sh" "$profile" > "$out/server.log" 2>&1 &

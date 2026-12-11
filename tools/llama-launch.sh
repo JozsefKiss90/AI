@@ -19,6 +19,28 @@ actual=$(stat -c %s "$MODEL_PATH")
   echo "llama-launch: size mismatch for $MODEL_PATH ($actual != $MODEL_SIZE)" >&2; exit 3; }
 [[ -x $RUNTIME ]] || { echo "llama-launch: runtime not executable: $RUNTIME" >&2; exit 3; }
 
+# Which card. Vulkan device numbers are not stable across boots (2026-12-11: the
+# iGPU became Vulkan0 and the R9700 Vulkan1), while the VRAM and GTT checks read
+# GPU_SYSFS by PCI address. DEVICE=auto picks the device whose name contains
+# GPU_NAME, so the model lands on the card those checks watch. DEVICE=VulkanN is
+# the stricter form: the launcher only checks that N is that card, and refuses if not.
+if [[ $DEVICE != none ]]; then
+  [[ -n ${GPU_NAME:-} ]] || {
+    echo "llama-launch: GPU_NAME missing in $profile (part of the card's name in --list-devices, e.g. GFX1201)" >&2; exit 2; }
+  mapfile -t matches < <("$RUNTIME" --list-devices 2>/dev/null |
+    awk -v n="$GPU_NAME" '/^ *[A-Za-z]+[0-9]+: / && index($0, n) { sub(/^ */, ""); sub(/:.*/, ""); print }')
+  case ${#matches[@]} in
+    1) card=${matches[0]} ;;
+    0) echo "llama-launch: no Vulkan device matches GPU_NAME=$GPU_NAME ($RUNTIME --list-devices)" >&2; exit 3 ;;
+    *) echo "llama-launch: more than one Vulkan device matches GPU_NAME=$GPU_NAME (${matches[*]})" >&2; exit 3 ;;
+  esac
+  if [[ $DEVICE == auto ]]; then
+    DEVICE=$card
+  elif [[ $DEVICE != "$card" ]]; then
+    echo "llama-launch: DEVICE=$DEVICE in $profile, but GPU_NAME=$GPU_NAME is $card; set DEVICE=$card or auto" >&2; exit 2
+  fi
+fi
+
 # Memory-shaping flags come only from the profile, so the budget check below holds.
 # Weight and KV placement too (ticket 08): a profile declares RAM-resident weights.
 # "${a%%=*}" also catches the --flag=value form.

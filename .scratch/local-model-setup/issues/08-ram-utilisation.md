@@ -8,7 +8,7 @@ Machine: Ryzen 9 9950X (16C/32T), 123 GiB usable RAM (dual-channel DDR5, speed n
 
 **Blocked by:** none (07 done; the host-RAM prompt cache shipped in b38308e)
 
-**Status:** scenarios done (A, B, C 2026-12-10; D, E 2026-12-11); one Done-when item open (B leftovers, below). Found during E: after the 2026-12-11 boot the R9700 is `Vulkan1` and the iGPU `Vulkan0`; the live profiles still say `DEVICE=Vulkan0` (see E's GATE).
+**Status:** scenarios done (A, B, C 2026-12-10; D, E 2026-12-11); one Done-when item open (B leftovers, below). Found during E: after the 2026-12-11 boot the R9700 is `Vulkan1` and the iGPU `Vulkan0`. Fixed: profiles use `DEVICE=auto` + `GPU_NAME=GFX1201`, resolved by the launcher (run log 2026-12-11).
 
 ## Why
 - At rest, programs use ~11 GiB and the file cache ~47 GiB; ~112 GiB is available.

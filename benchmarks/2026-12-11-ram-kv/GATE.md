@@ -18,7 +18,7 @@ Nothing runs afterwards. Both profiles stay in this folder as evidence. No model
 
 After today's boot (12:53, kernel 7.0.0-44), `llama-server --list-devices` shows `Vulkan0` = Ryzen iGPU (RADV RAPHAEL_MENDOCINO) and `Vulkan1` = R9700 (RADV GFX1201). Ticket 02's run log (2026-12-08) recorded the reverse. The first runs of this scenario used `-dev Vulkan0` and landed on the iGPU (pp512 10.5, tg128 1.3 t/s, whole-card R9700 VRAM unchanged). They were discarded and are not reported. `run-kv.sh` now picks the device whose name contains GFX1201, and refuses a profile whose `DEVICE` is anything else.
 
-**This affects the live profiles.** `profiles/local-coder.env`, `local-coder-hybrid.env` and `local-qwen38.env` say `DEVICE=Vulkan0`. Started now, they would load onto the iGPU, and the launcher's checks would not notice: the VRAM budget and the GTT check read the R9700's sysfs. Not changed here (out of this scenario's scope); raised with the user.
+**This affects the live profiles.** `profiles/local-coder.env`, `local-coder-hybrid.env` and `local-qwen38.env` say `DEVICE=Vulkan0`. Started now, they would load onto the iGPU, and the launcher's checks would not notice: the VRAM budget and the GTT check read the R9700's sysfs. Fixed after this scenario (same day): the launcher resolves `DEVICE=auto` by `GPU_NAME` and checks a pinned `DEVICE`; all GPU profiles, these two included, use `DEVICE=auto`, `GPU_NAME=GFX1201`.
 
 ## llama-bench (`bench/`, `-r 3`, `-fa 1`, `-t 16`, depth 0, R9700)
 

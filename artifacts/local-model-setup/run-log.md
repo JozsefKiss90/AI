@@ -129,3 +129,9 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - RAM budget table in OPERATIONS §1f (adopted worst case ~34 GiB, one server at a time). Ticket 08 stays open on one item: Scenario B's rejected helper profiles, unit and the Qwen3-8B GGUF are still in place without a "kept for later" reason.
 - Review fixes: `KV_IN_RAM` values other than 0/1 refused, `bf16` dropped, evidence profiles carry their own measured values, driver validates the arm and cleans up llama-bench on exit; GATE and OPERATIONS corrections (25.3 GiB, computed vs measured worst case, prompt tokens per step).
 - Evidence: `~/AI/benchmarks/2026-12-11-ram-kv/GATE.md`.
+
+## 2026-12-11: GPU chosen by name, not Vulkan number
+- Since today's boot the iGPU is `Vulkan0` and the R9700 `Vulkan1`; the live profiles said `DEVICE=Vulkan0`, which would have loaded onto the iGPU past the VRAM/GTT checks (they read the R9700's sysfs).
+- Launcher: new profile key `GPU_NAME` (required unless `DEVICE=none`). `DEVICE=auto` starts on the one device in `llama-server --list-devices` whose name contains it; `DEVICE=VulkanN` is checked against it (exit 2 if it is another card). No match or several: exit 3. 7 new tests (both device orders, missing, duplicate, pinned wrong/right, GPU_NAME missing, CPU-only without it).
+- Profiles `local-coder`, `local-qwen38`, `local-coder-hybrid` and the GPU evidence profiles (Ornith, the two 256K arms): `DEVICE=auto`, `GPU_NAME=GFX1201`.
+- Checked on the machine: `local-qwen38` by hand started with `-dev Vulkan1`, R9700 VRAM 108 → 23,516 MiB, then stopped; a copy pinned to `DEVICE=Vulkan0` refused with exit 2 before loading. Services not started or installed; their units are unchanged (they call the launcher).

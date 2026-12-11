@@ -78,7 +78,7 @@ Ticket 08 Scenario D measured meaning-based search over agentic-os with an embed
 
 Ticket 08 Scenario E measured Qwen3.8 at its full 262,144-token context. **KV cache in system RAM (`KV_IN_RAM=1`): rejected.** Attention then runs on the CPU, and an AFK agent step takes 88 s instead of 22 s. **8-bit KV on the GPU (`KV_CACHE=q8_0`) works:** 25.3 GiB (25,902 MiB) peak VRAM whole-card, the same per-step time as today's 128K f16, and it found a needle at 251.7K tokens. It is not adopted: `local-qwen38` stays at 128K f16 until someone decides to switch. Evidence: `benchmarks/2026-12-11-ram-kv/GATE.md`.
 
-- To try it: `~/AI/tools/llama-launch.sh ~/AI/benchmarks/2026-12-11-ram-kv/profile-qwen38-256k-q8.env` (port 8086; stop `llama-qwen38` first; check its `DEVICE` against §7 "Wrong GPU").
+- To try it: `~/AI/tools/llama-launch.sh ~/AI/benchmarks/2026-12-11-ram-kv/profile-qwen38-256k-q8.env` (port 8086; stop `llama-qwen38` first).
 - To adopt it: in `profiles/local-qwen38.env` set `CTX_SIZE=262144`, `KV_CACHE=q8_0` and `KV_BYTES_PER_TOKEN=34816`. Raise `GTT_GROWTH_LIMIT_MIB` only after checking what pinned ~1 GiB of GTT during the 251.7K prompt. Update the OpenCode model's context limit and `TESTED_LIMITS`. To roll back, restore the three keys.
 
 ## 1f. RAM budget
@@ -178,11 +178,15 @@ The rule: **settings live in the profile, nowhere else.** The launcher refuses `
 ### 6.1c Weights and KV placement (`N_CPU_MOE`, `DEVICE=none`, `UBATCH_SIZE`, `KV_CACHE`, `KV_IN_RAM`)
 
 1. A profile that keeps weights in RAM says so; the launcher refuses the same flags (`--n-cpu-moe`, `--cpu-moe`, `-ot`, `--n-cpu-ffn`, `--no-kv-offload`, also as `--flag=value`) on the command line.
-2. `N_CPU_MOE=<layers>` keeps those layers' MoE experts in RAM. It needs `GPU_WEIGHTS_MIB`: the weights that stay on the GPU, read from the load log (`Vulkan0 model buffer size`, start once with `-lv 4`). The VRAM budget uses it instead of the file size.
+2. `N_CPU_MOE=<layers>` keeps those layers' MoE experts in RAM. It needs `GPU_WEIGHTS_MIB`: the weights that stay on the GPU, read from the load log (`VulkanN model buffer size`, start once with `-lv 4`). The VRAM budget uses it instead of the file size.
 3. `DEVICE=none` runs on the CPU only (`-ngl 0`) and skips the VRAM budget.
+   GPU profiles name the card with `GPU_NAME=GFX1201` (part of its name in `llama-server --list-devices`). Vulkan device numbers change across boots, so:
+   - `DEVICE=auto` (all GPU profiles): the launcher starts on the one device whose name contains `GPU_NAME`, whatever its number today.
+   - `DEVICE=VulkanN` (stricter): the launcher only checks that N is that card, and refuses with exit 2 if not.
+   - No match, or more than one, refuses with exit 3. The VRAM and GTT checks read the R9700's sysfs (`GPU_SYSFS`), so this is what keeps the model on the card they watch.
 4. Profiles without these keys behave as before: whole model on the GPU, whole file budgeted.
 5. `UBATCH_SIZE=<tokens>` sets `-b` and `-ub` (refused on the command line). With experts in RAM, prompt reading is the bottleneck. A 4096 micro-batch read ~4.6x faster in ticket 08 C (611 t/s instead of 133), but it costs more VRAM. Two other keys must cover the change, both measured from the load log:
-   - `COMPUTE_MARGIN_MIB` must cover the larger `Vulkan0 compute buffer`;
+   - `COMPUTE_MARGIN_MIB` must cover the larger `VulkanN compute buffer`;
    - `GTT_GROWTH_LIMIT_MIB` must cover the pinned `Vulkan_Host compute buffer`, which shows as GTT growth and is not a spill.
 6. `KV_CACHE` sets the K and V cache type (`f16` default, or `q8_0`; anything else is refused). `KV_BYTES_PER_TOKEN` must match it: q8_0 takes 17/32 of f16's bytes. `-ctk`/`-ctv` are refused on the command line.
 7. `KV_IN_RAM=1` keeps the KV cache in system RAM (`--no-kv-offload`) and leaves it out of the VRAM budget (`0` or unset: on the card; anything else is refused). Measured on Qwen3.8 and rejected: it is 2–4x slower per step (§1e).
@@ -230,8 +234,8 @@ Any other client that reads the key file picks up the new key on its next start.
 
 | Code | Meaning | What to do |
 |---|---|---|
-| 2 | Profile missing or incomplete, or a forbidden flag was given | Read the `llama-launch:` line; fix the profile. The service does not retry. |
-| 3 | Model file missing or wrong size, or runtime not executable | Check `MODEL_PATH` and `RUNTIME`; re-download or re-verify. No retry. |
+| 2 | Profile missing or incomplete, a forbidden flag was given, or a pinned `DEVICE` is not the card `GPU_NAME` names | Read the `llama-launch:` line; fix the profile. The service does not retry. |
+| 3 | Model file missing or wrong size, runtime not executable, or no single Vulkan device matches `GPU_NAME` | Check `MODEL_PATH` and `RUNTIME`; re-download or re-verify. For the device: `llama-server --list-devices` (card missing after a driver or BIOS change?). No retry. |
 | 4 | VRAM budget exceeded: not enough free VRAM | Something else is using the GPU (`ss`, `nvtop` or `radeontop`, or compare the VRAM reading with the 1.4 GiB idle level). Close it, then `systemctl --user start llama-coder`. No retry. |
 | 5 | Health check: GTT grew by more than `GTT_GROWTH_LIMIT_MIB` after load (the model spilled to system RAM) | Free VRAM and start again. The service retries, up to 3 starts in 5 minutes. |
 | 1 (health) | `/health` didn't answer 200 within 180 s | `journalctl` shows why llama-server stalled (load error, Vulkan device problem). |
@@ -244,7 +248,7 @@ Other symptoms:
 - **401 from the endpoint:** the client sent no key or a stale one. Check that it reads `~/.config/llama/api-key`; after a rotation, restart the client.
 - **HTTP 400 "exceeds the available context size":** the prompt is longer than the context (64K tokens for the coder, 128K for Qwen3.8). This is expected; the server keeps running. Shorten the input or start a new OpenCode session.
 - **Slow replies:** normal decode speed is about 175 tokens/s on a short context and about 96 tokens/s at 25K. Much slower usually means a spill (run the health check) or another program using the GPU.
-- **Wrong GPU (very slow, R9700 VRAM unchanged):** the Vulkan device numbers can change across boots. On 2026-12-11 the iGPU became `Vulkan0` and the R9700 `Vulkan1`, the reverse of ticket 02. The launcher's VRAM and GTT checks read the R9700's sysfs, so they do not catch a model loaded onto the iGPU. Run `~/AI/runtimes/llama.cpp/b13070/llama-server --list-devices` and set each profile's `DEVICE` to the line that says `GFX1201`.
+- **Wrong GPU (very slow, R9700 VRAM unchanged):** the Vulkan device numbers can change across boots. On 2026-12-11 the iGPU became `Vulkan0` and the R9700 `Vulkan1`, the reverse of ticket 02. The profiles now use `DEVICE=auto` with `GPU_NAME=GFX1201`, so the launcher finds the card by name (§6.1c). If a profile pins `DEVICE=VulkanN`, a reorder makes it refuse with exit 2 and a message naming the right number. Run `~/AI/runtimes/llama.cpp/b13070/llama-server --list-devices` to see the order.
 - **Not running after a reboot:** it starts only once you log in (linger is off). Check `systemctl --user is-enabled llama-coder` says `enabled`.
 
 ## 8. Running by hand (debugging)
