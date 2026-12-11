@@ -8,7 +8,7 @@ Machine: Ryzen 9 9950X (16C/32T), 123 GiB usable RAM (dual-channel DDR5, speed n
 
 **Blocked by:** none (07 done; the host-RAM prompt cache shipped in b38308e)
 
-**Status:** in progress (A, B, C done 2026-12-10; D done 2026-12-11; E open)
+**Status:** done (A, B, C 2026-12-10; D, E 2026-12-11). Found during E: after the 2026-12-11 boot the R9700 is `Vulkan1` and the iGPU `Vulkan0`; the live profiles still say `DEVICE=Vulkan0` (see E's GATE).
 
 ## Why
 - At rest, programs use ~11 GiB and the file cache ~47 GiB; ~112 GiB is available.
@@ -67,12 +67,12 @@ Use case: meaning-based search over `~/AI` and agentic-os for OpenCode, without 
 - [x] Retrieval check: 10 hand-written questions about agentic-os with known answer files; hit@5. Gemma 9/10, Qwen 7/10, BM25 baseline on the same chunks 8/10 (rank 1: 5, 5, 6).
 - [x] Verdict, and whether it's worth a follow-up ticket for the OpenCode integration. Reject: one question better than keyword search is not worth a service + plugin; no follow-up ticket. Qwen GGUF deleted, Gemma GGUF kept for later (MANIFEST), profiles moved to the evidence folder, `tools/code-search.py` kept.
 
-## Scenario E: KV cache in RAM for 256K (expected reject, measure once)
-- [ ] Qwen3.8 with `--no-kv-offload` at 262144: llama-bench tg128 and a short live request, vs 8-bit KV on GPU (`-ctk q8_0 -ctv q8_0`, needs the launcher to honour `KV_CACHE`).
-- [ ] Record both; expected outcome is that q8_0 on GPU wins and RAM KV is rejected.
+## Scenario E: KV cache in RAM for 256K: done, REJECT (`benchmarks/2026-12-11-ram-kv/GATE.md`)
+- [x] Qwen3.8 with `--no-kv-offload` at 262144: llama-bench tg128 and a short live request, vs 8-bit KV on GPU (`-ctk q8_0 -ctv q8_0`, needs the launcher to honour `KV_CACHE`).
+- [x] Record both; expected outcome is that q8_0 on GPU wins and RAM KV is rejected. RAM KV: tg128 13.7 vs 32.1 t/s, AFK per step 88.2 s vs 21.6 s, 17–20 GiB RSS. q8_0 at 262144 fits (25,902 MiB peak) and found a 251.7K needle. Launcher honours `KV_CACHE` and `KV_IN_RAM`. q8_0 256K not adopted into `local-qwen38` (GPU profile change, needs its own decision).
 
 ## Done when
-- [ ] Each scenario has `benchmarks/2026-12-??-ram-<scenario>/` with a `GATE.md` stating keep or reject and the numbers behind it.
-- [ ] Adopted profiles, units and OpenCode routes are in OPERATIONS.md (start, stop, which may run together, RAM budget) and the run log, with rollback steps.
-- [ ] Rejected options leave no running services, profiles or model files behind (or the files are listed in MANIFEST as kept for later, with a reason).
-- [ ] RAM budget table in OPERATIONS.md: each server's peak RSS, cache limits, and the worst-case total when the adopted ones run together.
+- [x] Each scenario has `benchmarks/2026-12-??-ram-<scenario>/` with a `GATE.md` stating keep or reject and the numbers behind it.
+- [x] Adopted profiles, units and OpenCode routes are in OPERATIONS.md (start, stop, which may run together, RAM budget) and the run log, with rollback steps.
+- [x] Rejected options leave no running services, profiles or model files behind (or the files are listed in MANIFEST as kept for later, with a reason).
+- [x] RAM budget table in OPERATIONS.md: each server's peak RSS, cache limits, and the worst-case total when the adopted ones run together.

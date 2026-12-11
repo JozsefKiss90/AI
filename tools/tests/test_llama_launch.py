@@ -147,3 +147,43 @@ def test_profile_without_batch_size_keeps_llama_cpp_defaults(rig):
     assert r.returncode == 0, r.stderr
     argv = rig.server_argv()
     assert "-b" not in argv and "-ub" not in argv
+
+
+def test_kv_cache_type_comes_from_the_profile(rig):
+    # Ticket 08 E: 8-bit KV halves the per-token cost so 256K fits on the card.
+    r = rig.launch(rig.profile(1000, KV_CACHE="q8_0"))
+    assert r.returncode == 0, r.stderr
+    argv = rig.server_argv()
+    assert flag(argv, "-ctk") == "q8_0"
+    assert flag(argv, "-ctv") == "q8_0"
+
+
+def test_profile_without_kv_cache_keeps_f16(rig):
+    r = rig.launch(rig.profile(1000))
+    assert r.returncode == 0, r.stderr
+    argv = rig.server_argv()
+    assert flag(argv, "-ctk") == "f16" and flag(argv, "-ctv") == "f16"
+
+
+def test_unknown_kv_cache_type_is_refused(rig):
+    r = rig.launch(rig.profile(1000, KV_CACHE="q3_x"))
+    assert r.returncode == 2
+    assert "KV_CACHE" in r.stderr
+    assert rig.server_argv() is None
+
+
+def test_kv_in_ram_profile_leaves_the_kv_out_of_the_vram_budget(rig):
+    # 6000 weights + 1024 KV + 256 > 8192 - 1024, so this profile is refused
+    # with the KV on the card; with KV_IN_RAM only 6256 MiB stay there.
+    on_card = rig.launch(rig.profile(6000))
+    assert on_card.returncode == 4
+    r = rig.launch(rig.profile(6000, KV_IN_RAM=1))
+    assert r.returncode == 0, r.stderr
+    assert "need 6256 MiB" in r.stderr
+    assert "--no-kv-offload" in rig.server_argv()
+
+
+def test_profile_without_kv_in_ram_keeps_the_kv_on_the_card(rig):
+    r = rig.launch(rig.profile(1000))
+    assert r.returncode == 0, r.stderr
+    assert "--no-kv-offload" not in rig.server_argv()

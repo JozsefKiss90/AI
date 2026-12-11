@@ -1,0 +1,59 @@
+{
+ "label": "kvram-perstep",
+ "main_url": "http://127.0.0.1:8086",
+ "helper_url": null,
+ "started": "2026-12-11T14:23:30",
+ "warmup": {
+  "wall_s": 25.54,
+  "prompt_n": 19880,
+  "cache_n": 42,
+  "prompt_tps": 780.2,
+  "predicted_n": 1,
+  "gen_tps": 0
+ },
+ "steps": [
+  {
+   "wall_s": 78.32,
+   "prompt_n": 3511,
+   "cache_n": 19406,
+   "prompt_tps": 658.3,
+   "predicted_n": 500,
+   "gen_tps": 6.84
+  },
+  {
+   "wall_s": 83.43,
+   "prompt_n": 3511,
+   "cache_n": 22401,
+   "prompt_tps": 646.5,
+   "predicted_n": 500,
+   "gen_tps": 6.4
+  },
+  {
+   "wall_s": 88.17,
+   "prompt_n": 3511,
+   "cache_n": 25396,
+   "prompt_tps": 633.9,
+   "predicted_n": 500,
+   "gen_tps": 6.04
+  },
+  {
+   "wall_s": 92.63,
+   "prompt_n": 3511,
+   "cache_n": 28391,
+   "prompt_tps": 612.3,
+   "predicted_n": 500,
+   "gen_tps": 5.74
+  },
+  {
+   "wall_s": 96.83,
+   "prompt_n": 3511,
+   "cache_n": 31386,
+   "prompt_tps": 589.3,
+   "predicted_n": 500,
+   "gen_tps": 5.49
+  }
+ ],
+ "median_step_wall_s": 88.17,
+ "median_prompt_tps": 633.9,
+ "median_gen_tps": 6.04
+}

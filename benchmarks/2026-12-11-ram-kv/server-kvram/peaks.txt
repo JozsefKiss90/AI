@@ -1,0 +1,1 @@
+vram_before_mib=3968 peak_vram_mib=16299 gtt_before_mib=16 peak_gtt_mib=37 peak_rss_mib=19967 min_memavail_mib=85398

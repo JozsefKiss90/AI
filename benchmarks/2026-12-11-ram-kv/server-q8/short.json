@@ -1,0 +1,43 @@
+{
+ "label": "q8-short",
+ "main_url": "http://127.0.0.1:8086",
+ "helper_url": null,
+ "started": "2026-12-11T14:11:39",
+ "warmup": {
+  "wall_s": 2.24,
+  "prompt_n": 2038,
+  "cache_n": 0,
+  "prompt_tps": 911.4,
+  "predicted_n": 1,
+  "gen_tps": 0
+ },
+ "steps": [
+  {
+   "wall_s": 5.11,
+   "prompt_n": 963,
+   "cache_n": 1522,
+   "prompt_tps": 888.8,
+   "predicted_n": 128,
+   "gen_tps": 31.54
+  },
+  {
+   "wall_s": 5.11,
+   "prompt_n": 963,
+   "cache_n": 1969,
+   "prompt_tps": 890.1,
+   "predicted_n": 128,
+   "gen_tps": 31.51
+  },
+  {
+   "wall_s": 5.15,
+   "prompt_n": 963,
+   "cache_n": 2416,
+   "prompt_tps": 884.5,
+   "predicted_n": 128,
+   "gen_tps": 31.32
+  }
+ ],
+ "median_step_wall_s": 5.11,
+ "median_prompt_tps": 888.8,
+ "median_gen_tps": 31.51
+}

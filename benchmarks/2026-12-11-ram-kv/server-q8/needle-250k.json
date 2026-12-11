@@ -1,0 +1,25 @@
+{
+ "elapsed_s": 520.2,
+ "usage": {
+  "completion_tokens": 100,
+  "prompt_tokens": 251752,
+  "total_tokens": 251852,
+  "prompt_tokens_details": {
+   "cached_tokens": 42
+  }
+ },
+ "timings": {
+  "cache_n": 42,
+  "prompt_n": 251710,
+  "prompt_ms": 513951.299,
+  "prompt_per_token_ms": 2.0418390171228795,
+  "prompt_per_second": 489.7545749757897,
+  "predicted_n": 100,
+  "predicted_ms": 5811.227,
+  "predicted_per_token_ms": 58.69926262626262,
+  "predicted_per_second": 17.03598912931813
+ },
+ "answer": "AMBER-HERON-73",
+ "reasoning_chars": 328,
+ "correct": true
+}

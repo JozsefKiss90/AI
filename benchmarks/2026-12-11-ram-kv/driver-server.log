@@ -1,0 +1,31 @@
+VmRSS:	  947760 kB
+vram_used_mib=24177
+gtt_used_mib=17
+memavailable_mib=104360
+q8-short step 0 {'wall_s': 5.11, 'prompt_n': 963, 'cache_n': 1522, 'prompt_tps': 888.8, 'predicted_n': 128, 'gen_tps': 31.54}
+q8-short step 1 {'wall_s': 5.11, 'prompt_n': 963, 'cache_n': 1969, 'prompt_tps': 890.1, 'predicted_n': 128, 'gen_tps': 31.51}
+q8-short step 2 {'wall_s': 5.15, 'prompt_n': 963, 'cache_n': 2416, 'prompt_tps': 884.5, 'predicted_n': 128, 'gen_tps': 31.32}
+{"label": "q8-short", "main_url": "http://127.0.0.1:8086", "helper_url": null, "started": "2026-12-11T14:11:39", "median_step_wall_s": 5.11, "median_prompt_tps": 888.8, "median_gen_tps": 31.51}
+q8-perstep step 0 {'wall_s': 21.06, 'prompt_n': 3511, 'cache_n': 19406, 'prompt_tps': 837.6, 'predicted_n': 500, 'gen_tps': 29.6}
+q8-perstep step 1 {'wall_s': 21.34, 'prompt_n': 3511, 'cache_n': 22401, 'prompt_tps': 814.5, 'predicted_n': 500, 'gen_tps': 29.33}
+q8-perstep step 2 {'wall_s': 21.64, 'prompt_n': 3511, 'cache_n': 25396, 'prompt_tps': 796.5, 'predicted_n': 500, 'gen_tps': 28.98}
+q8-perstep step 3 {'wall_s': 21.91, 'prompt_n': 3511, 'cache_n': 28391, 'prompt_tps': 776.5, 'predicted_n': 500, 'gen_tps': 28.71}
+q8-perstep step 4 {'wall_s': 22.19, 'prompt_n': 3511, 'cache_n': 31386, 'prompt_tps': 757.8, 'predicted_n': 500, 'gen_tps': 28.45}
+{"label": "q8-perstep", "main_url": "http://127.0.0.1:8086", "helper_url": null, "started": "2026-12-11T14:11:56", "median_step_wall_s": 21.64, "median_prompt_tps": 796.5, "median_gen_tps": 28.98}
+{'elapsed_s': 520.2, 'answer': 'AMBER-HERON-73', 'correct': True} {'completion_tokens': 100, 'prompt_tokens': 251752, 'total_tokens': 251852, 'prompt_tokens_details': {'cached_tokens': 42}}
+vram_before_mib=125 peak_vram_mib=25902 gtt_before_mib=16 peak_gtt_mib=1041 peak_rss_mib=16008 min_memavail_mib=99083
+VmRSS:	17860440 kB
+vram_used_mib=16260
+gtt_used_mib=20
+memavailable_mib=87810
+kvram-short step 0 {'wall_s': 11.54, 'prompt_n': 963, 'cache_n': 1522, 'prompt_tps': 725.2, 'predicted_n': 128, 'gen_tps': 12.44}
+kvram-short step 1 {'wall_s': 11.69, 'prompt_n': 963, 'cache_n': 1969, 'prompt_tps': 722.2, 'predicted_n': 128, 'gen_tps': 12.26}
+kvram-short step 2 {'wall_s': 11.85, 'prompt_n': 963, 'cache_n': 2416, 'prompt_tps': 717.9, 'predicted_n': 128, 'gen_tps': 12.09}
+{"label": "kvram-short", "main_url": "http://127.0.0.1:8086", "helper_url": null, "started": "2026-12-11T14:22:52", "median_step_wall_s": 11.69, "median_prompt_tps": 722.2, "median_gen_tps": 12.26}
+kvram-perstep step 0 {'wall_s': 78.32, 'prompt_n': 3511, 'cache_n': 19406, 'prompt_tps': 658.3, 'predicted_n': 500, 'gen_tps': 6.84}
+kvram-perstep step 1 {'wall_s': 83.43, 'prompt_n': 3511, 'cache_n': 22401, 'prompt_tps': 646.5, 'predicted_n': 500, 'gen_tps': 6.4}
+kvram-perstep step 2 {'wall_s': 88.17, 'prompt_n': 3511, 'cache_n': 25396, 'prompt_tps': 633.9, 'predicted_n': 500, 'gen_tps': 6.04}
+kvram-perstep step 3 {'wall_s': 92.63, 'prompt_n': 3511, 'cache_n': 28391, 'prompt_tps': 612.3, 'predicted_n': 500, 'gen_tps': 5.74}
+kvram-perstep step 4 {'wall_s': 96.83, 'prompt_n': 3511, 'cache_n': 31386, 'prompt_tps': 589.3, 'predicted_n': 500, 'gen_tps': 5.49}
+{"label": "kvram-perstep", "main_url": "http://127.0.0.1:8086", "helper_url": null, "started": "2026-12-11T14:23:30", "median_step_wall_s": 88.17, "median_prompt_tps": 633.9, "median_gen_tps": 6.04}
+vram_before_mib=3968 peak_vram_mib=16299 gtt_before_mib=16 peak_gtt_mib=37 peak_rss_mib=19967 min_memavail_mib=85398

@@ -1,0 +1,4 @@
+VmRSS:	  947760 kB
+vram_used_mib=24177
+gtt_used_mib=17
+memavailable_mib=104360

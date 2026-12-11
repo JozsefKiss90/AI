@@ -1,0 +1,24 @@
+| model                          |       size |     params | backend    | ngl |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------: | -------------------: |
+| qwen35 27B Q4_K - Medium       |  15.42 GiB |    27.32 B | Vulkan     |  99 |   1 | Vulkan1      |           pp512 |       1059.71 ± 0.65 |
+| qwen35 27B Q4_K - Medium       |  15.42 GiB |    27.32 B | Vulkan     |  99 |   1 | Vulkan1      |           tg128 |         32.39 ± 0.01 |
+
+build: b40e0def7 (13070)
+vram_before_mib=125 peak_vram_mib=15639 gtt_before_mib=16 peak_gtt_mib=17 peak_rss_mib=16001 min_memavail_mib=104299
+rc=0
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | ------------ | --------------: | -------------------: |
+| qwen35 27B Q4_K - Medium       |  15.42 GiB |    27.32 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | Vulkan1      |           pp512 |       1048.85 ± 0.43 |
+| qwen35 27B Q4_K - Medium       |  15.42 GiB |    27.32 B | Vulkan     |  99 |   q8_0 |   q8_0 |   1 | Vulkan1      |           tg128 |         32.07 ± 0.02 |
+
+build: b40e0def7 (13070)
+vram_before_mib=125 peak_vram_mib=15630 gtt_before_mib=16 peak_gtt_mib=17 peak_rss_mib=16001 min_memavail_mib=104356
+rc=0
+| model                          |       size |     params | backend    | ngl |          nkvo |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------------: | --: | ------------ | --------------: | -------------------: |
+| qwen35 27B Q4_K - Medium       |  15.42 GiB |    27.32 B | Vulkan     |  99 |             1 |   1 | Vulkan1      |           pp512 |       812.26 ± 41.96 |
+| qwen35 27B Q4_K - Medium       |  15.42 GiB |    27.32 B | Vulkan     |  99 |             1 |   1 | Vulkan1      |           tg128 |         13.73 ± 0.05 |
+
+build: b40e0def7 (13070)
+vram_before_mib=125 peak_vram_mib=15455 gtt_before_mib=16 peak_gtt_mib=37 peak_rss_mib=16001 min_memavail_mib=104214
+rc=0

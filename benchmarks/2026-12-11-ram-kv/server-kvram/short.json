@@ -1,0 +1,43 @@
+{
+ "label": "kvram-short",
+ "main_url": "http://127.0.0.1:8086",
+ "helper_url": null,
+ "started": "2026-12-11T14:22:52",
+ "warmup": {
+  "wall_s": 3.01,
+  "prompt_n": 2038,
+  "cache_n": 0,
+  "prompt_tps": 677.8,
+  "predicted_n": 1,
+  "gen_tps": 0
+ },
+ "steps": [
+  {
+   "wall_s": 11.54,
+   "prompt_n": 963,
+   "cache_n": 1522,
+   "prompt_tps": 725.2,
+   "predicted_n": 128,
+   "gen_tps": 12.44
+  },
+  {
+   "wall_s": 11.69,
+   "prompt_n": 963,
+   "cache_n": 1969,
+   "prompt_tps": 722.2,
+   "predicted_n": 128,
+   "gen_tps": 12.26
+  },
+  {
+   "wall_s": 11.85,
+   "prompt_n": 963,
+   "cache_n": 2416,
+   "prompt_tps": 717.9,
+   "predicted_n": 128,
+   "gen_tps": 12.09
+  }
+ ],
+ "median_step_wall_s": 11.69,
+ "median_prompt_tps": 722.2,
+ "median_gen_tps": 12.26
+}

@@ -51,9 +51,24 @@ fi
 # UBATCH_SIZE (ticket 08 C): one micro-batch size for -b and -ub. Bigger batches
 # read prompts faster when experts sit in RAM; COMPUTE_MARGIN_MIB must cover the
 # larger compute buffer, and GTT_GROWTH_LIMIT_MIB its pinned host staging buffer.
+# KV_CACHE (ticket 08 E): K and V cache type. KV_BYTES_PER_TOKEN must match it
+# (q8_0 stores 32 values in 34 bytes: 17/32 of f16).
+kv=${KV_CACHE:-f16}
+case $kv in
+  f16|bf16|q8_0) ;;
+  *) echo "llama-launch: KV_CACHE '$kv' not supported (f16, bf16, q8_0) in $profile" >&2; exit 2 ;;
+esac
+# KV_IN_RAM=1 (ticket 08 E): the KV cache lives in system RAM (--no-kv-offload)
+# and attention over it runs on the CPU, so it is left out of the VRAM budget.
+kv_mib=$(( KV_BYTES_PER_TOKEN * CTX_SIZE / mib ))
+kv_place=()
+if [[ ${KV_IN_RAM:-0} == 1 ]]; then
+  kv_place=(--no-kv-offload)
+  kv_mib=0
+fi
 batch=()
 [[ -n ${UBATCH_SIZE:-} ]] && batch=(-b "$UBATCH_SIZE" -ub "$UBATCH_SIZE")
-need=$(( gpu_weights_mib + KV_BYTES_PER_TOKEN * CTX_SIZE / mib + COMPUTE_MARGIN_MIB ))
+need=$(( gpu_weights_mib + kv_mib + COMPUTE_MARGIN_MIB ))
 if [[ $DEVICE == none ]]; then
   # CPU only: weights and KV live in system RAM; nothing to budget on the card.
   ngl=0
@@ -89,7 +104,7 @@ fi
 # beyond what the profile declares (N_CPU_MOE); DEVICE=none runs -ngl 0.
 exec "$RUNTIME" \
   -m "$MODEL_PATH" -dev "$DEVICE" -ngl "$ngl" -fit off "${offload[@]}" "${batch[@]}" \
-  -c "$CTX_SIZE" -np 1 -ctk f16 -ctv f16 -fa on --jinja \
+  -c "$CTX_SIZE" -np 1 -ctk "$kv" -ctv "$kv" "${kv_place[@]}" -fa on --jinja \
   --cache-ram "${CACHE_RAM_MIB:-8192}" \
   --host 127.0.0.1 --port "$PORT" --api-key-file "$API_KEY_FILE" \
   "$@"
