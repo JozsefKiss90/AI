@@ -47,9 +47,9 @@ journalctl --user -u llama-qwen38 -f                # logs
 
 ## 1c. Helper beside Qwen3.8 (tested, not in use)
 
-Ticket 08 Scenario B measured a second, small server next to `llama-qwen38` for OpenCode's `title` and `explore` agents. **Verdict: not worth running** (the title saves ~5 s once per session; the ticket 06 task never starts an explore subagent). The pieces stay, tested, for later use. Evidence: `benchmarks/2026-12-10-ram-helper/GATE.md`.
+Ticket 08 Scenario B measured a second, small server next to `llama-qwen38` for OpenCode's `title` and `explore` agents. **Verdict: not worth running** (the title saves ~5 s once per session; the ticket 06 task never starts an explore subagent). Removed 2026-12-11: the profiles and the unit now live only in the evidence folder, and the Qwen3-8B GGUF is deleted. Evidence: `benchmarks/2026-12-10-ram-helper/GATE.md`.
 
-| | `llama-coder-hybrid` (unit, not enabled) | `local-qwen3-8b-cpu` (profile only) |
+| | `llama-coder-hybrid` (unit + profile, evidence only) | `local-qwen3-8b-cpu` (profile, evidence only; GGUF deleted) |
 |---|---|---|
 | Model | Qwen3-Coder-30B-A3B, experts of all 48 layers in RAM | Qwen3-8B, CPU only |
 | Port / context | 8082 / 24K (32K does not fit beside Qwen3.8) | 8083 / 32K |
@@ -57,13 +57,17 @@ Ticket 08 Scenario B measured a second, small server next to `llama-qwen38` for 
 | Speed (decode) | 33 t/s alone, 25 t/s while Qwen3.8 decodes | 12.7 t/s |
 | Cost to Qwen3.8 while the helper is busy | +9.6 % per agent step | +5.3 % |
 
+To bring the hybrid helper back (it uses the coder GGUF, which is still installed):
+
 ```bash
+cp ~/AI/benchmarks/2026-12-10-ram-helper/profile-local-coder-hybrid.env ~/AI/profiles/local-coder-hybrid.env
+cp ~/AI/benchmarks/2026-12-10-ram-helper/llama-coder-hybrid.service ~/AI/systemd/   # its ExecStart expects the profile at ~/AI/profiles/
+install -m 644 ~/AI/systemd/llama-coder-hybrid.service ~/.config/systemd/user/ && systemctl --user daemon-reload
 systemctl --user start llama-qwen38 llama-coder-hybrid   # Qwen3.8 first (After=); stops llama-coder (Conflicts=)
-systemctl --user stop llama-coder-hybrid
-~/AI/tools/llama-launch.sh ~/AI/profiles/local-qwen3-8b-cpu.env   # 8B by hand; Ctrl+C stops it
 ```
 
-- The unit is not installed. Install it like the others (§6.2) from `~/AI/systemd/llama-coder-hybrid.service`. Start order matters: the helper fits only in what Qwen3.8 leaves, and Qwen3.8 does not fit if the helper loaded first.
+- The 8B CPU helper also needs its GGUF again: download `Qwen/Qwen3-8B-GGUF` @ `7c41481f` `Qwen3-8B-Q4_K_M.gguf`, check the sha256 in MANIFEST, then copy `profile-local-qwen3-8b-cpu.env` back as above.
+- Start order matters: the helper fits only in what Qwen3.8 leaves, and Qwen3.8 does not fit if the helper loaded first.
 - To route OpenCode agents to it, add a provider for port 8082 and `"agents": { "title": { "model": "<provider>/<model>" } }` in a project or test config, as in `benchmarks/2026-12-10-ram-helper/opencode-routed.jsonc`. Leave the default config alone.
 
 ## 1d. Code search with a CPU embedding model (tested, not in use)

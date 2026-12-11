@@ -8,7 +8,7 @@ Machine: Ryzen 9 9950X (16C/32T), 123 GiB usable RAM (dual-channel DDR5, speed n
 
 **Blocked by:** none (07 done; the host-RAM prompt cache shipped in b38308e)
 
-**Status:** scenarios done (A, B, C 2026-12-10; D, E 2026-12-11); one Done-when item open (B leftovers, below). Found during E: after the 2026-12-11 boot the R9700 is `Vulkan1` and the iGPU `Vulkan0`. Fixed: profiles use `DEVICE=auto` + `GPU_NAME=GFX1201`, resolved by the launcher (run log 2026-12-11).
+**Status:** done 2026-12-11 (A, B, C 2026-12-10; D, E 2026-12-11). Follow-up: ticket 09 (Qwen3.8 at 256K, deferred). Found during E: after the 2026-12-11 boot the R9700 is `Vulkan1` and the iGPU `Vulkan0`. Fixed: profiles use `DEVICE=auto` + `GPU_NAME=GFX1201`, resolved by the launcher (run log 2026-12-11).
 
 ## Why
 - At rest, programs use ~11 GiB and the file cache ~47 GiB; ~112 GiB is available.
@@ -74,5 +74,5 @@ Use case: meaning-based search over `~/AI` and agentic-os for OpenCode, without 
 ## Done when
 - [x] Each scenario has `benchmarks/2026-12-??-ram-<scenario>/` with a `GATE.md` stating keep or reject and the numbers behind it.
 - [x] Adopted profiles, units and OpenCode routes are in OPERATIONS.md (start, stop, which may run together, RAM budget) and the run log, with rollback steps.
-- [ ] Rejected options leave no running services, profiles or model files behind (or the files are listed in MANIFEST as kept for later, with a reason). Open: Scenario B's `profiles/local-coder-hybrid.env`, `profiles/local-qwen3-8b-cpu.env`, `systemd/llama-coder-hybrid.service` (not installed) and `models/Qwen/Qwen3-8B-GGUF` (MANIFEST row from 2026-12-08, no "kept for later" reason) remain; B's GATE kept them on purpose. Copies of the two profiles and the unit are in `benchmarks/2026-12-10-ram-helper/` since 2026-12-11; the originals are still in place. Remaining: remove the originals, and delete the GGUF or give it a MANIFEST reason. C, D, E leave nothing behind.
+- [x] Rejected options leave no running services, profiles or model files behind (or the files are listed in MANIFEST as kept for later, with a reason). B's two profiles and unit moved to `benchmarks/2026-12-10-ram-helper/` and the Qwen3-8B GGUF deleted (2026-12-11); C, D, E leave nothing behind; the EmbeddingGemma 2 GGUF is kept with a MANIFEST reason.
 - [x] RAM budget table in OPERATIONS.md: each server's peak RSS, cache limits, and the worst-case total when the adopted ones run together.

@@ -139,3 +139,8 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 ## 2026-12-11: Ticket 09 opened (Qwen3.8 at 256K, deferred); Scenario B files copied
 - Ticket 09: switch `local-qwen38` to 262144 with q8_0 KV, deferred until real prompts regularly pass ~110K (journal so far: median 21K, max 92K tokens, none over 100K). Before the switch: q8_0 quality at 128K (ticket 06 task 3x), a long-session check, the GTT growth, smoke and the over-limit refusal at 262144, and the prompt-cache fit.
 - Scenario B: `profile-local-coder-hybrid.env`, `profile-local-qwen3-8b-cpu.env` and `llama-coder-hybrid.service` copied into `benchmarks/2026-12-10-ram-helper/` (byte-identical). The originals in `profiles/` and `systemd/` and the Qwen3-8B GGUF are unchanged; ticket 08's Done-when item stays open.
+
+## 2026-12-11: Scenario B leftovers removed; ticket 08 done
+- Removed `profiles/local-coder-hybrid.env`, `profiles/local-qwen3-8b-cpu.env` and `systemd/llama-coder-hybrid.service` (copies in `benchmarks/2026-12-10-ram-helper/`), and deleted `models/Qwen/Qwen3-8B-GGUF/` (4.7 GiB; MANIFEST row marked). The unit was not installed and nothing was running.
+- OPERATIONS §1c now says how to restore the helper from the evidence folder.
+- Ticket 08 closed; follow-up ticket 09.
