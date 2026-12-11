@@ -10,9 +10,9 @@ Nothing runs afterwards. Both profiles stay in this folder as evidence. No model
 
 ## Launcher change (`tools/llama-launch.sh`, tests in `tools/tests/test_llama_launch.py`)
 
-- `KV_CACHE` from the profile now sets `-ctk`/`-ctv` (it was hard-coded f16). Allowed: `f16`, `bf16`, `q8_0`; anything else is refused (exit 2). Unset means f16, as before. `KV_BYTES_PER_TOKEN` must match: q8_0 stores 32 values in 34 bytes, so 65,536 × 17/32 = 34,816 for Qwen3.8.
-- `KV_IN_RAM=1` passes `--no-kv-offload` and leaves the KV out of the VRAM budget. `-nkvo`/`--no-kv-offload` and `-ctk`/`-ctv` were already refused on the command line.
-- 5 new tests (q8_0 passed through, f16 default, unknown type refused, KV_IN_RAM budget + flag, no flag by default). Full tools suite: 66 passed.
+- `KV_CACHE` from the profile now sets `-ctk`/`-ctv` (it was hard-coded f16). Allowed: `f16`, `q8_0`; anything else is refused (exit 2). Unset means f16, as before. `KV_BYTES_PER_TOKEN` must match: q8_0 stores 32 values in 34 bytes, so 65,536 × 17/32 = 34,816 for Qwen3.8.
+- `KV_IN_RAM=1` passes `--no-kv-offload` and leaves the KV out of the VRAM budget; any value other than 0 or 1 is refused (exit 2). `-nkvo`/`--no-kv-offload` and `-ctk`/`-ctv` were already refused on the command line.
+- 6 new tests (q8_0 passed through, f16 default, unknown type refused, KV_IN_RAM budget + flag, no flag by default, invalid KV_IN_RAM refused ×3 values). Full tools suite: 69 passed.
 
 ## Device order changed: `Vulkan0` is now the iGPU
 
@@ -39,8 +39,8 @@ llama-bench sizes its context to the test (here ~640 tokens), so these figures s
 | GTT growth, peak | +1,025 MiB (during the needle) | +21 MiB |
 | RSS at load / peak | 925 / 16,008 MiB (prompt cache holding the 251.7K state; `CACHE_RAM_MIB` 32768) | 17,442 / 19,967 MiB (16 GiB KV) |
 | Lowest MemAvailable | 99,083 MiB | 85,398 MiB |
-| Short request (2K warm prefix, 3 × +500 / 128 out): median step | **5.11 s** (31.5 t/s decode, 889 t/s prompt) | 11.69 s (12.3 t/s, 722 t/s) |
-| AFK per-step (20K warm prefix, 5 × +3K / 500 out): median step | **21.64 s** (21.06–22.19) | **88.17 s** (78.32–96.83) |
+| Short request (2K warm prefix, 3 × +500 / 128 out; 963 prompt tokens read per step, the previous reply included): median step | **5.11 s** (31.5 t/s decode, 889 t/s prompt) | 11.69 s (12.3 t/s, 722 t/s) |
+| AFK per-step (20K warm prefix, 5 × +3K / 500 out; 3,511 prompt tokens read per step): median step | **21.64 s** (21.06–22.19) | **88.17 s** (78.32–96.83) |
 | Decode across the 5 steps (19K → 31K cached) | 29.6 → 28.5 t/s | 6.84 → 5.49 t/s |
 | Prompt t/s across the 5 steps | 838 → 758 | 658 → 589 |
 | Needle at 251,752 tokens | correct, 520 s (prompt 490 t/s, decode 17.0 t/s) | not run (at ≤ 6 t/s and falling, a 250K fill is not worth it) |
@@ -51,6 +51,7 @@ For reference, Qwen3.8 at 128K with f16 KV took 21.4 s per step in Scenario B (s
 
 ## Caveats
 
+- llama-bench sizes its context to the test (~640 tokens), not 262144: the ticket's "llama-bench tg128 at 262144" is covered by the live server runs at 262144, not by llama-bench.
 - One run per arm for the server tests (the AFK per-step metric has 5 steps each); llama-bench `-r 3`.
 - During the needle, GTT grew by 1,025 MiB, 1 MiB over the profile's `GTT_GROWTH_LIMIT_MIB` (1024). `llama-health.sh` checks GTT after load, where it was +1 MiB. Before a 256K q8_0 profile goes live, find out what pins this memory (likely a host staging buffer for a prompt that size) and set the limit from that.
 - The q8_0 quality check is one needle. A long agent run on 8-bit KV was not measured.
@@ -59,5 +60,5 @@ For reference, Qwen3.8 at 128K with f16 KV took 21.4 s per step in Scenario B (s
 ## Files
 
 - `run-kv.sh`: driver (`bench <gpu-f16|gpu-q8|ram-f16>`, `server <q8|kvram>`). It uses `../2026-12-10-ram-helper/contention.py` for the live steps and `../2026-12-10-ram-moe/needle.py` for the needle.
-- `profile-qwen38-256k-q8.env`, `profile-qwen38-256k-kvram.env`: the two arms (port 8086, `DEVICE=Vulkan1`).
+- `profile-qwen38-256k-q8.env`, `profile-qwen38-256k-kvram.env`: the two arms (port 8086, `DEVICE=Vulkan1`), with their own measured values and `TESTED_LIMITS`.
 - `bench/*.md|.peaks.txt|.stderr`, `server-*/load.txt|peaks.txt|short.json|per-step.json|rss-end.txt|server.log`, `server-q8/needle-250k.json`, `driver-*.log`.

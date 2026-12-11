@@ -48,24 +48,25 @@ if [[ -n ${N_CPU_MOE:-} ]]; then
   offload=(--n-cpu-moe "$N_CPU_MOE")
   gpu_weights_mib=$GPU_WEIGHTS_MIB
 fi
-# UBATCH_SIZE (ticket 08 C): one micro-batch size for -b and -ub. Bigger batches
-# read prompts faster when experts sit in RAM; COMPUTE_MARGIN_MIB must cover the
-# larger compute buffer, and GTT_GROWTH_LIMIT_MIB its pinned host staging buffer.
 # KV_CACHE (ticket 08 E): K and V cache type. KV_BYTES_PER_TOKEN must match it
 # (q8_0 stores 32 values in 34 bytes: 17/32 of f16).
 kv=${KV_CACHE:-f16}
 case $kv in
-  f16|bf16|q8_0) ;;
-  *) echo "llama-launch: KV_CACHE '$kv' not supported (f16, bf16, q8_0) in $profile" >&2; exit 2 ;;
+  f16|q8_0) ;;
+  *) echo "llama-launch: KV_CACHE '$kv' not supported (f16, q8_0) in $profile" >&2; exit 2 ;;
 esac
 # KV_IN_RAM=1 (ticket 08 E): the KV cache lives in system RAM (--no-kv-offload)
 # and attention over it runs on the CPU, so it is left out of the VRAM budget.
 kv_mib=$(( KV_BYTES_PER_TOKEN * CTX_SIZE / mib ))
 kv_place=()
-if [[ ${KV_IN_RAM:-0} == 1 ]]; then
-  kv_place=(--no-kv-offload)
-  kv_mib=0
-fi
+case ${KV_IN_RAM:-0} in
+  0) ;;
+  1) kv_place=(--no-kv-offload); kv_mib=0 ;;
+  *) echo "llama-launch: KV_IN_RAM must be 0 or 1, not '$KV_IN_RAM', in $profile" >&2; exit 2 ;;
+esac
+# UBATCH_SIZE (ticket 08 C): one micro-batch size for -b and -ub. Bigger batches
+# read prompts faster when experts sit in RAM; COMPUTE_MARGIN_MIB must cover the
+# larger compute buffer, and GTT_GROWTH_LIMIT_MIB its pinned host staging buffer.
 batch=()
 [[ -n ${UBATCH_SIZE:-} ]] && batch=(-b "$UBATCH_SIZE" -ub "$UBATCH_SIZE")
 need=$(( gpu_weights_mib + kv_mib + COMPUTE_MARGIN_MIB ))

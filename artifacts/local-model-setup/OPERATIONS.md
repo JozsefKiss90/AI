@@ -76,7 +76,7 @@ Ticket 08 Scenario D measured meaning-based search over agentic-os with an embed
 
 ## 1e. 256K context on Qwen3.8 (tested, not in use)
 
-Ticket 08 Scenario E measured Qwen3.8 at its full 262,144-token context. **KV cache in system RAM (`KV_IN_RAM=1`): rejected.** Attention then runs on the CPU, and an AFK agent step takes 88 s instead of 22 s. **8-bit KV on the GPU (`KV_CACHE=q8_0`) works:** 25.9 GiB peak VRAM whole-card, the same per-step time as today's 128K f16, and it found a needle at 251.7K tokens. It is not adopted: `local-qwen38` stays at 128K f16 until someone decides to switch. Evidence: `benchmarks/2026-12-11-ram-kv/GATE.md`.
+Ticket 08 Scenario E measured Qwen3.8 at its full 262,144-token context. **KV cache in system RAM (`KV_IN_RAM=1`): rejected.** Attention then runs on the CPU, and an AFK agent step takes 88 s instead of 22 s. **8-bit KV on the GPU (`KV_CACHE=q8_0`) works:** 25.3 GiB (25,902 MiB) peak VRAM whole-card, the same per-step time as today's 128K f16, and it found a needle at 251.7K tokens. It is not adopted: `local-qwen38` stays at 128K f16 until someone decides to switch. Evidence: `benchmarks/2026-12-11-ram-kv/GATE.md`.
 
 - To try it: `~/AI/tools/llama-launch.sh ~/AI/benchmarks/2026-12-11-ram-kv/profile-qwen38-256k-q8.env` (port 8086; stop `llama-qwen38` first; check its `DEVICE` against §7 "Wrong GPU").
 - To adopt it: in `profiles/local-qwen38.env` set `CTX_SIZE=262144`, `KV_CACHE=q8_0` and `KV_BYTES_PER_TOKEN=34816`. Raise `GTT_GROWTH_LIMIT_MIB` only after checking what pinned ~1 GiB of GTT during the 251.7K prompt. Update the OpenCode model's context limit and `TESTED_LIMITS`. To roll back, restore the three keys.
@@ -87,8 +87,8 @@ Rule (ticket 08): all servers' RSS plus every `--cache-ram` cap stays ≤ 96 GiB
 
 | Server | Server alone | `CACHE_RAM_MIB` | Peak RSS measured | Worst case |
 |---|---|---|---|---|
-| `llama-coder` | ~0.6 GiB | 32768 | 32,365 MiB (cache full, ticket 08 A) | ~33 GiB |
-| `llama-qwen38` | ~0.9–1.7 GiB | 32768 | 21,846 MiB (5 sessions, ticket 08 A) | ~34 GiB |
+| `llama-coder` | ~0.6 GiB | 32768 | 32,365 MiB (cache full, ticket 08 A) | ~33 GiB (measured full) |
+| `llama-qwen38` | ~0.9–1.7 GiB | 32768 | 21,846 MiB (5 sessions, cache not full, ticket 08 A) | ~34 GiB (computed: server + cap; not measured full) |
 | **Worst case, adopted setup** | | | | **~34 GiB** (one server at a time), ~62 GiB below the 96 GiB limit |
 
 Tested, not in use (do not add without re-checking this table): helper `llama-coder-hybrid` 17.2 GiB RSS (§1c); embedding server 0.8 GiB (§1d); Qwen3.8 KV in RAM at 256K, 17–20 GiB (§1e).
@@ -184,8 +184,8 @@ The rule: **settings live in the profile, nowhere else.** The launcher refuses `
 5. `UBATCH_SIZE=<tokens>` sets `-b` and `-ub` (refused on the command line). With experts in RAM, prompt reading is the bottleneck. A 4096 micro-batch read ~4.6x faster in ticket 08 C (611 t/s instead of 133), but it costs more VRAM. Two other keys must cover the change, both measured from the load log:
    - `COMPUTE_MARGIN_MIB` must cover the larger `Vulkan0 compute buffer`;
    - `GTT_GROWTH_LIMIT_MIB` must cover the pinned `Vulkan_Host compute buffer`, which shows as GTT growth and is not a spill.
-6. `KV_CACHE` sets the K and V cache type (`f16` default, `bf16`, `q8_0`; anything else is refused). `KV_BYTES_PER_TOKEN` must match it: q8_0 takes 17/32 of f16's bytes. `-ctk`/`-ctv` are refused on the command line.
-7. `KV_IN_RAM=1` keeps the KV cache in system RAM (`--no-kv-offload`) and leaves it out of the VRAM budget. Measured on Qwen3.8 and rejected: it is 2–4x slower per step (§1e).
+6. `KV_CACHE` sets the K and V cache type (`f16` default, or `q8_0`; anything else is refused). `KV_BYTES_PER_TOKEN` must match it: q8_0 takes 17/32 of f16's bytes. `-ctk`/`-ctv` are refused on the command line.
+7. `KV_IN_RAM=1` keeps the KV cache in system RAM (`--no-kv-offload`) and leaves it out of the VRAM budget (`0` or unset: on the card; anything else is refused). Measured on Qwen3.8 and rejected: it is 2–4x slower per step (§1e).
 8. Larger models with experts in RAM were tested and rejected (Ornith-1.5-122B: not better than Qwen3.8, 1.9x slower per step; `benchmarks/2026-12-10-ram-moe/GATE.md`). Its profile is kept there as a template.
 
 ### 6.2 Service unit

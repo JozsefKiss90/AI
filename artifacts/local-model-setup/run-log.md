@@ -121,10 +121,11 @@ Check: `systemctl --user status llama-coder` says the unit is not found; nothing
 - Evidence: `~/AI/benchmarks/2026-12-11-ram-embed/GATE.md`.
 
 ## 2026-12-11: Ticket 08 Scenario E: Qwen3.8 KV cache in RAM for 256K, reject; ticket 08 done
-- Launcher: profile keys `KV_CACHE` (`-ctk`/`-ctv`; f16, bf16, q8_0; default f16, as before) and `KV_IN_RAM=1` (`--no-kv-offload`, KV left out of the VRAM budget). 5 new tests; tools suite 66 passed.
+- Launcher: profile keys `KV_CACHE` (`-ctk`/`-ctv`; f16 or q8_0; default f16, as before) and `KV_IN_RAM` (0/1; 1 = `--no-kv-offload`, KV left out of the VRAM budget). 6 new tests; tools suite 69 passed.
 - **Device order changed:** since today's 12:53 boot, `Vulkan0` is the iGPU and the R9700 is `Vulkan1`, the reverse of ticket 02. The first bench runs landed on the iGPU (tg128 1.3 t/s) and were discarded. The driver now picks the GFX1201 device by name. The live profiles still say `DEVICE=Vulkan0` and were not changed; raised with the user. OPERATIONS §7 "Wrong GPU".
 - llama-bench, depth 0, `-r 3`: tg128 f16 GPU 32.39, q8_0 GPU 32.07, f16 in RAM 13.73 t/s; pp512 1060 / 1049 / 812.
 - Server at 262144: q8_0 on GPU fits (launcher need 25,524 MiB; peak 25,902 MiB whole-card), AFK per step 21.6 s, needle at 251,752 tokens correct in 520 s. KV in RAM: per step 88.2 s (decode 6.8 → 5.5 t/s as the cache grows), RSS 17–20 GiB.
 - Verdict: reject KV in RAM. q8_0 at 256K not adopted into `local-qwen38` (a GPU profile change; GTT reached +1,025 MiB during the 251.7K prompt). Profiles kept in the evidence folder; nothing installed or left running.
-- Ticket 08 closed: RAM budget table in OPERATIONS §1f (adopted worst case ~34 GiB, one server at a time).
+- RAM budget table in OPERATIONS §1f (adopted worst case ~34 GiB, one server at a time). Ticket 08 stays open on one item: Scenario B's rejected helper profiles, unit and the Qwen3-8B GGUF are still in place without a "kept for later" reason.
+- Review fixes: `KV_IN_RAM` values other than 0/1 refused, `bf16` dropped, evidence profiles carry their own measured values, driver validates the arm and cleans up llama-bench on exit; GATE and OPERATIONS corrections (25.3 GiB, computed vs measured worst case, prompt tokens per step).
 - Evidence: `~/AI/benchmarks/2026-12-11-ram-kv/GATE.md`.

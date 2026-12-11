@@ -58,6 +58,7 @@ bench)
   "$bench" -m "$model" -dev "$dev" -ngl 99 -fa 1 -t 16 "${flags[@]}" \
     -p 512 -n 128 -r 3 -o md > "$out.md" 2> "$out.stderr" &
   pid=$!
+  trap 'kill "$pid" 2>/dev/null || true' EXIT
   sample $pid "$out.peaks.txt"
   rc=0; wait $pid || rc=$?
   echo "rc=$rc" >> "$out.peaks.txt"
@@ -65,6 +66,7 @@ bench)
   ;;
 server)
   arm=${2:?arm}
+  [[ $arm == q8 || $arm == kvram ]] || { echo "unknown arm $arm (q8, kvram)" >&2; exit 2; }
   profile=$here/profile-qwen38-256k-$arm.env
   # shellcheck source=/dev/null
   source "$profile"
@@ -74,7 +76,7 @@ server)
   "$ai/tools/llama-launch.sh" "$profile" > "$out/server.log" 2>&1 &
   pid=$!
   spid=
-  trap 'kill $spid 2>/dev/null; kill -INT "$pid" 2>/dev/null; wait "$pid" 2>/dev/null || true' EXIT
+  trap '[[ -n $spid ]] && kill "$spid" 2>/dev/null; kill -INT "$pid" 2>/dev/null; wait "$pid" 2>/dev/null || true' EXIT
   sample $pid "$out/peaks.txt" & spid=$!
   ready=0
   for _ in $(seq 240); do

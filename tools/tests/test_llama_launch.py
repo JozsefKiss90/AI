@@ -187,3 +187,12 @@ def test_profile_without_kv_in_ram_keeps_the_kv_on_the_card(rig):
     r = rig.launch(rig.profile(1000))
     assert r.returncode == 0, r.stderr
     assert "--no-kv-offload" not in rig.server_argv()
+
+
+@pytest.mark.parametrize("value", ["yes", "true", "2"])
+def test_kv_in_ram_other_than_0_or_1_is_refused(rig, value):
+    # Fail closed: a typo must not silently keep the KV on the card.
+    r = rig.launch(rig.profile(1000, KV_IN_RAM=value))
+    assert r.returncode == 2
+    assert "KV_IN_RAM" in r.stderr
+    assert rig.server_argv() is None
